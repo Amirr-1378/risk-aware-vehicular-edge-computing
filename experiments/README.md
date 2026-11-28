@@ -431,5 +431,35 @@ mobile energy and some latency gains coexist with higher cost and lower SV
 workload than greedy. No new physical evaluation, model training, checkpoint
 loading or held-out access occurred during collection or analysis. Scientific
 source, weights, budgets, greedy and method remain unchanged. The next step
-is a predeclared training-only checkpoint diagnosis; main training and paper
-evaluation await calibration and a frozen paper protocol.
+was the predeclared training-only checkpoint diagnosis below; main training
+and paper evaluation await calibration and a frozen paper protocol.
+
+`run_budget_training_input_audit.py` adds the separate budget-journal adapter
+described in [the fixed diagnostic specification](../docs/budget_training_diagnostics.md).
+It validates chunk/budget/encoder/individual-return identities, reconstructs
+wrapped replay chronology, requires every task in the last twenty complete
+training episodes, and compares initialization/final models on that same
+cohort. Numerical analytics exclude validation outcomes; integrity scans
+still read and hash all committed files. It does not resume a learner.
+
+The [executed twelve-chain check](../docs/budget_training_diagnostic_results_20261128.md)
+selected exactly 339 episode/user/task keys from training indices 480–499 in
+every arm. All weights, targets, optimizer/replay/exploration state and global
+RNG/settings stayed unchanged. Real audit calls to acting, sampling,
+backward/optimizer steps, simulation and scenario generation were blocked.
+All 25 targeted tests passed, including new hand-calculated ranking/crossing/
+residual formulas, ring chronology, scope/completeness rejection and
+validation-value isolation. Small synthetic training fixtures belong to unit
+tests only; the real diagnostic generated no new trajectories or updates.
+
+Linear inputs retain extreme SNR mass, but final valid-action atom maxima
+are 2.347–2.651, versus initial maxima about 164145–188265. Log-SNR initial
+and final maxima remain of order one. CVaR ranking effects differ greatly
+by seed, and more crossings in log-SNR do not establish worse calibration.
+Each chain has 8899 recorded updates and 177 target refreshes. The audit
+does not identify a unique cause of the greedy gap or alter the completed
+performance result. Producer source/runtime are retained separately from
+the new auditor provenance; exact checkpoint/resume guards are unchanged.
+Next is a separately declared logged training-return diagnostic, with
+independent actors, individual returns, current objective, QR-CVaR and
+physical models preserved. Main training and held-out evaluation stay closed.

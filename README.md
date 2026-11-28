@@ -128,9 +128,13 @@ The implementation milestones are:
    [complete-grid analysis](docs/learning_budget_results_20261128.md) retains
    every model, budget and profile and finds no mean-cost or CVaR gain over
    cached combined-cost greedy;
-22. **next:** predeclared training-only checkpoint diagnostics, empirical
-   calibration, frozen paper protocols, adapted paper/query-free MEC baselines,
-   and final evaluation. Main training has not started.
+22. **complete:** [training-only budget diagnostics](docs/budget_training_diagnostic_results_20261128.md)
+   inspect all twelve initial/final models on the same 339 task keys from the
+   last twenty complete training episodes, with unchanged learner/RNG state
+   and 25 passing targeted tests;
+23. **next:** logged training-trajectory return checks, empirical calibration,
+   frozen paper protocols, adapted paper/query-free MEC baselines and final
+   evaluation. Main training has not started.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
@@ -267,8 +271,22 @@ Mean model CVaR also remains higher, and the CVaR-versus-neutral-QR effect is
 profile-dependent. Both QR-CVaR representations use a smaller mean SV-workload
 fraction than greedy. The study remains synthetic development evidence;
 representation defaults, objective and method are unchanged. The next step
-is a declared training-only diagnosis before any new training plan. Main
-training and held-out paper evaluation remain unstarted.
+was the declared training-only diagnosis below. Main training and held-out
+paper evaluation remain unstarted.
+
+The [budget training-input reader](docs/budget_training_diagnostics.md) and
+[executed diagnostic](docs/budget_training_diagnostic_results_20261128.md)
+now verify the same final-training cohort across all twelve arms without
+training, simulation, replay sampling or validation analytics. Linear SNR
+still dominates input magnitude, but initially huge atom predictions have
+become bounded at the final checkpoint; continuing numerical explosion is
+not established as the cause of the greedy gap. Log-SNR controls initial
+scale, while risk-driven action changes vary strongly by seed. Quantile
+crossing and bootstrap residuals alone do not establish return calibration.
+Archived producer source remains separately bound to the old checkpoints;
+the new experiment-side reader has its own auditor fingerprint. Method,
+physical models, objective and learner code remain unchanged. Next is a
+separately declared logged-return diagnostic before any new training plan.
 
 The package uses a `src` layout and will target Python 3.11 or newer.
 
