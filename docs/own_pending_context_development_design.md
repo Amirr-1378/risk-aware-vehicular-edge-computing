@@ -1,14 +1,17 @@
 # Own outstanding-task context: matched development design
 
-Status 2026-11-28: **study design, not an executable training protocol**.
+Status 2026-11-28: **fixed development design, research execution unstarted**.
 The optional local tracker, matched encoders and data/agent-checkpoint guards
 are now [implemented and tested](own_pending_context_implementation_20261128.md).
 They have not been adopted as defaults or used for research training. The
-candidate session protocol/resume integration and Colab handoff remain next.
+candidate [protocol/session and reference integration](own_pending_context_sessions_20261128.md)
+are now implemented and verified on tiny fixtures. A fresh Colab source
+bundle, handoff and receiving/collection workflow remain next; the declared
+research executions have not started.
 This is the single next hypothesis from the
 [causal observation review](causal_observation_review_20261128.md).
-Its eventual implementation must be separately versioned and tested before
-a source/runtime-pinned Colab development handoff. Main training is later.
+Every execution must bind the separately versioned, tested implementation
+in a source/runtime-pinned Colab development handoff. Main training is later.
 
 ## Question and causal data contract
 

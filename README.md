@@ -143,8 +143,11 @@ The implementation milestones are:
 25. **complete:** [optional own issued-task context](docs/own_pending_context_implementation_20261128.md),
    matched schemas 5/6, filtered result receipts, individual replay/checkpoint
    guards, thirty new tests and exact prior-source physical checks;
-26. **next:** candidate study protocol/session and resume/baseline integration,
-   a fresh Colab development handoff, physical calibration, frozen paper
+26. **complete:** [own-context protocol and resumable sessions](docs/own_pending_context_sessions_20261128.md),
+   final-only evaluation, client full-drain checkpoint proofs, matched
+   continuation and unchanged shared fixed-policy integration;
+27. **next:** a fresh Colab development source/handoff and result collection,
+   physical calibration, frozen paper
    protocols, adapted paper/query-free MEC baselines and final evaluation.
    Main training has not started.
 
@@ -330,13 +333,21 @@ while default v3/v4 signatures remain unchanged. No hidden remote progress,
 future arrivals or simulation end-time enters the new client summary.
 Fallback/deadline misses preserve outstanding requests; zero-output tasks
 require a future acknowledgement model and are rejected by this candidate.
-The full suite completed 635 tests: 634 passed and one Windows symbolic-link
+At that implementation milestone the full suite completed 635 tests: 634 passed and one Windows symbolic-link
 check skipped. Twelve fixed-action comparisons also matched the prior
 simulator's physical costs, transitions, ledgers, events and RNG states exactly.
 The optional context has not been adopted or evaluated for performance.
-Candidate session/protocol and full resume/baseline integration precede a new
-Colab development handoff. Main training remains unstarted and the held-out
-split stays closed.
+The [candidate session integration](docs/own_pending_context_sessions_20261128.md)
+now binds a separate protocol/purpose/source identity, validates full-drain
+client proofs in episode reports and checkpoints, and supports exact
+episode-boundary continuation on the same runtime. Its shared references
+retain all five original policy rules. Evaluation occurs only at the final
+500-episode budget; planning declares 6000 training, 960 learned validation
+and 400 reference executions. Twenty-one new tests were added; the current
+full suite completed 656 tests with 655 passes and one Windows symbolic-link
+skip. Only planning and tiny software fixtures have run.
+A fresh Colab bundle/handoff and result-collection checks come next.
+Main training remains unstarted and the held-out split stays closed.
 
 The package uses a `src` layout and will target Python 3.11 or newer.
 

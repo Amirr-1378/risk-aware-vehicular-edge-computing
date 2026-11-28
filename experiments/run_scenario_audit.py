@@ -30,9 +30,9 @@ def save_audit_report(report: dict, path: str | Path) -> None:
         destination.write(payload)
 
 
-def run_scenario_audit(*, protocol: DevelopmentProtocol | None = None, profile: str = "nominal",
+def _run_scenario_audit(*, protocol: DevelopmentProtocol | None = None, profile: str = "nominal",
                        split: str = "validation", cases: int = 2,
-                       allow_test: bool = False) -> dict:
+                       allow_test: bool = False, adapter_factory=None, episode_extras=None) -> dict:
     require_positive_int("cases", cases)
     if not isinstance(allow_test, bool):
         raise TypeError("allow_test must be boolean")
@@ -57,8 +57,11 @@ def run_scenario_audit(*, protocol: DevelopmentProtocol | None = None, profile: 
         policy_configuration = contract
         for name, policy in policies.items():
             environment = scene.environment()
-            encoder = ObservationEncoder(max_server_vehicles=spec.max_server_vehicle_slots, scales=FeatureScales())
-            adapter = DecisionAdapter(environment, encoder, gamma_per_slot=1.)
+            if adapter_factory is None:
+                encoder = ObservationEncoder(max_server_vehicles=spec.max_server_vehicle_slots, scales=FeatureScales())
+                adapter = DecisionAdapter(environment, encoder, gamma_per_slot=1.)
+            else:
+                adapter = adapter_factory(environment)
             adapter.reset(seed=episode.channel_seed)
             while not environment.terminated:
                 actions = {user_id: policy.act(observation)
@@ -78,6 +81,7 @@ def run_scenario_audit(*, protocol: DevelopmentProtocol | None = None, profile: 
             records.setdefault(name, []).append({
                 "episode_id": identifier, "scenario_fingerprint": fingerprint,
                 "elapsed_slots": environment.slot, "metrics": metrics, "accounting": accounting,
+                **(episode_extras(adapter) if episode_extras is not None else {}),
             })
     summaries = {name: episode_cost_summary([entry["metrics"]["total_cost"] for entry in episodes],
                                           alpha=plan.cvar_alpha)
@@ -105,6 +109,11 @@ def run_scenario_audit(*, protocol: DevelopmentProtocol | None = None, profile: 
         "paired_mean_cost_difference_vs_always_mec": intervals,
         "warning": "small-sample descriptive pilot; paired baseline episode intervals are not learned-agent seed uncertainty",
     }
+
+
+def run_scenario_audit(*, protocol=None, profile="nominal", split="validation", cases=2, allow_test=False):
+    """Original public reference suite, with unchanged policies and data format."""
+    return _run_scenario_audit(protocol=protocol, profile=profile, split=split, cases=cases, allow_test=allow_test)
 
 
 if __name__ == "__main__":

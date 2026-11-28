@@ -61,8 +61,10 @@ def _check_updates(episode, *, seen_before, updates_before, config):
     return seen, updates
 
 
-def _validate_budget_history(output, entries, plan, scenarios, train_keys, val_keys, config):
+def _validate_budget_history(output, entries, plan, scenarios, train_keys, val_keys, config,
+                             *, run_kind=RUN_KIND, episode_validator=None):
     """Validate a state machine, not a step-index/episode-index coincidence."""
+    episode_validator = episode_validator or _check_episode
     validated, previous = [], None
     latest_validation = None
     for index, entry in enumerate(entries):
@@ -76,7 +78,7 @@ def _validate_budget_history(output, entries, plan, scenarios, train_keys, val_k
         if set(entry["artifacts"]) != artifacts:
             raise ValueError("invalid budget-session artifact set")
         if index == 0:
-            if (phase != "initialized" or report.get("purpose") != RUN_KIND
+            if (phase != "initialized" or report.get("purpose") != run_kind
                     or any(meta[key] != 0 for key in PROGRESS_KEYS[:5])
                     or meta["model_sha256"] != meta["initial_model_sha256"]):
                 raise ValueError("invalid initial budget-session state")
@@ -99,7 +101,7 @@ def _validate_budget_history(output, entries, plan, scenarios, train_keys, val_k
                 key = train_keys[completed + offset]
                 scene = generate_scenario(scenarios.profile(plan.learning.training_profile), seed=key.scenario_seed)
                 episode = item["episode"]
-                _check_episode(episode, scene, key, clock=clock, training=True)
+                episode_validator(episode, scene, key, clock=clock, training=True)
                 if (episode["metrics"]["arrived_tasks"] != len(scene.tasks)
                         or item["scenario_manifest"] != json.loads(_canonical(scene.manifest()))):
                     raise ValueError("training chunk scene/manifest mismatch")
@@ -126,7 +128,7 @@ def _validate_budget_history(output, entries, plan, scenarios, train_keys, val_k
                     raise ValueError("incomplete validation cohort")
                 for key, episode in zip(val_keys, episodes, strict=True):
                     scene = generate_scenario(scenarios.profile(profile), seed=key.scenario_seed)
-                    _check_episode(episode, scene, key, clock=meta["training_slots"], training=False)
+                    episode_validator(episode, scene, key, clock=meta["training_slots"], training=False)
             validated.append(budget)
             latest_validation = report["validation"]
         else:
@@ -137,11 +139,12 @@ def _validate_budget_history(output, entries, plan, scenarios, train_keys, val_k
     return validated, latest_validation
 
 
-def run_learning_budget_session(*, output_directory,
+def _run_learning_session(*, output_directory,
                                  protocol: LearningBudgetProtocol | None = None,
                                  scenarios: DevelopmentProtocol | None = None,
                                  variant="log_snr_v4", algorithm="qr_dqn_cvar", agent_seed=11,
-                                 resume=False, max_additional_episodes=10) -> dict:
+                                 resume=False, max_additional_episodes=10,
+                                 run_kind, protocol_key, episode_runner, episode_validator, checkpoint_extras) -> dict:
     """Advance a single fixed chain; pause limits do not extend its total plan.
 
     Interrupted uncommitted chunks rerun the same seed prefix from the last
@@ -150,6 +153,8 @@ def run_learning_budget_session(*, output_directory,
     """
     if not isinstance(resume, bool):
         raise TypeError("resume must be boolean")
+    if protocol_key not in ("learning_budget_protocol", "own_context_protocol"):
+        raise ValueError("unknown private session protocol binding")
     require_positive_int("max_additional_episodes", max_additional_episodes)
     require_non_negative_int("agent_seed", agent_seed)
     plan = protocol if protocol is not None else LearningBudgetProtocol.load(DEFAULT_LEARNING_BUDGET_PROTOCOL)
@@ -164,10 +169,10 @@ def run_learning_budget_session(*, output_directory,
         raise ValueError(f'incompatible runtime: {preflight["missing"] + preflight["incompatible"]}')
     train_keys = [scenarios.episode_seeds("train", i) for i in range(plan.learning.training_episodes)]
     val_keys = [scenarios.episode_seeds("validation", i) for i in range(plan.learning.validation_cases)]
-    contract = json.loads(_canonical({"session_schema_version": 1, "purpose": RUN_KIND,
+    contract = json.loads(_canonical({"session_schema_version": 1, "purpose": run_kind,
         "model_contract": model_contract(), "source_sha256": preflight["provenance"]["source_sha256"],
-        "runtime_identity": preflight["runtime_identity"], "learning_budget_protocol": asdict(plan),
-        "learning_budget_protocol_sha256": plan.fingerprint, "scenario_protocol": asdict(scenarios),
+        "runtime_identity": preflight["runtime_identity"], protocol_key: asdict(plan),
+        protocol_key + "_sha256": plan.fingerprint, "scenario_protocol": asdict(scenarios),
         "scenario_protocol_sha256": scenarios.fingerprint, "algorithm": algorithm, "agent_seed": agent_seed,
         "representation_variant": variant, "representation_contract": plan.variant_contract(variant),
         "return_scope": "individual", "learning_return_contract": None, "encoder": encoder_signature(encoder),
@@ -181,15 +186,20 @@ def run_learning_budget_session(*, output_directory,
     if not resume and output.exists():
         raise FileExistsError("choose a new budget-session directory or explicitly resume")
     entries = inspect_session(output, contract) if resume else []
-    validated, latest_validation = _validate_budget_history(output, entries, plan, scenarios, train_keys, val_keys, config)
+    validated, latest_validation = _validate_budget_history(output, entries, plan, scenarios, train_keys, val_keys, config,
+        run_kind=run_kind, episode_validator=episode_validator)
     with deterministic_cpu():
         if entries:
             checkpoint_entry = next(entry for entry in reversed(entries) if "agent.pt" in entry["artifacts"])
             checkpoint = output / "steps" / f'{checkpoint_entry["step_index"]:06d}' / "agent.pt"
             agent, saved = NeuralCostAgent.load_checkpoint(checkpoint, encoder)
-            expected = {"run_kind": RUN_KIND, "session_contract_sha256": identity,
-                        "step_index": checkpoint_entry["step_index"], **checkpoint_entry["metadata"]}
-            if saved != expected or agent.config != config or agent.seed != agent_seed:
+            expected = {"run_kind": run_kind, "session_contract_sha256": identity,
+                        "step_index": checkpoint_entry["step_index"], **checkpoint_entry["metadata"],
+                        **checkpoint_extras(checkpoint_entry["metadata"]["completed_training_episodes"],
+                                            _read_report(output, checkpoint_entry))}
+            # JSON identity preserves Boolean/integer meaning; Python dict
+            # equality alone would accept 1 in place of a true boundary proof.
+            if _canonical(saved) != _canonical(expected) or agent.config != config or agent.seed != agent_seed:
                 raise ValueError("checkpoint budget-session identity/configuration mismatch")
             progress = checkpoint_entry["metadata"]
             completed, clock, initial = (progress["completed_training_episodes"], progress["training_slots"],
@@ -203,10 +213,11 @@ def run_learning_budget_session(*, output_directory,
             if not resume:
                 create_session(output, contract)
             meta = {"phase": "initialized", **_progress(agent, completed, clock, initial)}
-            entry = append_step(output, contract, meta,
-                {"purpose": RUN_KIND, "preflight": preflight, "provenance": source_provenance()},
-                lambda path: agent.save_checkpoint(path, run_metadata={"run_kind": RUN_KIND,
-                    "session_contract_sha256": identity, "step_index": 0, **meta}))
+            initial_report = {"purpose": run_kind, "preflight": preflight, "provenance": source_provenance()}
+            extras = checkpoint_extras(0, initial_report)
+            entry = append_step(output, contract, meta, initial_report,
+                lambda path: agent.save_checkpoint(path, run_metadata={"run_kind": run_kind,
+                    "session_contract_sha256": identity, "step_index": 0, **meta, **extras}))
             entries.append(entry)
         stop = min(plan.learning.training_episodes, completed + max_additional_episodes)
         while True:
@@ -217,9 +228,9 @@ def run_learning_budget_session(*, output_directory,
                     validation[profile] = []
                     for key in val_keys:
                         scene = generate_scenario(scenarios.profile(profile), seed=key.scenario_seed)
-                        report, unchanged = _episode(scene, key, encoder, agent, plan.learning, clock,
+                        report, unchanged = episode_runner(scene, key, encoder, agent, plan.learning, clock,
                                                      training=False, return_scope="individual")
-                        _check_episode(report, scene, key, clock=clock, training=False)
+                        episode_validator(report, scene, key, clock=clock, training=False)
                         if unchanged != clock:
                             raise RuntimeError("validation advanced the training clock")
                         validation[profile].append(report)
@@ -239,9 +250,9 @@ def run_learning_budget_session(*, output_directory,
                 key = train_keys[index]
                 scene = generate_scenario(scenarios.profile(plan.learning.training_profile), seed=key.scenario_seed)
                 before = clock
-                report, clock = _episode(scene, key, encoder, agent, plan.learning, clock,
+                report, clock = episode_runner(scene, key, encoder, agent, plan.learning, clock,
                                          training=True, return_scope="individual")
-                _check_episode(report, scene, key, clock=before, training=True)
+                episode_validator(report, scene, key, clock=before, training=True)
                 seen, updates = _check_updates(report, seen_before=seen, updates_before=updates, config=config)
                 if agent.seen_transitions != seen or agent.gradient_updates != updates:
                     raise RuntimeError("training transition/update budget mismatch")
@@ -250,17 +261,19 @@ def run_learning_budget_session(*, output_directory,
             _assert_identity_unchanged(contract)
             meta = {"phase": "training_chunk", **_progress(agent, completed, clock, initial)}
             step_index = len(entries)
+            chunk_report = json.loads(_canonical({"episodes": records}))
+            extras = checkpoint_extras(completed, chunk_report)
             entries.append(append_step(output, contract, meta,
-                json.loads(_canonical({"episodes": records})),
-                lambda path: agent.save_checkpoint(path, run_metadata={"run_kind": RUN_KIND,
-                    "session_contract_sha256": identity, "step_index": step_index, **meta})))
+                chunk_report,
+                lambda path: agent.save_checkpoint(path, run_metadata={"run_kind": run_kind,
+                    "session_contract_sha256": identity, "step_index": step_index, **meta, **extras})))
         checkpoint_entry = next(entry for entry in reversed(entries) if "agent.pt" in entry["artifacts"])
         complete = completed == plan.learning.training_episodes and validated == list(plan.budgets)
         validation_per_budget = len(val_keys) * len(plan.learning.validation_profiles)
-        return {"report_schema_version": 1, "purpose": RUN_KIND,
+        return {"report_schema_version": 1, "purpose": run_kind,
             "status": "complete" if complete else "incomplete", "session_contract_sha256": identity,
             "source_sha256": contract["source_sha256"], "runtime_identity": contract["runtime_identity"],
-            "learning_budget_protocol_sha256": plan.fingerprint, "model_contract": model_contract(),
+            protocol_key + "_sha256": plan.fingerprint, "model_contract": model_contract(),
             "representation_variant": variant, "algorithm": algorithm, "agent_seed": agent_seed,
             "return_scope": "individual", "training_behavior": contract["training_behavior"],
             **_progress(agent, completed, clock, initial), "planned_training_episodes": plan.learning.training_episodes,
@@ -272,6 +285,19 @@ def run_learning_budget_session(*, output_directory,
             "last_commit_sha256": entries[-1]["commit_sha256"],
             "main_training_started": False, "test_split_accessed": False, "centralized_controller": False,
             "limits": "One fixed development chain; intermediate budgets are descriptive, never validation-selected stopping/model choices."}
+
+
+def run_learning_budget_session(*, output_directory, protocol=None, scenarios=None,
+                               variant="log_snr_v4", algorithm="qr_dqn_cvar", agent_seed=11,
+                               resume=False, max_additional_episodes=10):
+    """Original budget-v1 API and contract; candidate hooks are private only."""
+    if protocol is not None and not isinstance(protocol, LearningBudgetProtocol):
+        raise TypeError("the legacy budget entry point requires LearningBudgetProtocol")
+    return _run_learning_session(output_directory=output_directory, protocol=protocol, scenarios=scenarios,
+        variant=variant, algorithm=algorithm, agent_seed=agent_seed, resume=resume,
+        max_additional_episodes=max_additional_episodes, run_kind=RUN_KIND,
+        protocol_key="learning_budget_protocol", episode_runner=_episode, episode_validator=_check_episode,
+        checkpoint_extras=lambda completed, report: {})
 
 
 def main(argv=None):

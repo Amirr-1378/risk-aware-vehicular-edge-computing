@@ -544,8 +544,38 @@ events, entity and named-RNG states exactly, including fading and fallback.
 These are mechanical unit/regression checks, not a candidate performance run.
 No new candidate configuration, study execution or Colab bundle was launched.
 
-Next is the candidate study/session protocol with resume and fixed-reference
-integration, then a fresh source/runtime-pinned Colab development handoff.
+The [candidate protocol/session integration](../docs/own_pending_context_sessions_20261128.md)
+is now implemented in `own_context_protocol.py` and
+`run_own_context_session.py`, with `configs/own_context_v1.json`. It preserves
+the common learning/physical controls, uses distinct own-context contract
+keys/purpose and enforces final-only validation at 500 episodes. Each chunk
+ends at complete episodes; report and checkpoint client proofs certify full
+drain and the correct context mode. Resume checks the whole journal and
+loaded checkpoint metadata before new episode work. Failure recovery uses
+the same fresh-directory verified-prefix mechanism as budget-v1.
+
+Private engine hooks share journal/checkpoint and fixed-policy mechanics;
+legacy public APIs and report contracts retain their original meaning.
+The new references use the own-context adapter while keeping all five
+original raw-policy rules/resources/query costs unchanged. Saved JSON
+bytes, policy assumptions, static manifests and full episode accounting
+are covered by regression fixtures. Candidate code has no held-out option,
+teacher behavior or validation-driven checkpoint selection.
+
+Print the fixed plan without creating a learner, trajectory or directory:
+
+```text
+python -m experiments.run_own_context_session --plan
+```
+
+Actual session/reference execution requires the separate explicit
+`--run-session` or `--references` mode and a fresh output directory. The
+planned 7360 physical episodes have not run; only tiny software fixtures
+exercised training/resume/references. No fresh Colab bundle or notebook has
+been launched by this milestone. Twenty-one new tests were added and the
+current full suite completed 656 tests: 655 passes and one existing Windows
+symbolic-link skip. Next is a fresh source/runtime-pinned
+Colab development handoff and result receiving/collection checks.
 Independent actors, information-only MEC, individual returns, current objective,
 default encoder, QR-CVaR and physical models remain preserved. Main training
 and held-out evaluation stay closed; announce the main Colab milestone before
