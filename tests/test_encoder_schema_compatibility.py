@@ -46,9 +46,10 @@ def fixture(encoder):
 class EncoderReplayCompatibilityTests(unittest.TestCase):
     def test_schema_versions_are_explicit_integers_only(self):
         observation, _ = fixture(encoders()[0])
-        for version in (3, 4):
-            validate_observation(replace(observation, schema_version=version))
-        for version in (True, False, 3., 4., 1, 2, 5, None, "4"):
+        for version in (3, 4, 5, 6):
+            values = observation.values + (0., 0.) if version in (5, 6) else observation.values
+            validate_observation(replace(observation, schema_version=version, values=values))
+        for version in (True, False, 3., 4., 1, 2, 7, None, "4"):
             with self.subTest(version=version), self.assertRaises(ValueError):
                 validate_observation(replace(observation, schema_version=version))
 

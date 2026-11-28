@@ -17,6 +17,7 @@ from ..entities._validation import (
 from .transitions import DecisionAdapter, DecisionTransition, EpisodeAccounting
 from .replay import validate_transition
 from .encoding import EncodedObservation
+from .own_context import OWN_CONTEXT_SCHEMAS
 
 TEAM_RETURN_SCHEMA_VERSION = 1
 TEAM_RETURN_SCOPE = "all-users-sum-v1"
@@ -50,6 +51,8 @@ class TeamDecisionTransition:
         if self.schema_version != TEAM_RETURN_SCHEMA_VERSION or self.return_scope != TEAM_RETURN_SCOPE:
             raise ValueError("unsupported team return contract")
         validate_transition(self.source)
+        if self.source.observation.schema_version in OWN_CONTEXT_SCHEMAS:
+            raise ValueError("own-issued context supports individual returns only")
         require_non_negative_float("team cost", self.cost)
         require_non_negative_float("discounted team cost", self.discounted_cost)
         gamma = require_fraction("gamma_per_slot", self.gamma_per_slot)

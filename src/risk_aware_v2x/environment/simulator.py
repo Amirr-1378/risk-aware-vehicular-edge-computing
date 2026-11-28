@@ -21,6 +21,7 @@ from ..models.randomness import RandomStreams
 from .accounting import SimulationEvent, TaskLedger, incremental_cost
 from .config import EnvironmentConfig
 from .observations import OffloadingObservation, build_observation
+from .receipts import OwnResultReceipt
 from .reserves import UserEnergyReserves
 from .wireless import WirelessState
 
@@ -132,6 +133,7 @@ class SlottedEnvironment:
         self._next_arrival = 0
         self._queries: dict[int, _Query] = {}
         self._outage_counts: dict[int, int] = {}
+        self._own_result_receipts = {user_id: [] for user_id in self.users}
         self.events: list[SimulationEvent] = []
         self.slot, self.terminated = 0, False
         self.streams = RandomStreams(seed)
@@ -273,6 +275,7 @@ class SlottedEnvironment:
             mask = self._observations[user_id].action_mask
             if action < 0 or action >= len(mask) or not mask[action]:
                 raise ValueError("action is absent or masked in received observation")
+        self._own_result_receipts = {user_id: [] for user_id in self.users}
         batch = sorted(actions, key=lambda user_id: (
             *self.tasks[self._observations[user_id].task_id].scheduling_key(self.config.slot_duration_s),
             user_id,
@@ -335,6 +338,19 @@ class SlottedEnvironment:
             self._advance_mobility()
             self._begin_slot()
         return StepResult(slot, self.observations, costs, {user_id: -cost for user_id, cost in costs.items()}, self.terminated, events)
+
+    def own_result_receipts(self, user_vehicle_id: int) -> tuple[OwnResultReceipt, ...]:
+        """Results delivered to this owner in the last successful step only.
+
+        Export no global event history, task table or server completion signal.
+        Invalid steps preserve the previous delivery view; reset clears it.
+        """
+        if not self._initialized:
+            raise RuntimeError("call reset before reading own results")
+        uid = require_non_negative_int("user_vehicle_id", user_vehicle_id)
+        if uid not in self.users:
+            raise ValueError("unknown result owner")
+        return tuple(self._own_result_receipts[uid])
 
     def _resource(self, task: Task) -> MECServer | ServerVehicle:
         if task.initial_target_kind is ExecutorKind.MEC or task.fallback_used or task.status is TaskStatus.FALLBACK_PENDING:
@@ -495,6 +511,9 @@ class SlottedEnvironment:
                 task.complete(self.current_time_s + operation.progress.active_time_s, self.config.slot_duration_s,
                               resource.server_id if isinstance(resource, MECServer) else resource.vehicle_id)
                 self.reserves.finish_task(task.task_id)
+                if task.output_size_bits > 0:
+                    self._own_result_receipts[task.owner_vehicle_id].append(OwnResultReceipt(
+                        task.owner_vehicle_id, task.task_id, task.completion_time_s, task.output_size_bits))
                 self._event("completed", task=task, time_s=task.completion_time_s)
 
     def _account_elapsed(self, starting: dict[int, TaskStatus], busy: dict[int, float]) -> None:

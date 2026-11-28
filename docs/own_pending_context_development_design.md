@@ -1,8 +1,11 @@
 # Own outstanding-task context: matched development design
 
-Status 2026-11-28: **design only, not an executable training protocol**.
-No new input, tracker, encoder, checkpoint, scenario or training run has
-been implemented or adopted. This is the single next hypothesis from the
+Status 2026-11-28: **study design, not an executable training protocol**.
+The optional local tracker, matched encoders and data/agent-checkpoint guards
+are now [implemented and tested](own_pending_context_implementation_20261128.md).
+They have not been adopted as defaults or used for research training. The
+candidate session protocol/resume integration and Colab handoff remain next.
+This is the single next hypothesis from the
 [causal observation review](causal_observation_review_20261128.md).
 Its eventual implementation must be separately versioned and tested before
 a source/runtime-pinned Colab development handoff. Main training is later.
@@ -47,7 +50,7 @@ hidden server CPU completion. Positive result sizes in the fixed development
 profile support this interpretation; zero-output requests would require an
 explicitly modeled completion acknowledgement before use in another study.
 
-Required lifecycle semantics for the future implementation:
+Required lifecycle semantics:
 
 - Start each episode with an empty client ledger. A known task identifier
   and immutable original requested work identify one entry internally;
@@ -91,6 +94,8 @@ Two opt-in encoder modes share identical feature order/dimension:
 Both use 38+15*M values (98 at M=4), the same hidden widths and parameter
 count. Record distinct context-mode signatures within a new candidate schema;
 do not reuse a v3/v4 checkpoint signature or silently pad old learned weights.
+The implemented family reserves explicit schema 5 for zero context and 6 for
+own issued context, preventing mode mixing even when both vectors are zero.
 For each seed/algorithm pair, initialization, target, optimizer, empty replay
 and RNG states must match exactly across modes. The zero-context control
 must also be trained afresh: widening the first layer changes initialization

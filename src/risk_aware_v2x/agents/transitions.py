@@ -106,9 +106,19 @@ class DecisionAdapter:
         if not self._initialized:
             raise RuntimeError("call reset before using the decision adapter")
 
+    def _reset_observation_context(self):
+        """Optional client-history initialization; default observations unchanged."""
+
+    def _encode_observation(self, observation):
+        return self.encoder.encode(observation)
+
+    def _after_environment_step(self, actions, result):
+        """Optional causal delivery hook, before encoding the next inputs."""
+
     def reset(self, *, seed: int = 0) -> dict[int, EncodedObservation]:
         self._raw = self.environment.reset(seed=seed)
-        self._observations = {user_id: self.encoder.encode(observation)
+        self._reset_observation_context()
+        self._observations = {user_id: self._encode_observation(observation)
                               for user_id, observation in self._raw.items()}
         self._pending: dict[int, _Pending] = {}
         self._prefix = {user_id: [] for user_id in self.environment.users}
@@ -128,6 +138,7 @@ class DecisionAdapter:
             raise RuntimeError("environment was stepped outside its decision adapter")
         # The kernel validates the entire batch before either layer changes state.
         result = self.environment.step(actions)
+        self._after_environment_step(actions, result)
         for user_id, action in actions.items():
             self._pending[user_id] = _Pending(self._observations[user_id], action, result.slot)
             self._has_acted.add(user_id)
@@ -142,7 +153,7 @@ class DecisionAdapter:
                 self._discounted_prefix[user_id].append(absolute_discounted)
             else:
                 raise RuntimeError("an acted user must have an open decision interval")
-        next_observations = {user_id: self.encoder.encode(observation)
+        next_observations = {user_id: self._encode_observation(observation)
                              for user_id, observation in result.observations.items()}
         transitions = []
         for user_id in sorted(tuple(self._pending)):

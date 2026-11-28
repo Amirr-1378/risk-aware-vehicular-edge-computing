@@ -140,9 +140,12 @@ The implementation milestones are:
    eight new information-boundary witnesses and 72 passing targeted tests;
    a [matched own-task-context experiment](docs/own_pending_context_development_design.md)
    is designed only, with no new inputs, training or default changes;
-25. **next:** opt-in causal client-history/context implementation and matched
-   controls, physical calibration, frozen paper protocols, adapted
-   paper/query-free MEC baselines and final evaluation.
+25. **complete:** [optional own issued-task context](docs/own_pending_context_implementation_20261128.md),
+   matched schemas 5/6, filtered result receipts, individual replay/checkpoint
+   guards, thirty new tests and exact prior-source physical checks;
+26. **next:** candidate study protocol/session and resume/baseline integration,
+   a fresh Colab development handoff, physical calibration, frozen paper
+   protocols, adapted paper/query-free MEC baselines and final evaluation.
    Main training has not started.
 
 Main training is planned for Google Colab. Notify Amir before starting that
@@ -315,13 +318,25 @@ dispatched own tasks awaiting results and absolute arrival-phase context;
 missing phase alone does not prove a boundary bug or warrant an end-time
 oracle. Eight executable witnesses plus 64 existing checks passed.
 
-The next [design-only matched study](docs/own_pending_context_development_design.md)
+The [matched study design](docs/own_pending_context_development_design.md)
 tests two causal summaries of the user's own already-issued requests against
 an equal-width zero-context control. It preserves the linear base, independent
-actors, individual costs, QR-CVaR and strong greedy. The client ledger and
-new inputs are not implemented or adopted, and no new training has started.
-Implementation/version/resume checks precede any future Colab development
-handoff. Main training remains unstarted and the held-out split stays closed.
+actors, individual costs, QR-CVaR and strong greedy.
+
+The [opt-in implementation](docs/own_pending_context_implementation_20261128.md)
+now tracks original work from local dispatch until an own final result is
+received. It adds two matched input coordinates with distinct mode schemas,
+while default v3/v4 signatures remain unchanged. No hidden remote progress,
+future arrivals or simulation end-time enters the new client summary.
+Fallback/deadline misses preserve outstanding requests; zero-output tasks
+require a future acknowledgement model and are rejected by this candidate.
+The full suite completed 635 tests: 634 passed and one Windows symbolic-link
+check skipped. Twelve fixed-action comparisons also matched the prior
+simulator's physical costs, transitions, ledgers, events and RNG states exactly.
+The optional context has not been adopted or evaluated for performance.
+Candidate session/protocol and full resume/baseline integration precede a new
+Colab development handoff. Main training remains unstarted and the held-out
+split stays closed.
 
 The package uses a `src` layout and will target Python 3.11 or newer.
 

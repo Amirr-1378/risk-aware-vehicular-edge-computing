@@ -510,10 +510,10 @@ refresh; query fields at eligible decisions are CACHE_VALID/zero remaining
 time. All 72 targeted encoder/adapter/environment tests passed. No scientific
 Python source, configuration, checkpoint or research execution changed.
 
-The [next matched development design](../docs/own_pending_context_development_design.md)
+The [matched development design](../docs/own_pending_context_development_design.md)
 specifies one opt-in factor: count and original requested work of own issued
 tasks still awaiting results, reconstructed from local admissions/result
-receipts. It has not been implemented or trained. The default linear encoder
+receipts. It has not been trained or adopted. The default linear encoder
 stays fixed, with two appended coordinates versus two zero coordinates in
 equal-width candidate controls. Neutral QR and QR-CVaR receive the same
 treatment; all twelve future chains must be initialized/trained afresh.
@@ -522,9 +522,31 @@ The proposed final-only budget is 6000 training, 960 learned validation and
 Primary nominal mean-cost differences, tail guards and all-seed/profile
 reporting are fixed in the design; no claim over greedy is presumed.
 
-Next is the separately versioned client-history interface/encoder and its
-invariance, scope and resume tests, before a new executable protocol or
-Colab development handoff. Independent actors, information-only MEC,
-individual returns, current objective, default encoder, QR-CVaR and physical
-models remain preserved. Main training and held-out evaluation stay closed;
-announce the main Colab milestone before starting it.
+The [optional client-history implementation](../docs/own_pending_context_implementation_20261128.md)
+now provides a functional owner ledger, typed final-result receipts, matched
+linear-base encoders (schema 5 zero / 6 own context), and an individual-return
+decision adapter. It consumes only received request inputs, accepted local
+dispatches and filtered own result downloads. No remote task/progress table,
+global event stream or horizon is read to construct context. Both modes reject
+zero-output tasks rather than assume a free unmodeled acknowledgement.
+
+Replay rejects wrong-mode/legacy mixtures; checkpoint signatures retain mode
+and context semantics while legacy formats remain intact. Team-return agents
+and transitions reject the candidate family. Episode-boundary metadata requires
+full drain/empty outstanding history; same-mode agent checkpoint next-update
+continuation was verified. The full candidate resumable experiment driver is
+not implemented yet and generic agent saves alone do not certify full drain.
+
+Thirty new tests and the full repository suite passed: 634 passes, one existing
+Windows symbolic-link skip out of 635 tests. Twelve fixed-action witnesses
+against the previous simulator also preserve all physical costs, transitions,
+events, entity and named-RNG states exactly, including fading and fallback.
+These are mechanical unit/regression checks, not a candidate performance run.
+No new candidate configuration, study execution or Colab bundle was launched.
+
+Next is the candidate study/session protocol with resume and fixed-reference
+integration, then a fresh source/runtime-pinned Colab development handoff.
+Independent actors, information-only MEC, individual returns, current objective,
+default encoder, QR-CVaR and physical models remain preserved. Main training
+and held-out evaluation stay closed; announce the main Colab milestone before
+starting it.

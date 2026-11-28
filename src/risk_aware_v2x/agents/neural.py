@@ -23,6 +23,7 @@ from ..models.randomness import RandomStreams
 from ..contracts import COST_MODEL_VERSION, model_contract
 from ..risk.preferences import sigmoid_mec_preference
 from .encoding import EncodedObservation, ObservationEncoder
+from .own_context import OWN_CONTEXT_SCHEMAS
 from .replay import ReplayBuffer, validate_observation, validate_transition
 from .transitions import DecisionTransition
 from .updates import bootstrap_cost_targets, cost_scores, masked_cost_actions, quantile_huber_loss
@@ -131,6 +132,8 @@ class NeuralCostAgent:
     def __init__(self, config: AgentConfig, encoder: ObservationEncoder, *, seed: int):
         if not isinstance(config, AgentConfig):
             raise TypeError("config must be AgentConfig")
+        if encoder.schema_version in OWN_CONTEXT_SCHEMAS and self.learning_return_contract() is not None:
+            raise ValueError("own-issued context supports individual returns only")
         self.config, self.seed = config, require_non_negative_int("seed", seed)
         self.signature = encoder_signature(encoder)
         self.input_dimension, self.action_count = encoder.dimension, encoder.max_server_vehicles + 1
