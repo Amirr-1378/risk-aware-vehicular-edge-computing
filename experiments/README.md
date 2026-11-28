@@ -460,6 +460,47 @@ Each chain has 8899 recorded updates and 177 target refreshes. The audit
 does not identify a unique cause of the greedy gap or alter the completed
 performance result. Producer source/runtime are retained separately from
 the new auditor provenance; exact checkpoint/resume guards are unchanged.
-Next is a separately declared logged training-return diagnostic, with
-independent actors, individual returns, current objective, QR-CVaR and
-physical models preserved. Main training and held-out evaluation stay closed.
+The subsequent logged training-return diagnostic is recorded below.
+
+`run_logged_training_return_audit.py` is a separate read-only reader of those
+same twelve journals. The [fixed specification](../docs/logged_training_return_diagnostics.md)
+requires all 339 task keys from complete training episodes 480–499, matches
+historical action/epsilon clocks, verifies exact owner-chain continuity and
+terminal boundaries, and reconciles all ordinary/discounted/prefix ledgers.
+It reconstructs individual logged returns using the actual decision-gap
+discount. Initial/final networks score only historically taken actions.
+Ordinary mean pinball, mean discrepancies and strict/inclusive quantile
+coverage retain original quantile indices and exact ties. No current-policy,
+counterfactual action-value or held-out calibration claim follows.
+
+The [executed results](../docs/logged_training_return_results_20261128.md)
+retain every arm and full diagnostics. All 60 owner chains per arm passed;
+60 terminal and 279 nonterminal observations enter the fixed strata. Final
+predictions agree more closely with historical returns than initialization,
+but final absolute discrepancies remain .486–.527 for linear and .394–.464
+for log-SNR. The positive terminal mean discrepancy is a prediction/
+observability question, not proof of faulty terminal bootstrapping. Historical
+epsilon is .05; present choices match 170–289 of 339 recorded decisions.
+Changing validation outcomes in a correctly rehashed test fixture leaves
+returns and prediction analytics unchanged.
+
+Fourteen new tests passed alongside the prior twenty-five targeted checks.
+Real acting, sampling, backward/optimizer operations, simulator steps and
+scenario generation were blocked. Source journals, all learner states and
+global RNG/settings stayed unchanged. Producer source/runtime are separately
+bound from auditor provenance. The ignored pre-forward declaration, full
+reports, execution controls, independent numerical verification and hashes
+are retained under `reports/logged-training-return-diagnostics-v1-20261128/`.
+
+For another independently declared read-only audit, select a fresh output
+outside the evidence collection; this does not resume or train the models:
+
+```text
+python -m experiments.run_logged_training_return_audit --study-dir reports/READ-ONLY-COLLECTION --output-dir reports/NEW-LOGGED-RETURN-AUDIT --cohort-episodes 20 --expected-archive-source-sha256 2abe684318cd33323bb2e94a5db41a2bef7e974028fc56355a607b8bde8a50a6 --expected-cohort-sha256 4aed54b18ef631861008a7a34f0edf7d745dbc8bc75ae4228ecd3785b5c06738
+```
+
+Next is a causal observation/return review and a separately predeclared
+matched development hypothesis before more training. Independent actors,
+information-only MEC, individual returns, current objective, default encoder,
+QR-CVaR and physical models remain preserved. Main training and held-out
+evaluation stay closed; announce the main Colab milestone before starting it.

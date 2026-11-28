@@ -132,9 +132,14 @@ The implementation milestones are:
    inspect all twelve initial/final models on the same 339 task keys from the
    last twenty complete training episodes, with unchanged learner/RNG state
    and 25 passing targeted tests;
-23. **next:** logged training-trajectory return checks, empirical calibration,
-   frozen paper protocols, adapted paper/query-free MEC baselines and final
-   evaluation. Main training has not started.
+23. **complete:** [logged training-return checks](docs/logged_training_return_results_20261128.md)
+   reconstruct the same 339 decisions and 60 owner chains per arm, reconcile
+   complete cost ledgers, and compare initial/final recorded-action quantiles
+   without training, with fourteen new passing tests;
+24. **next:** causal observation/return review and a separate matched
+   development hypothesis, physical calibration, frozen paper protocols,
+   adapted paper/query-free MEC baselines and final evaluation.
+   Main training has not started.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
@@ -285,8 +290,23 @@ scale, while risk-driven action changes vary strongly by seed. Quantile
 crossing and bootstrap residuals alone do not establish return calibration.
 Archived producer source remains separately bound to the old checkpoints;
 the new experiment-side reader has its own auditor fingerprint. Method,
-physical models, objective and learner code remain unchanged. Next is a
-separately declared logged-return diagnostic before any new training plan.
+physical models, objective and learner code remain unchanged.
+
+The [declared logged-return reader](docs/logged_training_return_diagnostics.md)
+and [executed twelve-arm comparison](docs/logged_training_return_results_20261128.md)
+now reconstruct complete per-user behavior returns on those same task keys.
+Every arm has 60 terminal and 279 nonterminal transitions; prefix and
+discounted/ordinary ledgers reconcile. Final predictions track the logged
+returns better than initialization, with remaining mean absolute discrepancies
+of .486–.527 for linear and .394–.464 for log-SNR. Terminal predictions are
+higher on average, but retrospective termination and historical exploration
+prevent interpreting this as a proven boundary bug or current-policy
+calibration. Only historically taken actions have observed returns. No
+training, simulation, teacher, actor feature or method change was introduced.
+Fourteen new tests and the prior twenty-five targeted checks passed.
+Next is a causal observation/return review and a separately declared matched
+development hypothesis before any new training plan. Main training remains
+unstarted and the held-out split stays closed.
 
 The package uses a `src` layout and will target Python 3.11 or newer.
 
