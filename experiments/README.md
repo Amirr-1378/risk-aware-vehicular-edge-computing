@@ -499,8 +499,32 @@ outside the evidence collection; this does not resume or train the models:
 python -m experiments.run_logged_training_return_audit --study-dir reports/READ-ONLY-COLLECTION --output-dir reports/NEW-LOGGED-RETURN-AUDIT --cohort-episodes 20 --expected-archive-source-sha256 2abe684318cd33323bb2e94a5db41a2bef7e974028fc56355a607b8bde8a50a6 --expected-cohort-sha256 4aed54b18ef631861008a7a34f0edf7d745dbc8bc75ae4228ecd3785b5c06738
 ```
 
-Next is a causal observation/return review and a separately predeclared
-matched development hypothesis before more training. Independent actors,
-information-only MEC, individual returns, current objective, default encoder,
-QR-CVaR and physical models remain preserved. Main training and held-out
-evaluation stay closed; announce the main Colab milestone before starting it.
+The subsequent [causal observation review](../docs/causal_observation_review_20261128.md)
+traces raw/snapshot/vector/transition information and adds eight executable
+witnesses. Time-shifted valid histories can have identical neural values but
+different remaining arrival-phase time; future random arrivals remain hidden.
+The waiting-task summary excludes already dispatched own tasks, even though
+their costs enter individual returns. True remote work and MEC load are not
+substituted for cached information. Snapshot ages evolve without a resource
+refresh; query fields at eligible decisions are CACHE_VALID/zero remaining
+time. All 72 targeted encoder/adapter/environment tests passed. No scientific
+Python source, configuration, checkpoint or research execution changed.
+
+The [next matched development design](../docs/own_pending_context_development_design.md)
+specifies one opt-in factor: count and original requested work of own issued
+tasks still awaiting results, reconstructed from local admissions/result
+receipts. It has not been implemented or trained. The default linear encoder
+stays fixed, with two appended coordinates versus two zero coordinates in
+equal-width candidate controls. Neutral QR and QR-CVaR receive the same
+treatment; all twelve future chains must be initialized/trained afresh.
+The proposed final-only budget is 6000 training, 960 learned validation and
+400 unchanged fixed-policy episodes, not an extension of the completed study.
+Primary nominal mean-cost differences, tail guards and all-seed/profile
+reporting are fixed in the design; no claim over greedy is presumed.
+
+Next is the separately versioned client-history interface/encoder and its
+invariance, scope and resume tests, before a new executable protocol or
+Colab development handoff. Independent actors, information-only MEC,
+individual returns, current objective, default encoder, QR-CVaR and physical
+models remain preserved. Main training and held-out evaluation stay closed;
+announce the main Colab milestone before starting it.

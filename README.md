@@ -136,9 +136,13 @@ The implementation milestones are:
    reconstruct the same 339 decisions and 60 owner chains per arm, reconcile
    complete cost ledgers, and compare initial/final recorded-action quantiles
    without training, with fourteen new passing tests;
-24. **next:** causal observation/return review and a separate matched
-   development hypothesis, physical calibration, frozen paper protocols,
-   adapted paper/query-free MEC baselines and final evaluation.
+24. **complete:** [causal observation/return review](docs/causal_observation_review_20261128.md),
+   eight new information-boundary witnesses and 72 passing targeted tests;
+   a [matched own-task-context experiment](docs/own_pending_context_development_design.md)
+   is designed only, with no new inputs, training or default changes;
+25. **next:** opt-in causal client-history/context implementation and matched
+   controls, physical calibration, frozen paper protocols, adapted
+   paper/query-free MEC baselines and final evaluation.
    Main training has not started.
 
 Main training is planned for Google Colab. Notify Amir before starting that
@@ -304,9 +308,20 @@ prevent interpreting this as a proven boundary bug or current-policy
 calibration. Only historically taken actions have observed returns. No
 training, simulation, teacher, actor feature or method change was introduced.
 Fourteen new tests and the prior twenty-five targeted checks passed.
-Next is a causal observation/return review and a separately declared matched
-development hypothesis before any new training plan. Main training remains
-unstarted and the held-out split stays closed.
+The [causal information review](docs/causal_observation_review_20261128.md)
+now verifies that the actor receives unassigned own backlog and stale
+snapshots, without remote progress or future-arrival truth. It omits previously
+dispatched own tasks awaiting results and absolute arrival-phase context;
+missing phase alone does not prove a boundary bug or warrant an end-time
+oracle. Eight executable witnesses plus 64 existing checks passed.
+
+The next [design-only matched study](docs/own_pending_context_development_design.md)
+tests two causal summaries of the user's own already-issued requests against
+an equal-width zero-context control. It preserves the linear base, independent
+actors, individual costs, QR-CVaR and strong greedy. The client ledger and
+new inputs are not implemented or adopted, and no new training has started.
+Implementation/version/resume checks precede any future Colab development
+handoff. Main training remains unstarted and the held-out split stays closed.
 
 The package uses a `src` layout and will target Python 3.11 or newer.
 
