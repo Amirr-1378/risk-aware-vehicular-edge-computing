@@ -222,3 +222,8 @@ trajectories remain closed. Physical calibration, adapted paper best-response
 and query-free MEC comparisons, an uncertainty-aware frozen paper protocol
 and an explicitly announced **main Colab training** milestone remain later
 work. No paper-superiority/Q1 acceptance claim follows from this design.
+
+The [2026-11-30 collection implementation](own_context_results_20261130.md)
+now verifies received candidate journals/references and enforces full-grid,
+paired, final-only reporting of these unchanged endpoints. Its software
+fixtures and artifact round trips do not execute the declared research study.

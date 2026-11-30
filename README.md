@@ -153,7 +153,12 @@ The implementation milestones are:
    [historical supplementary results](docs/deadline_energy_results_20261130.md)
    preserve all 144 learned rows and 20 shared fixed-policy rows; all 112
    targeted tests passed;
-28. **next:** a fresh Colab development source/handoff and result collection,
+28. **complete:** [own-context artifact receipt and collection](docs/own_context_results_20261130.md),
+   immutable session/reference ZIP round trips, whole-grid source/runtime/drain
+   checks, final-only paired cost and supplementary energy/deadline/MEC reports;
+   missing chains expose progress only; the full suite passed 691 tests with
+   one existing Windows symbolic-link skip, with no research study launched;
+29. **next:** a fresh Colab development source/notebook and user-run check,
    physical calibration, frozen paper
    protocols, adapted paper/query-free MEC baselines and final evaluation.
    Main training has not started.

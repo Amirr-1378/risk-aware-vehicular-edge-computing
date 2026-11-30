@@ -71,7 +71,7 @@ def run_learning_budget_references(*, output_directory, protocol=None, scenarios
     return report
 
 
-def _validation_reports(session, contract, plan, scenes):
+def _validation_reports(session, contract, plan, scenes, *, run_kind=RUN_KIND, episode_validator=None):
     """Verify immutable records; summarize no checkpoint until its whole cohort exists."""
     entries = inspect_session(session, contract)
     if not entries:
@@ -89,7 +89,7 @@ def _validation_reports(session, contract, plan, scenes):
         if index == 0:
             if (phase != "initialized" or any(meta[key] != 0 for key in PROGRESS_KEYS[:5])
                     or meta["model_sha256"] != meta["initial_model_sha256"]
-                    or record.get("purpose") != RUN_KIND
+                    or record.get("purpose") != run_kind
                     or set(entry["artifacts"]) != {"report.json", "agent.pt"}):
                 raise ValueError("invalid initialization")
         elif phase == "training_chunk":
@@ -109,6 +109,8 @@ def _validation_reports(session, contract, plan, scenes):
                     raise ValueError("invalid training chunk record")
                 episode = item["episode"]
                 _episode_identity(episode, scenes, plan.learning.training_profile, "train", number, clock, True)
+                if episode_validator is not None:
+                    episode_validator(episode)
                 seen, updates = _check_updates(episode, seen_before=seen, updates_before=updates, config=config)
                 clock = episode["training_slots_after"]
             if (meta["training_slots"] != clock or meta["seen_transitions"] != seen
@@ -128,6 +130,8 @@ def _validation_reports(session, contract, plan, scenes):
                 _episodes(episodes, profile=profile, count=plan.learning.validation_cases)
                 for number, episode in enumerate(episodes):
                     _episode_identity(episode, scenes, profile, "validation", number, meta["training_slots"], False)
+                    if episode_validator is not None:
+                        episode_validator(episode)
             reports[completed] = validation
             validated.append(completed)
         else:

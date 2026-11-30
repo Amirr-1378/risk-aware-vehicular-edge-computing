@@ -573,7 +573,7 @@ Actual session/reference execution requires the separate explicit
 planned 7360 physical episodes have not run; only tiny software fixtures
 exercised training/resume/references. No fresh Colab bundle or notebook has
 been launched by this milestone. Twenty-one new tests were added and the
-current full suite completed 656 tests: 655 passes and one existing Windows
+full suite at that milestone completed 656 tests: 655 passes and one existing Windows
 symbolic-link skip. Next is a fresh source/runtime-pinned
 Colab development handoff and result receiving/collection checks.
 Independent actors, information-only MEC, individual returns, current objective,
@@ -604,8 +604,36 @@ protocol is changed. Original source/runtime identities remain recorded
 separately from the auditor. Incomplete grids fail without partial comparison;
 the CLI never trains, resumes, constructs test scenarios or deserializes
 checkpoints. The generic metric functions support future own-context
-collection using its existing terminal records; the new Colab handoff and
-own-context receiving/collection workflow remain pending. See the
+collection using its existing terminal records; the new Colab handoff remains
+pending. See the
 [definition and aggregation contract](../docs/deadline_energy_metric.md) and
 [complete historical supplementary results](../docs/deadline_energy_results_20261130.md).
 All 112 targeted tests passed, including fifteen new metric/report tests.
+
+The [own-context receiving/collection milestone](../docs/own_context_results_20261130.md)
+now implements `own_context_artifacts.py` and `own_context_results.py`.
+Export/receipt preserves original session/reference bytes and source/runtime
+identity, with SHA256 inventories, bounded portable ZIP validation and fresh
+destinations. The collector checks every available journal hash, complete
+drain, client proofs, owner accounting, training/validation pairing and the
+whole source/runtime/protocol/seed contract without loading tensors or running
+episodes. Missing/partial chains produce progress only; a learned grid without
+fixed references is explicitly awaiting them, with no claimed greedy gap.
+
+```text
+python -m experiments.own_context_artifacts export --directory PATH_TO_CHAIN --archive PATH_TO_NEW_SESSION_ZIP
+python -m experiments.own_context_artifacts receive --archive PATH_TO_ZIP --directory PATH_TO_FRESH_RECEIVED_DIRECTORY --expected-archive-sha256 EXPORTED_ARCHIVE_SHA256 --expected-source-sha256 PRODUCER_SOURCE_SHA256
+python -m experiments.own_context_results --study-dir PATH_TO_OWN_CONTEXT_STUDY --output reports/NEW-own-context-summary.json --expected-source-sha256 PRODUCER_SOURCE_SHA256
+```
+
+Final reporting retains all arms, algorithms, seeds and profiles. It includes
+per-model cost risks, paired own-minus-zero episode/seed differences, unchanged
+primary mean-cost/tail controls, shared fixed-policy results, and supplementary
+full vehicle energy per on-time result beside deadline compliance and MEC
+workload. Null energy denominators stay visible. No seed/profile tails are
+pooled and no automatic adoption, early stopping or superiority decision is
+made. Twenty-one new tests cover the small complete grid and exact artifact
+round trips; the final full suite completed 692 tests with 691 passes and one
+existing Windows symbolic-link skip. The 7360-episode research study has not run; the fresh Colab bundle
+and user-run development check are the next milestone. Main training stays
+unstarted and must be announced to Amir before execution.

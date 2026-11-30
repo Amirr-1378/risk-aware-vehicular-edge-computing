@@ -8,6 +8,11 @@ its 400 reference episodes, main training and held-out evaluation have not
 started.** A fresh source/runtime-pinned Colab bundle and receiving/collection
 workflow remain the next milestone.
 
+Update 2026-11-30: [artifact receipt and complete-grid collection](own_context_results_20261130.md)
+are now implemented and tested separately, including the supplementary
+deadline-energy endpoint. Fresh source/Colab preparation and user execution
+remain pending; no research session/reference episode was added.
+
 The [2026-11-30 supplementary metric](deadline_energy_metric.md) is computable
 from the terminal metrics this driver already saves: all modeled vehicle
 energy / on-time result count. Future collection must report it alongside

@@ -115,8 +115,10 @@ and `--scenario-protocol`; it has no training, resume or test-access option.
 An incomplete grid produces an error without writing a partial comparison or
 dropping a missing seed. The generic functions are available for the future
 own-context collector; this historical-grid CLI does not relabel own-context
-sessions as legacy budget sessions. That receiving/collection milestone and
-the new Colab bundle remain pending.
+sessions as legacy budget sessions. The separate
+[own-context receiving/collection workflow](own_context_results_20261130.md)
+now includes this metric in every complete model/reference summary. The new
+Colab bundle remains pending.
 
 The completed historical study retains its original producer source SHA
 `2abe684318cd33323bb2e94a5db41a2bef7e974028fc56355a607b8bde8a50a6`
