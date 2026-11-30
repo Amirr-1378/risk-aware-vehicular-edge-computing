@@ -146,7 +146,14 @@ The implementation milestones are:
 26. **complete:** [own-context protocol and resumable sessions](docs/own_pending_context_sessions_20261128.md),
    final-only evaluation, client full-drain checkpoint proofs, matched
    continuation and unchanged shared fixed-policy integration;
-27. **next:** a fresh Colab development source/handoff and result collection,
+27. **complete:** [supplementary vehicle energy per on-time result](docs/deadline_energy_metric.md),
+   derived from existing full-drain metrics with all query/interrupted/fallback
+   energy; reports retain every seed/profile alongside deadline compliance and
+   MEC workload, with unchanged objective, rewards and primary criterion;
+   [historical supplementary results](docs/deadline_energy_results_20261130.md)
+   preserve all 144 learned rows and 20 shared fixed-policy rows; all 112
+   targeted tests passed;
+28. **next:** a fresh Colab development source/handoff and result collection,
    physical calibration, frozen paper
    protocols, adapted paper/query-free MEC baselines and final evaluation.
    Main training has not started.

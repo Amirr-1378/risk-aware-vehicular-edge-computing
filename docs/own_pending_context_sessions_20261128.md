@@ -8,6 +8,12 @@ its 400 reference episodes, main training and held-out evaluation have not
 started.** A fresh source/runtime-pinned Colab bundle and receiving/collection
 workflow remain the next milestone.
 
+The [2026-11-30 supplementary metric](deadline_energy_metric.md) is computable
+from the terminal metrics this driver already saves: all modeled vehicle
+energy / on-time result count. Future collection must report it alongside
+deadline compliance and MEC workload for all arms/seeds/profiles. No producer
+report, session code, JSON protocol or primary criterion was changed to add it.
+
 ## Fixed protocol and experiment boundary
 
 [OwnContextProtocol](../experiments/own_context_protocol.py) loads

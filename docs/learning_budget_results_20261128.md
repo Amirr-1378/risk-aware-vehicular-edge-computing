@@ -6,6 +6,12 @@ Log-SNR reduces the gap relative to the linear representation for QR-CVaR in the
 
 All 9280 planned physical executions are retained: 6000 training, 2880 learned validation and 400 shared fixed-policy references. Collection is complete, but the physical parameters remain synthetic and uncalibrated. Main training, held-out paper evaluation and any final representation decision remain unstarted.
 
+The [2026-11-30 supplementary analysis](deadline_energy_results_20261130.md)
+derives all vehicle energy per on-time result from these existing records,
+alongside deadline compliance and MEC workload. It retains every seed,
+budget and profile; producer artifacts and these cost-based conclusions
+remain unchanged. This added endpoint is post-hoc development reporting.
+
 ## Metric and comparison contract
 
 Each risk row uses 20 equally weighted full-drain episode-total costs for one model, budget and profile. CVaR .9 consequently averages the upper two episode costs. Cost is dimensionless and includes every task in the episode; it is not per-task cost. Profiles differ in workload and are compared to their own matched baseline, without pooling profile costs.

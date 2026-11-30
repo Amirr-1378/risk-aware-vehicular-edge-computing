@@ -175,6 +175,14 @@ For 20 cases/model/profile, CVaR .9 is the mean of the largest two episode
 costs; its small-sample uncertainty must be explicit. Three training seeds
 are not sufficient evidence of a broadly superior method.
 
+The 2026-11-30 [supplementary energy endpoint](deadline_energy_metric.md)
+adds total modeled vehicle energy (including query, interrupted attempts,
+late tasks and fallback) per result delivered by deadline. Report it with
+deadline compliance and the existing MEC workload share for every seed and
+profile. It is derived from saved terminal metrics and does not alter the
+primary mean-cost comparison, tail guard, reward, weights or selection rule.
+Keep zero-on-time denominators as explicit undefined rows; do not drop them.
+
 Compare both arms separately with combined-cost greedy on mean and tail
 cost; a context-versus-zero gain does not establish a greedy win. Never
 claim simultaneous mean/tail dominance if only one endpoint improves.

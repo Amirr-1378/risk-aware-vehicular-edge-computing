@@ -580,3 +580,32 @@ Independent actors, information-only MEC, individual returns, current objective,
 default encoder, QR-CVaR and physical models remain preserved. Main training
 and held-out evaluation stay closed; announce the main Colab milestone before
 starting it.
+
+`deadline_energy_metrics.py` derives the supplementary total modeled UV+SV
+energy per task whose result arrives by deadline, using saved full-drain
+terminal metrics. Query, interrupted-attempt, fallback and late-task energy
+remain in the numerator. Zero on-time denominators are null with explicit
+counts/status; no episode or seed is removed. Within a model/budget/profile,
+the ratio is sum energy / sum on-time results, not mean episode ratios.
+
+`report_deadline_energy.py` verifies the entire historical learning-budget
+grid and shared fixed references before publishing a separate read-only
+analysis. It keeps all model/seed/budget/profile rows, paired greedy energy
+gaps, per-episode records and separate across-seed statistics. Reports show
+deadline compliance, mean final-MEC workload share and direct-MEC/fallback
+task fractions together. Output must be fresh and outside the input grid:
+
+```text
+python -m experiments.report_deadline_energy --study-dir PATH_TO_COMPLETE_BUDGET_GRID --output-dir reports/NEW-deadline-energy
+```
+
+No producer/session/physical-model/objective/primary-criterion code or JSON
+protocol is changed. Original source/runtime identities remain recorded
+separately from the auditor. Incomplete grids fail without partial comparison;
+the CLI never trains, resumes, constructs test scenarios or deserializes
+checkpoints. The generic metric functions support future own-context
+collection using its existing terminal records; the new Colab handoff and
+own-context receiving/collection workflow remain pending. See the
+[definition and aggregation contract](../docs/deadline_energy_metric.md) and
+[complete historical supplementary results](../docs/deadline_energy_results_20261130.md).
+All 112 targeted tests passed, including fifteen new metric/report tests.
