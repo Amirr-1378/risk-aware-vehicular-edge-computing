@@ -698,3 +698,20 @@ comparison tables and no shared references. No new episode or update was run
 locally and no scientific source/protocol changed. Keep all remaining chains
 and 400 new references in scope; do not infer a greedy win or select/extend
 this chain from its outcomes. Main training and held-out evaluation stay closed.
+
+The [second own-context development chain](../docs/own_context_chain_2_20261201.md),
+`zero_context / qr_dqn_cvar / seed 11`, also passed receipt/journal and all-51-
+checkpoint checks at 500 training/80 validation episodes. It recorded 103812
+slots, 8930 transitions, 8899 updates and 177 target refreshes. Source/runtime,
+shared controls, equal initial learner states and all 500 training plus 80
+validation scene/seed pairs match chain 1. Its schema-5 context coordinates
+are zero throughout retained replay, with equal 98-coordinate input width.
+
+Evidence remains under ignored
+`reports/colab-own-context-chain-2-bc5c7ff-20261201/`. A read-only hard-linked
+collection view verifies two complete chains and ten missing, with no partial
+performance/seed/primary table or references. Both payloads' bytes remain
+unchanged; never train into or mutate that view. In total 102 checkpoints are
+verified. No new episode or optimizer update was run locally and no scientific
+Python/protocol changed. Keep the remaining ten chains and 400 new references
+in scope before complete-grid comparison; main training/test access stay closed.

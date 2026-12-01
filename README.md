@@ -169,9 +169,11 @@ The implementation milestones are:
 31. **in progress:** the fixed own-context development study;
    [chain 1](docs/own_context_chain_1_20261201.md), own context/QR-CVaR/seed 11,
    passed receipt/journal/all-51-checkpoint checks at 500 training and 80 final
-   validation episodes. One of twelve chains is verified; no partial-grid
+   validation episodes. Its [matched zero-context control](docs/own_context_chain_2_20261201.md)
+   also passed all 51 checkpoint checks and initial-state/scene pairing.
+   Two of twelve chains and 102 checkpoints are verified; no partial-grid
    comparison is published;
-32. **next:** receive the remaining eleven chains and 400 shared references,
+32. **next:** receive the remaining ten chains and 400 shared references,
    collect the complete fixed grid, then proceed to
    physical calibration, frozen paper
    protocols, adapted paper/query-free MEC baselines and final evaluation.
