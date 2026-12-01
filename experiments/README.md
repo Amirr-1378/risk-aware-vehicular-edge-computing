@@ -715,3 +715,21 @@ unchanged; never train into or mutate that view. In total 102 checkpoints are
 verified. No new episode or optimizer update was run locally and no scientific
 Python/protocol changed. Keep the remaining ten chains and 400 new references
 in scope before complete-grid comparison; main training/test access stay closed.
+
+The [third own-context development chain](../docs/own_context_chain_3_20261201.md),
+`zero_context / qr_dqn / seed 11`, passed receipt/journal and all-51-checkpoint
+checks at 500 training/80 validation episodes: 104141 slots, 8930 transitions,
+8899 updates and 177 target refreshes. The QR control's effective risk weight
+is zero while the stored shared weight remains .5. Compared with chain 2,
+only the declared algorithm/configuration field changes; input schema 5,
+98-coordinate width, network, optimizer, seeds and all other controls match.
+All three models' initial training states and 500 training/80 validation
+scene/seed pairs match. Context coordinates remain zero throughout its replay.
+
+Evidence remains under ignored
+`reports/colab-own-context-chain-3-bc5c7ff-20261201/`. Its read-only collection
+view reports three complete chains and nine missing, with no partial
+performance/seed/primary table or references. In total 153 checkpoints are
+verified. No new episode/update was run locally and no scientific source or
+protocol changed. Keep all remaining chains and 400 shared references in scope;
+main training and held-out access remain closed.

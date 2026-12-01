@@ -171,9 +171,11 @@ The implementation milestones are:
    passed receipt/journal/all-51-checkpoint checks at 500 training and 80 final
    validation episodes. Its [matched zero-context control](docs/own_context_chain_2_20261201.md)
    also passed all 51 checkpoint checks and initial-state/scene pairing.
-   Two of twelve chains and 102 checkpoints are verified; no partial-grid
+   The [neutral QR zero-context control](docs/own_context_chain_3_20261201.md)
+   also passed all 51 checkpoint checks and matched-input/initial-state checks.
+   Three of twelve chains and 153 checkpoints are verified; no partial-grid
    comparison is published;
-32. **next:** receive the remaining ten chains and 400 shared references,
+32. **next:** receive the remaining nine chains and 400 shared references,
    collect the complete fixed grid, then proceed to
    physical calibration, frozen paper
    protocols, adapted paper/query-free MEC baselines and final evaluation.
