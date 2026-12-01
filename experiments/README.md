@@ -682,3 +682,19 @@ producer identities, scientific Python and protocol JSON are unchanged. The
 models planned after recording this milestone. Exact source/runtime resume
 guards remain in force; Windows inspection is not Linux training resume.
 Provide Amir precise new-cell placement for subsequent Colab controls.
+
+The first [own-context development chain](../docs/own_context_chain_1_20261201.md),
+`own_issued_context / qr_dqn_cvar / seed 11`, is now received and verified at
+500 training episodes and 80 final validation cases. Its 51 checkpoints and
+52 journal generations match the source/runtime/protocol, fresh initialization
+and reported 10/100/final progress. It recorded 104023 slots, 8930 transitions,
+8899 updates and 177 target refreshes. All four 20-case validation cohorts are
+complete and frozen; energy/deadline/MEC fields are retained for final reporting.
+
+Evidence remains under ignored
+`reports/colab-own-context-chain-1-bc5c7ff-20261201/`. The whole-grid collector
+reports one complete chain and eleven missing, with no model/seed/primary
+comparison tables and no shared references. No new episode or update was run
+locally and no scientific source/protocol changed. Keep all remaining chains
+and 400 new references in scope; do not infer a greedy win or select/extend
+this chain from its outcomes. Main training and held-out evaluation stay closed.
