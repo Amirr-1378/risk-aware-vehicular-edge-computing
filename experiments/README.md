@@ -733,3 +733,20 @@ performance/seed/primary table or references. In total 153 checkpoints are
 verified. No new episode/update was run locally and no scientific source or
 protocol changed. Keep all remaining chains and 400 shared references in scope;
 main training and held-out access remain closed.
+
+The [fourth own-context development chain](../docs/own_context_chain_4_20261201.md),
+`own_issued_context / qr_dqn / seed 11`, passed receipt/journal and all-51-
+checkpoint checks at 500 training/80 validation episodes: 104153 slots, 8930
+transitions, 8899 updates and 177 target refreshes. It completes the two-mode/
+two-algorithm seed-11 block. All four initial training states and all 500
+training/80 validation scene/seed pairs match; only declared context/risk
+factor fields differ. Neutral QR keeps effective risk weight zero and the
+stored common weight .5, with unchanged cost/reward/primary controls.
+
+Evidence remains under ignored
+`reports/colab-own-context-chain-4-bc5c7ff-20261201/`. Its read-only collection
+view reports four complete chains and eight missing, with no partial
+performance/seed/primary table or references. In total 204 unique checkpoints
+are verified. No new episode/update was run locally and no scientific source
+or protocol changed. Keep seeds 29/47 and all 400 shared references in scope;
+main training and held-out access remain closed.
