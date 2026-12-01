@@ -177,9 +177,11 @@ The implementation milestones are:
    completed the paired seed-11 block, with all 51 checkpoints verified.
    The [first seed-29 replication](docs/own_context_chain_5_20261201.md)
    passed all 51 checkpoint checks and shared-scene pairing.
-   Five of twelve chains and 255 checkpoints are verified; no partial-grid
+   Its [matched zero-context control](docs/own_context_chain_6_20261201.md)
+   passed all 51 checkpoint checks and same-seed initial-state pairing.
+   Six of twelve chains and 306 checkpoints are verified; no partial-grid
    comparison is published;
-32. **next:** receive the remaining seven chains and 400 shared references,
+32. **next:** receive the remaining six chains and 400 shared references,
    collect the complete fixed grid, then proceed to
    physical calibration, frozen paper
    protocols, adapted paper/query-free MEC baselines and final evaluation.
