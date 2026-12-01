@@ -5,6 +5,11 @@ path and a read-only complete-grid collector. These are verified with small
 software fixtures. **The declared twelve-chain study and its 400 fixed-policy
 episodes have not run.** The fresh source-pinned Colab bundle remains next.
 
+Follow-up: the [fresh Colab handoff](own_context_colab_handoff_20261130.md)
+is now prepared separately, using this milestone's pinned producer/source
+with distinct notebook/helper checksums. User runtime checks and research
+execution remain pending.
+
 The [protocol](../experiments/configs/own_context_v1.json), primary nominal
 QR-CVaR mean episode-cost comparison, model-CVaR tail guard, cost/reward,
 weights, physical models and independent vehicle actors remain unchanged.

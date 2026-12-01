@@ -637,3 +637,31 @@ round trips; the final full suite completed 692 tests with 691 passes and one
 existing Windows symbolic-link skip. The 7360-episode research study has not run; the fresh Colab bundle
 and user-run development check are the next milestone. Main training stays
 unstarted and must be announced to Amir before execution.
+
+The [fresh own-context Colab handoff](../docs/own_context_colab_handoff_20261130.md)
+is prepared in `notebooks/colab_own_context.ipynb`, with separately hashed
+`notebooks/own_context_colab.py`, a local archive builder and Persian guide.
+It pins producer commit `bc5c7ff`, source
+`4da136b12ce503e8a43f6912812ff6ede5aee8ed79cd7f7c2816db135f73e2cd`.
+All action flags are off; ZIP and helper checksums precede imports, metadata
+preflight/planning and any explicitly mounted Drive action.
+
+The separate one-model runtime check has four fresh training episodes and
+one frozen validation case per profile (eight physical episodes), with one
+training episode per invocation by default. Its output/protocol/model stay
+separate from the study. Study/reference gates verify its complete recorded
+proof and positive updates. No small-check checkpoint or replay initializes
+the study. Full study controls, references, exports and collection use the
+existing producer APIs; main training and held-out access remain closed.
+
+```text
+python -m notebooks.prepare_own_context_colab --output-dir reports/NEW-own-context-handoff
+```
+
+The builder reads an immutable local commit and fills transfer digests in its
+notebook copy. It neither trains nor publishes. Fourteen new tests and all 77
+targeted checks passed, including fresh-process bootstrap and negative transfer
+gates. Producer Python, protocol JSON and earlier notebooks are unchanged.
+Next: receive Amir's Colab preflight/plan, then review the small run and archive
+before launching the development grid. See the
+[Persian guide](../notebooks/own_context_colab_guide_fa.md).

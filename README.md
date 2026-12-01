@@ -158,7 +158,12 @@ The implementation milestones are:
    checks, final-only paired cost and supplementary energy/deadline/MEC reports;
    missing chains expose progress only; the full suite passed 691 tests with
    one existing Windows symbolic-link skip, with no research study launched;
-29. **next:** a fresh Colab development source/notebook and user-run check,
+29. **complete:** [fresh Colab handoff preparation](docs/own_context_colab_handoff_20261130.md),
+   pinned producer ZIP, separately hashed notebook/helper, Persian guide,
+   isolated eight-episode runtime check and 77 passing targeted tests;
+   no user Colab run or new research training has started;
+30. **next:** receive user-run Colab preflight/plan and the separate small
+   runtime check, then the fixed development study,
    physical calibration, frozen paper
    protocols, adapted paper/query-free MEC baselines and final evaluation.
    Main training has not started.
