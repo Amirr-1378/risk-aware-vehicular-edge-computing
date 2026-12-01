@@ -162,8 +162,11 @@ The implementation milestones are:
    pinned producer ZIP, separately hashed notebook/helper, Persian guide,
    isolated eight-episode runtime check and 77 passing targeted tests;
    no user Colab run or new research training has started;
-30. **next:** receive user-run Colab preflight/plan and the separate small
-   runtime check, then the fixed development study,
+30. **complete:** [received own-context Colab runtime check](docs/own_context_colab_smoke_verification_20261201.md),
+   four training/four frozen validation episodes, explicit saved-prefix
+   continuation, five verified checkpoints, 75 transitions and 44 updates;
+   supplementary energy/deadline/MEC fields verified without new training;
+31. **next:** begin the fixed own-context development study with fresh models,
    physical calibration, frozen paper
    protocols, adapted paper/query-free MEC baselines and final evaluation.
    Main training has not started.

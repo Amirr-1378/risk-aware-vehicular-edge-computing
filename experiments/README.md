@@ -665,3 +665,20 @@ gates. Producer Python, protocol JSON and earlier notebooks are unchanged.
 Next: receive Amir's Colab preflight/plan, then review the small run and archive
 before launching the development grid. See the
 [Persian guide](../notebooks/own_context_colab_guide_fa.md).
+
+The [received own-context Colab runtime check](../docs/own_context_colab_smoke_verification_20261201.md)
+has now passed archive/receipt, journal, scientific-contract and all-five-
+checkpoint checks. Its separate four-episode training sequence preserved the
+first saved prefix and completed with 839 training slots, 75 transitions and
+44 updates; all four final validation profiles completed with frozen progress.
+The existing energy-per-on-time-result, deadline and MEC metrics are available
+in every validation record. Receipt copies, checkpoint audits and hashes are
+retained under ignored `reports/colab-own-context-smoke-bc5c7ff-20261201/`.
+
+This was one small runtime check, with no greedy comparison, convergence or
+paper-superiority claim. No new episode or optimizer update was run locally;
+producer identities, scientific Python and protocol JSON are unchanged. The
+12-chain study/400 shared references remain unstarted, with fresh study
+models planned after recording this milestone. Exact source/runtime resume
+guards remain in force; Windows inspection is not Linux training resume.
+Provide Amir precise new-cell placement for subsequent Colab controls.

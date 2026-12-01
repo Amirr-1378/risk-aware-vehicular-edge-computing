@@ -9,6 +9,11 @@ A ready folder is retained under ignored
 **No user Colab runtime check, research chain, 400-reference run, main training
 or held-out evaluation has started in this milestone.**
 
+Follow-up 2026-12-01: the separate user-run small check and its archive have
+now passed [received-artifact verification](own_context_colab_smoke_verification_20261201.md).
+The source/helper/notebook package is unchanged. Research chains, shared
+references, main training and held-out evaluation remain unstarted.
+
 First Amir uploads the matching notebook, `source.zip` and helper, runs source
 verification, preflight and plan, optionally mounts Drive, then sends those
 outputs. After review, the separate small runtime check precedes full chains.
