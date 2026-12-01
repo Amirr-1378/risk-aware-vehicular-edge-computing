@@ -421,9 +421,9 @@ There are zero mean-cost and zero CVaR wins over combined-cost greedy in all
 keep individual model CVaRs separate; no policy/seed tail pooling or
 significance claim is made.
 
-At 500 episodes, linear QR-CVaR mean cost is 18.55–26.35% above greedy across
-profiles, and log-SNR QR-CVaR is 6.30–13.76% above. Corresponding mean-of-model
-CVaR gaps are 19.60–30.64% and 10.71–15.51%. These are profile ranges of three
+At 500 episodes, linear QR-CVaR mean cost is 18.55â€“26.35% above greedy across
+profiles, and log-SNR QR-CVaR is 6.30â€“13.76% above. Corresponding mean-of-model
+CVaR gaps are 19.60â€“30.64% and 10.71â€“15.51%. These are profile ranges of three
 seed averages, not confidence intervals. Log-SNR improves the QR-CVaR
 representation comparison in those averages, but is not adopted as a new
 default. QR-CVaR-versus-neutral-QR effects vary by profile and seed. Lower
@@ -443,7 +443,7 @@ cohort. Numerical analytics exclude validation outcomes; integrity scans
 still read and hash all committed files. It does not resume a learner.
 
 The [executed twelve-chain check](../docs/budget_training_diagnostic_results_20261128.md)
-selected exactly 339 episode/user/task keys from training indices 480–499 in
+selected exactly 339 episode/user/task keys from training indices 480â€“499 in
 every arm. All weights, targets, optimizer/replay/exploration state and global
 RNG/settings stayed unchanged. Real audit calls to acting, sampling,
 backward/optimizer steps, simulation and scenario generation were blocked.
@@ -453,7 +453,7 @@ validation-value isolation. Small synthetic training fixtures belong to unit
 tests only; the real diagnostic generated no new trajectories or updates.
 
 Linear inputs retain extreme SNR mass, but final valid-action atom maxima
-are 2.347–2.651, versus initial maxima about 164145–188265. Log-SNR initial
+are 2.347â€“2.651, versus initial maxima about 164145â€“188265. Log-SNR initial
 and final maxima remain of order one. CVaR ranking effects differ greatly
 by seed, and more crossings in log-SNR do not establish worse calibration.
 Each chain has 8899 recorded updates and 177 target refreshes. The audit
@@ -464,7 +464,7 @@ The subsequent logged training-return diagnostic is recorded below.
 
 `run_logged_training_return_audit.py` is a separate read-only reader of those
 same twelve journals. The [fixed specification](../docs/logged_training_return_diagnostics.md)
-requires all 339 task keys from complete training episodes 480–499, matches
+requires all 339 task keys from complete training episodes 480â€“499, matches
 historical action/epsilon clocks, verifies exact owner-chain continuity and
 terminal boundaries, and reconciles all ordinary/discounted/prefix ledgers.
 It reconstructs individual logged returns using the actual decision-gap
@@ -477,10 +477,10 @@ The [executed results](../docs/logged_training_return_results_20261128.md)
 retain every arm and full diagnostics. All 60 owner chains per arm passed;
 60 terminal and 279 nonterminal observations enter the fixed strata. Final
 predictions agree more closely with historical returns than initialization,
-but final absolute discrepancies remain .486–.527 for linear and .394–.464
+but final absolute discrepancies remain .486â€“.527 for linear and .394â€“.464
 for log-SNR. The positive terminal mean discrepancy is a prediction/
 observability question, not proof of faulty terminal bootstrapping. Historical
-epsilon is .05; present choices match 170–289 of 339 recorded decisions.
+epsilon is .05; present choices match 170â€“289 of 339 recorded decisions.
 Changing validation outcomes in a correctly rehashed test fixture leaves
 returns and prediction analytics unchanged.
 
@@ -750,3 +750,21 @@ performance/seed/primary table or references. In total 204 unique checkpoints
 are verified. No new episode/update was run locally and no scientific source
 or protocol changed. Keep seeds 29/47 and all 400 shared references in scope;
 main training and held-out access remain closed.
+
+
+The [fifth own-context development chain](../docs/own_context_chain_5_20261201.md),
+`own_issued_context / qr_dqn_cvar / seed 29`, passed receipt, journal and all
+51 checkpoint checks at 500 training / 80 final validation episodes. Its
+8930 transitions, 8899 updates and 177 target refreshes match the journal.
+Fresh seed-29 weights and RNG differ from seed 11, while all 500 training
+and 80 validation exogenous inputs pair with each preceding chain. A local
+Windows initialization reconstruction differed in first-layer weights/biases;
+that additional assertion is explicitly not counted as passed, and no
+cross-platform reproduction or resume guarantee is claimed. Original producer
+data and exact source/runtime guards remain unchanged. The five-chain
+collection reports incomplete (seven missing, plus 400 references), with
+255 unique checkpoints verified and no partial performance/primary table.
+Supplementary energy per on-time result, deadline compliance and MEC workload
+remain retained alongside unchanged primary cost/risk controls. Next receive
+the matched zero-context QR-CVaR seed-29 control using the same fixed package.
+Main training and test evaluation remain unstarted.

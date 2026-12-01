@@ -175,9 +175,11 @@ The implementation milestones are:
    also passed all 51 checkpoint checks and matched-input/initial-state checks.
    The [neutral QR own-context control](docs/own_context_chain_4_20261201.md)
    completed the paired seed-11 block, with all 51 checkpoints verified.
-   Four of twelve chains and 204 checkpoints are verified; no partial-grid
+   The [first seed-29 replication](docs/own_context_chain_5_20261201.md)
+   passed all 51 checkpoint checks and shared-scene pairing.
+   Five of twelve chains and 255 checkpoints are verified; no partial-grid
    comparison is published;
-32. **next:** receive the remaining eight chains and 400 shared references,
+32. **next:** receive the remaining seven chains and 400 shared references,
    collect the complete fixed grid, then proceed to
    physical calibration, frozen paper
    protocols, adapted paper/query-free MEC baselines and final evaluation.
@@ -311,8 +313,8 @@ The [complete study analysis](docs/learning_budget_results_20261128.md) and
 all 144 learned model/budget/profile rows and 20 fixed-policy/profile rows.
 The unchanged collector returned `complete`. No learned row at any declared
 budget has lower mean episode cost or CVaR .9 than matched combined-cost
-greedy. At budget 500, log-SNR QR-CVaR has mean cost 6.30–13.76% higher than
-greedy across profiles; the linear counterpart is 18.55–26.35% higher.
+greedy. At budget 500, log-SNR QR-CVaR has mean cost 6.30â€“13.76% higher than
+greedy across profiles; the linear counterpart is 18.55â€“26.35% higher.
 These ranges describe three-seed profile averages, not confidence intervals.
 Mean model CVaR also remains higher, and the CVaR-versus-neutral-QR effect is
 profile-dependent. Both QR-CVaR representations use a smaller mean SV-workload
@@ -340,7 +342,7 @@ now reconstruct complete per-user behavior returns on those same task keys.
 Every arm has 60 terminal and 279 nonterminal transitions; prefix and
 discounted/ordinary ledgers reconcile. Final predictions track the logged
 returns better than initialization, with remaining mean absolute discrepancies
-of .486–.527 for linear and .394–.464 for log-SNR. Terminal predictions are
+of .486â€“.527 for linear and .394â€“.464 for log-SNR. Terminal predictions are
 higher on average, but retrospective termination and historical exploration
 prevent interpreting this as a proven boundary bug or current-policy
 calibration. Only historically taken actions have observed returns. No
