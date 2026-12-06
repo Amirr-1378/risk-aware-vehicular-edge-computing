@@ -785,3 +785,21 @@ published. Supplementary energy per on-time result, deadline compliance and
 MEC workload remain available for every profile; primary cost/risk controls
 and immutable source are unchanged. Next receive the zero-context neutral
 QR seed-29 control. Main training and test evaluation remain unstarted.
+
+
+The [seventh own-context development chain](../docs/own_context_chain_7_20261206.md),
+`zero_context / qr_dqn / seed 29`, passed receipt, semantic journal and all
+51 checkpoint checks at 500 training / 80 frozen final validation episodes.
+Its 8930 transitions, 8899 updates and 177 target refreshes match the journal.
+Effective risk weight is zero for this neutral QR control; stored common .5,
+alpha .9 and all remaining learning/physical controls are unchanged. Against
+chain 6, only algorithm differs inside the agent configuration. Initial
+mutable training states and exploration seeds match both seed-29 counterparts;
+all 500 training and 80 validation exogenous inputs pair with all six earlier
+chains. Every retained current/next observation has zero appended context
+coordinates. Seven chains and 357 unique checkpoints are verified; five chains
+and 400 shared references remain. No partial performance/primary comparison
+is published. Supplementary energy per on-time result, deadline compliance
+and MEC workload remain available for all profiles with unchanged primary
+cost/risk criteria and source. Next receive own-context neutral QR / seed 29.
+Main training and test evaluation remain unstarted.
