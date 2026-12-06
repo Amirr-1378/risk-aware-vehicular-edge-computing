@@ -839,3 +839,21 @@ per on-time result, deadline compliance and MEC workload remain available
 for all profiles with unchanged primary cost/risk criteria and source.
 Next receive zero-context QR-CVaR / seed 47 using the same fixed package.
 Main training and test evaluation remain unstarted.
+
+
+The [tenth own-context development chain](../docs/own_context_chain_10_20261206.md),
+`zero_context / qr_dqn_cvar / seed 47`, passed receipt, semantic journal and
+all 51 checkpoint checks at 500 training / 80 frozen final validation episodes.
+Its 8930 transitions, 8899 updates and 177 target refreshes match the journal.
+Complete initial mutable training state and exploration seed match chain 9;
+only declared encoder/representation fields differ between their contracts.
+Every retained current and nonterminal next observation has zero appended
+context coordinates. All 500 training and 80 validation exogenous inputs
+pair with each of the nine preceding chains. Effective/stored risk weight .5
+and alpha .9 are unchanged. Ten chains and 510 unique checkpoints are verified;
+the two neutral QR seed-47 controls and 400 shared references remain. No
+partial performance/primary comparison is published. Supplementary energy
+per on-time result, deadline compliance and MEC workload remain available
+for all profiles with unchanged primary cost/risk criteria and source.
+Next receive zero-context neutral QR / seed 47 using the same fixed package.
+Main training and test evaluation remain unstarted.
