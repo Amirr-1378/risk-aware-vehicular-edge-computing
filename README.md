@@ -166,7 +166,7 @@ The implementation milestones are:
    four training/four frozen validation episodes, explicit saved-prefix
    continuation, five verified checkpoints, 75 transitions and 44 updates;
    supplementary energy/deadline/MEC fields verified without new training;
-31. **in progress:** the fixed own-context development study;
+31. **verified complete:** the fixed own-context development study;
    [chain 1](docs/own_context_chain_1_20261201.md), own context/QR-CVaR/seed 11,
    passed receipt/journal/all-51-checkpoint checks at 500 training and 80 final
    validation episodes. Its [matched zero-context control](docs/own_context_chain_2_20261201.md)
@@ -191,11 +191,13 @@ The implementation milestones are:
    passed all 51 checkpoint checks and paired initial-state/scene checks.
    The [final own-context neutral QR control](docs/own_context_chain_12_20261206.md)
    completed the paired seed-47 block and the full learned grid.
-   All twelve chains and 612 checkpoints are verified; learned summaries
-   are retained, with fixed-policy/greedy comparisons awaiting references;
-32. **next:** execute and verify the 400 shared reference episodes,
-   report the complete development comparison, then proceed to
-   physical calibration, frozen paper
+   The [complete results](docs/own_context_results_20261206.md) verify all
+   twelve chains, 612 checkpoints and 400 shared references (7360 episodes).
+   Own-context QR-CVaR mean energy/on-time result is 3.61-11.84% below greedy
+   across profiles, but mean cost/CVaR are higher, deadline compliance lower
+   and MEC workload share greater. All seeds/profiles remain included;
+32. **next:** review the observed energy/deadline/MEC tradeoff using existing
+   records, then proceed to physical calibration, frozen paper
    protocols, adapted paper/query-free MEC baselines and final evaluation.
    Main training has not started.
 

@@ -897,3 +897,35 @@ remain available for all profiles with unchanged cost/reward and source.
 Next execute the fixed references using the same immutable Colab package;
 receive/verify them before reporting the complete development comparison.
 Main training and test evaluation remain unstarted.
+
+
+The [complete own-context development results](../docs/own_context_results_20261206.md)
+verify the 400 newly received shared references and all twelve learned chains:
+6000 training + 960 learned-validation + 400 fixed-policy episodes = 7360,
+with all 612 previously inspected checkpoint payloads preserved. The unchanged
+collector now reports complete: all 48 model/profile rows, 20 fixed/profile
+rows, 24 paired context rows and 16 seed groups. Archive/receipt, public static
+policy settings, manifests, complete-drain/cost accounting and cross-policy
+scenario pairing passed; supplementary arithmetic and all greedy differences
+were independently checked. No new episode, learner, tensor load, training,
+model selection or test access occurred in this receipt/collection step.
+
+For nominal QR-CVaR, own minus zero paired mean cost is -0.008785 (sample
+SD .235596; -0.202% of zero mean); mean model CVaR difference is -0.589758
+(SD .325918; -7.673%). The descriptive primary direction/tail guard is met,
+but cost worsens in seed 47 and the mean effect is small relative to seed
+variation. This is not significance or automatic representation adoption.
+Against combined-cost greedy, own-context QR-CVaR mean energy/on-time result
+is 3.61-11.84% lower across the four profiles, with only 7/12 individual
+seed/profile energy wins. Mean cost is 17.33-25.81% higher, mean model CVaR
+17.38-23.08% higher, compliance 2.13-3.54 percentage points lower, and MEC
+workload share 3.89-16.33 points higher. There are no cost or CVaR wins in
+any of the 48 learned seed/profile rows. This does not meet the overall
+cost/risk/service/MEC-load goal; the vehicle-energy gain is a tradeoff.
+
+All rows, seeds, scenarios and per-model tails remain retained, with the
+original cost/reward/weights and metric roles unchanged. Fixed always-MEC
+remains query-inclusive; paper best-response and query-free MEC baselines
+are future work. Next review the energy/deadline/MEC tradeoff from existing
+records and calibrate physical assumptions before freezing the paper protocol.
+Main training remains for Colab with advance notice; test data remain closed.
