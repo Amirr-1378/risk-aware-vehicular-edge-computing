@@ -803,3 +803,21 @@ is published. Supplementary energy per on-time result, deadline compliance
 and MEC workload remain available for all profiles with unchanged primary
 cost/risk criteria and source. Next receive own-context neutral QR / seed 29.
 Main training and test evaluation remain unstarted.
+
+
+The [eighth own-context development chain](../docs/own_context_chain_8_20261206.md),
+`own_issued_context / qr_dqn / seed 29`, passed receipt, semantic journal and
+all 51 checkpoint checks at 500 training / 80 frozen final validation episodes.
+Its 8930 transitions, 8899 updates and 177 target refreshes match the journal.
+Effective risk weight remains zero for this neutral QR control; stored .5,
+alpha .9 and remaining controls are unchanged. Initial mutable training states
+and exploration seeds match all three seed-29 counterparts. Only the declared
+representation/algorithm fields differ between their contracts. All 500
+training and 80 validation exogenous inputs pair with all seven preceding
+chains. The seed-11 and seed-29 factor blocks are complete: eight chains and
+408 unique checkpoints verified, with four seed-47 chains and 400 references
+still required. No partial performance/primary comparison is published.
+Supplementary energy per on-time result, deadline compliance and MEC workload
+remain available for all four profiles; primary cost/risk criteria and source
+are unchanged. Next receive own-context QR-CVaR / seed 47 using the same package.
+Main training and test evaluation remain unstarted.
