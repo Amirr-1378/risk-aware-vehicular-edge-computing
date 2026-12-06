@@ -189,10 +189,12 @@ The implementation milestones are:
    passed all 51 checkpoint checks and same-seed initial-state pairing.
    The [neutral QR zero-context seed-47 control](docs/own_context_chain_11_20261206.md)
    passed all 51 checkpoint checks and paired initial-state/scene checks.
-   Eleven of twelve chains and 561 checkpoints are verified; no partial-grid
-   comparison is published;
-32. **next:** receive the remaining chain and 400 shared references,
-   collect the complete fixed grid, then proceed to
+   The [final own-context neutral QR control](docs/own_context_chain_12_20261206.md)
+   completed the paired seed-47 block and the full learned grid.
+   All twelve chains and 612 checkpoints are verified; learned summaries
+   are retained, with fixed-policy/greedy comparisons awaiting references;
+32. **next:** execute and verify the 400 shared reference episodes,
+   report the complete development comparison, then proceed to
    physical calibration, frozen paper
    protocols, adapted paper/query-free MEC baselines and final evaluation.
    Main training has not started.

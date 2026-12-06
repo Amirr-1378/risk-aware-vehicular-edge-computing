@@ -876,3 +876,24 @@ on-time result, deadline compliance and MEC workload remain available for
 all profiles with unchanged primary cost/risk criteria and source. Next
 receive own-context neutral QR / seed 47 using the same fixed package.
 Main training and test evaluation remain unstarted.
+
+
+The [twelfth own-context development chain](../docs/own_context_chain_12_20261206.md),
+`own_issued_context / qr_dqn / seed 47`, passed receipt, semantic journal and
+all 51 checkpoint checks at 500 training / 80 frozen final validation episodes.
+Its 8930 transitions, 8899 updates and 177 target refreshes match the journal.
+Initial mutable training states and exploration seeds match all three seed-47
+counterparts; only declared factor fields differ. Effective risk weight is
+zero for this neutral QR control, with stored .5 and alpha .9 unchanged.
+All 500 training and 80 validation exogenous inputs pair with each of the
+eleven preceding chains. All twelve chains and 612 checkpoints are verified:
+6000 training and 960 learned-validation episodes, all seeds/profiles retained.
+The unchanged collector reports awaiting_references and computes all 48
+model/profile rows, 24 paired differences and 16 seed groups, preserving the
+primary mean-cost endpoint and model-CVaR guard. Fixed-policy results and
+greedy comparisons remain absent pending 400 shared reference episodes.
+Supplementary energy per on-time result, deadline compliance and MEC workload
+remain available for all profiles with unchanged cost/reward and source.
+Next execute the fixed references using the same immutable Colab package;
+receive/verify them before reporting the complete development comparison.
+Main training and test evaluation remain unstarted.
