@@ -94,13 +94,12 @@ arriving within 300 ms of severe busy start, greedy delivers 100%
 by deadline and the three-model mean is 89.11%. This documents an
 early-service gap under the imposed load.
 
-The follow-up audit of the earlier validation archive verifies the deployed
-score arithmetic and documents mean-return underprediction under high
-user arrivals. Quantile and selected-action return telemetry from a
-parity-verified replay can test whether similar prediction errors also
-occur under SV self-load stress. The proposed diagnostic keeps QR-CVaR
-as the User Vehicle's destination selector and greedy as a reference.
-[Archived risk-score audit](own_context_risk_score_audit_20261210.md)
+The follow-up replay reproduces all learned rollouts and verifies stronger
+first-decision underestimation under SV self-load stress, including on fresh
+snapshots. The replay records per-action quantiles and the realized
+selected-action returns. QR-CVaR selects each User Vehicle's destination
+and greedy remains a reference.
+[Frozen return calibration](sv_load_return_calibration_20261210.md)
 
 ## Verification and provenance
 

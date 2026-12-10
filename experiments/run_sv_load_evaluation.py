@@ -112,16 +112,19 @@ def _phase_records(environment):
     } for task in environment.tasks.values()]
 
 
-def _rollout(scene, *, encoder, channel_seed, agent=None, fixed_policy=None):
+def _rollout(scene, *, encoder, channel_seed, agent=None, fixed_policy=None, audit=None):
     if (agent is None) == (fixed_policy is None):
         raise ValueError("exactly one policy is required")
+    if audit is not None and agent is None:
+        raise ValueError("return audit requires a learned policy")
     environment = scene.environment()
     adapter = OwnIssuedDecisionAdapter(environment, encoder)
     adapter.reset(seed=channel_seed)
     decisions = []
     while not environment.terminated:
         raw = adapter.raw_observations
-        actions = ({uid: agent.act(obs, epsilon=0.) for uid, obs in adapter.observations.items()}
+        encoded = adapter.observations if agent is not None else {}
+        actions = ({uid: agent.act(obs, epsilon=0.) for uid, obs in encoded.items()}
                    if agent is not None else {uid: fixed_policy.act(obs) for uid, obs in raw.items()})
         for uid, action in actions.items():
             obs = raw[uid]
@@ -141,7 +144,11 @@ def _rollout(scene, *, encoder, channel_seed, agent=None, fixed_policy=None):
                 "selected_sv_true_service_hz_at_decision": true_service_hz,
                 "selected_sv_true_available_hz_at_decision": true_available_hz,
             })
-        adapter.step(actions)
+            if audit is not None:
+                audit.record_decision(obs, encoded[uid], decisions[-1])
+        step = adapter.step(actions)
+        if audit is not None:
+            audit.record_transitions(step.transitions)
     outcomes = _phase_records(environment)
     metrics = terminal_metrics(environment)
     if not math.isclose(math.fsum(adapter.accounting.total_cost.values()), metrics["total_cost"],
@@ -150,6 +157,8 @@ def _rollout(scene, *, encoder, channel_seed, agent=None, fixed_policy=None):
     if len(decisions) != len(outcomes) or len({d["task_id"] for d in decisions}) != len(outcomes):
         raise RuntimeError("each offered task must receive exactly one initial selection")
     proof = adapter.episode_boundary_metadata()
+    if audit is not None:
+        audit.finish(adapter.accounting, environment.slot)
     return {"metrics": metrics, "elapsed_slots": environment.slot, "terminal_proof": proof,
             "decisions": decisions, "tasks": outcomes, "interruptions": [
                 asdict(event) for event in environment.events if event.kind == "v2v_interrupted"]}

@@ -120,14 +120,15 @@ cost risk to the frozen report. A separate cache-age diagnostic distinguishes
 changes in the selected SV's external demand from changes in free capacity.
 Routing strata describe paired task outcomes under the two policies.
 
-## Next hypothesis after the frozen comparison
+## Frozen return replay
 
 Use the matched cases to study the effects of SV snapshot age, EDF queue
-waiting and direct MEC selection. The next proposed diagnostic uses frozen
-QR-CVaR and records per-action quantiles and selected-action realized
-returns. A matched training-distribution comparison or a received
+waiting and direct MEC selection. The frozen replay records per-action
+quantiles and selected-action realized returns on all 400 cases and confirms
+the original learned output for every rollout. A matched
+training-distribution comparison or a received
 capacity-history ablation is a separate experiment that depends on the
 diagnostic. Compare against the greedy reference on cost, tail cost,
 deadline compliance, MEC workload and supplementary vehicle energy per
 on-time result.
-[Archived risk-score audit](own_context_risk_score_audit_20261210.md)
+[Frozen return calibration](sv_load_return_calibration_20261210.md)

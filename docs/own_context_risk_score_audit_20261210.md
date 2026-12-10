@@ -75,7 +75,12 @@ identifying the ranking loss it causes or attributing it to the new SV
 stress profiles. Predicted CVaR of an individual return also differs from
 reported episode-level CVaR, which uses realized aggregate costs.
 
-## Proposed next check
+## Follow-up check
+
+The subsequent replay completed all 400 cases and recovered first-decision
+underestimation under SV stress, with all learned rollouts matching their
+original outputs. The measured result and follow-up are available in the
+calibration report. [Frozen return calibration](sv_load_return_calibration_20261210.md)
 
 Replay the same 400 SV self-load validation cases with the 12 frozen
 checkpoints and the original paired case seeds. Write the audit to an

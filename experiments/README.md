@@ -983,6 +983,14 @@ reconciles all 30,588 recorded destination decisions and 2,880 first-decision
 individual returns from the earlier validation cohort. All twelve model
 means underpredict under high user arrivals, which is distinct from the new
 SV self-load profiles. Those newer case files hold the decisions and phase
-ledgers but lack predicted quantiles. The proposed next development check
-is a parity-verified replay of the same SV-load cases with the fixed models
-to record quantiles and realized selected-action returns.
+ledgers but lack predicted quantiles.
+
+The [frozen return replay](../docs/sv_load_return_calibration_20261210.md)
+matches all 4,800 archived learned rollouts from those same 400 SV-load
+cases. It records all 51 quantiles per valid destination and each
+selected-action individual remaining return. Underestimation increases
+from nominal to SV stress at the first decisions in all three proposed
+model seeds. Across the full episode the sign varies by profile and seed.
+The replay preserves all original endpoint results and uses a separate
+source and output identity. It ran zero model training and opened zero
+held-out test cases.

@@ -212,9 +212,13 @@ The implementation milestones are:
 34. **verified:** the [archived risk-score audit](docs/own_context_risk_score_audit_20261210.md)
    reconciles all 30,588 destination decisions and 2,880 first-decision
    individual returns. Under high user arrivals, the proposed models predict
-   a mean remaining return of 1.09 versus 7.86 realized. The next proposed
-   check is a frozen SV-load replay with quantiles and realized returns.
-   The User Vehicle's QR-DQN + CVaR remains the destination selector.
+   a mean remaining return of 1.09 versus 7.86 realized;
+35. **verified complete:** the [frozen SV-load return replay](docs/sv_load_return_calibration_20261210.md)
+   reproduces all 4,800 learned rollouts and records 112,140 decisions.
+   The proposed models underestimate first-decision remaining returns more
+   under all four SV stress profiles than in nominal, including with fresh
+   snapshots. A matched training-distribution comparison is the next
+   proposed experiment. QR-DQN + CVaR remains the User Vehicle's selector.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
