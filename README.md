@@ -201,12 +201,18 @@ The implementation milestones are:
    cost outweigh energy savings; extra MEC use is mainly direct selection.
    Query counts/recorded mean RTT match per case; missing phase ledgers
    prevent a causal queue/channel attribution. No new episode or source change;
-33. **in progress:** the [frozen SV self-load evaluation](docs/sv_load_frozen_evaluation_20261210.md)
+33. **verified complete:** the [frozen SV self-load evaluation](docs/sv_load_frozen_results_20261210.md)
    adds bursty and busy-start scenarios and mean-matched controls. The 12
    existing models and five fixed policies use 40 paired validation cases
    per profile. `high_load` remains higher user task arrival intensity,
-   with 10% MEC background load. The development evaluation is running after
-   focused checks passed. Main training has not started.
+   with 10% MEC background load. All 400 paired cases and 6800 rollouts are
+   verified. Own-context QR-CVaR uses less mean vehicle energy per on-time
+   result in all four SV stress profiles, with higher cost/CVaR, lower
+   deadline compliance and greater MEC workload share than greedy.
+34. **next:** test a fixed destination ranking anchored to greedy estimates.
+   The cost gap persists with fresh snapshots and unmasked V2V options.
+   This follow-up can evaluate the existing models. Main training has not
+   started.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

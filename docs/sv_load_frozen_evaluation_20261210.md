@@ -7,6 +7,9 @@ methods, for 4,800 model rollouts and 2,000 fixed-policy rollouts. Evaluation
 uses epsilon zero. The test split is closed. Main training is a separate
 milestone.
 
+The [verified results](sv_load_frozen_results_20261210.md) include all
+400 paired cases and the diagnosis of the cost gap with greedy.
+
 The frozen design is in [sv_load_protocol.py](../experiments/sv_load_protocol.py).
 [The checkpoint inventory](../experiments/configs/sv_load_v1_checkpoints.json)
 pins the original producer, the twelve source journals, checkpoint bytes

@@ -966,3 +966,15 @@ service CPU without preloading the offload queues. The frozen evaluation
 records task-level latency and vehicle-energy ledgers with route and
 interruption evidence. See the protocol document for the runner, output
 paths and comparisons. Main training and held-out testing are separate.
+
+The [complete SV self-load results](../docs/sv_load_frozen_results_20261210.md)
+retain all 170 model/reference rows from 400 paired cases and 6800 physical
+rollouts. In the four new SV stress profiles, the own-context QR-CVaR seed
+mean uses 1.79% to 4.76% less vehicle energy per on-time result than
+combined-cost greedy. Mean cost and CVaR are higher, deadline compliance
+lower and final MEC CPU-workload share greater in each profile. The gap
+persists for paired tasks in the same slot with snapshots at most 20 ms old
+and an unmasked V2V option in both decisions. The phase ledgers show added
+compute, queue and MEC costs. This supports a frozen ranking experiment
+anchored to greedy estimates as the first follow-up. No new training or
+held-out test evaluation was run.
