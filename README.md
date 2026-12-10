@@ -209,10 +209,12 @@ The implementation milestones are:
    verified. Own-context QR-CVaR uses less mean vehicle energy per on-time
    result in all four SV stress profiles, with higher cost/CVaR, lower
    deadline compliance and greater MEC workload share than greedy.
-34. **next:** test a fixed destination ranking anchored to greedy estimates.
-   The cost gap persists with fresh snapshots and unmasked V2V options.
-   This follow-up can evaluate the existing models. Main training has not
-   started.
+34. **verified:** the [archived risk-score audit](docs/own_context_risk_score_audit_20261210.md)
+   reconciles all 30,588 destination decisions and 2,880 first-decision
+   individual returns. Under high user arrivals, the proposed models predict
+   a mean remaining return of 1.09 versus 7.86 realized. The next proposed
+   check is a frozen SV-load replay with quantiles and realized returns.
+   The User Vehicle's QR-DQN + CVaR remains the destination selector.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

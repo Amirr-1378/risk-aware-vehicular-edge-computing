@@ -122,15 +122,12 @@ Routing strata describe paired task outcomes under the two policies.
 
 ## Next hypothesis after the frozen comparison
 
-Use the matched cases to separate slow or stale SV estimates, EDF queue
-waiting, and excess direct MEC selection. If stale CPU dominates, evaluate a
-small versioned observation experiment with reported service capacity before
-offload allocation and its change across two received snapshots. Give a
-history-aware greedy comparator the same received information. If the main
-gap is initial route ranking even with fresh snapshots, a stronger candidate
-is a QR-DQN + CVaR variant that uses greedy's cached immediate-cost
-estimate as a reference and learns the residual downstream cost
-distribution. That is a separate method experiment with fresh models under
-a declared protocol. Compare both against the unchanged greedy reference
-using cost, tail cost, deadline compliance and workload before claiming a
-system-level improvement. Vehicle-energy improvements remain supplementary.
+Use the matched cases to study the effects of SV snapshot age, EDF queue
+waiting and direct MEC selection. The next proposed diagnostic uses frozen
+QR-CVaR and records per-action quantiles and selected-action realized
+returns. A matched training-distribution comparison or a received
+capacity-history ablation is a separate experiment that depends on the
+diagnostic. Compare against the greedy reference on cost, tail cost,
+deadline compliance, MEC workload and supplementary vehicle energy per
+on-time result.
+[Archived risk-score audit](own_context_risk_score_audit_20261210.md)

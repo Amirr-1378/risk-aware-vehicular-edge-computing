@@ -975,6 +975,14 @@ combined-cost greedy. Mean cost and CVaR are higher, deadline compliance
 lower and final MEC CPU-workload share greater in each profile. The gap
 persists for paired tasks in the same slot with snapshots at most 20 ms old
 and an unmasked V2V option in both decisions. The phase ledgers show added
-compute, queue and MEC costs. This supports a frozen ranking experiment
-anchored to greedy estimates as the first follow-up. No new training or
-held-out test evaluation was run.
+compute, queue and MEC costs. The evaluation ran no training or held-out
+test cases.
+
+The [archived risk-score audit](../docs/own_context_risk_score_audit_20261210.md)
+reconciles all 30,588 recorded destination decisions and 2,880 first-decision
+individual returns from the earlier validation cohort. All twelve model
+means underpredict under high user arrivals, which is distinct from the new
+SV self-load profiles. Those newer case files hold the decisions and phase
+ledgers but lack predicted quantiles. The proposed next development check
+is a parity-verified replay of the same SV-load cases with the fixed models
+to record quantiles and realized selected-action returns.

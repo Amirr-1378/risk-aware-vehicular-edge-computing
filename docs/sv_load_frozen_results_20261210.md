@@ -94,15 +94,13 @@ arriving within 300 ms of severe busy start, greedy delivers 100%
 by deadline and the three-model mean is 89.11%. This documents an
 early-service gap under the imposed load.
 
-First test a fixed, greedy-anchored destination ranking on the same
-cached action estimates and frozen QR-CVaR scores. Keep the current
-frozen model and original greedy in the comparison. Freeze one
-combination rule, deterministic tie-breaking and handling of infeasible
-greedy estimates before making new comparisons. Compare on separate
-paired development cases and check all five reporting metrics. If the
-ranking experiment supports the hypothesis, learning downstream
-cost residuals relative to greedy is a separate follow-up. Adding
-capacity-history features is a separate observation experiment.
+The follow-up audit of the earlier validation archive verifies the deployed
+score arithmetic and documents mean-return underprediction under high
+user arrivals. Quantile and selected-action return telemetry from a
+parity-verified replay can test whether similar prediction errors also
+occur under SV self-load stress. The proposed diagnostic keeps QR-CVaR
+as the User Vehicle's destination selector and greedy as a reference.
+[Archived risk-score audit](own_context_risk_score_audit_20261210.md)
 
 ## Verification and provenance
 
