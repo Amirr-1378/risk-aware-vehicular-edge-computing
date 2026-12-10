@@ -93,6 +93,15 @@ class OwnContextHandoffTests(unittest.TestCase):
         self.patch_drive = patch.object(handoff, "DRIVE_ROOT", self.drive)
         self.patch_drive.start()
         self.addCleanup(self.patch_drive.stop)
+        # These mocked handoff executions represent the historical bundle.
+        # The separate clean-process tests exercise its real source check.
+        producer = patch("experiments.provenance.source_provenance", return_value={
+            "source_sha256": handoff.PRODUCER_SOURCE_SHA256,
+            "git_commit": handoff.PRODUCER_COMMIT,
+            "git_dirty": False,
+        })
+        producer.start()
+        self.addCleanup(producer.stop)
         from experiments.runtime_preflight import collect_preflight
         self.ns = configuration()
         self.ns.update(PREFLIGHT_READY=True, PREFLIGHT=collect_preflight(require_learning=True),

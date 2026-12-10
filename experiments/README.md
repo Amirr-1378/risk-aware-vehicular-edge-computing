@@ -929,3 +929,40 @@ remains query-inclusive; paper best-response and query-free MEC baselines
 are future work. Next review the energy/deadline/MEC tradeoff from existing
 records and calibrate physical assumptions before freezing the paper protocol.
 Main training remains for Colab with advance notice; test data remain closed.
+
+
+The [existing-record tradeoff diagnostic](../docs/own_context_tradeoff_diagnostics_20261206.md)
+reconciles all 68 completed model/fixed-policy cohort rows using fourteen
+existing JSON inputs. Every validation manifest uses energy budget 0.1 J;
+energy and per-task MEC terms can be recovered exactly, with normalized
+latency cost an explicitly labeled residual under the producer contract.
+Every episode sum and deadline-implied latency bound passes; cost and CVaR
+match original summaries. Tail components use the same total-cost-ranked
+episodes per model, not independently ranked component CVaRs. Direct-action
+counts agree with saved actions; interruption and fallback counts reconcile.
+
+For own-context QR-CVaR, increased latency/MEC cost outweighs energy savings
+in all four profiles. Nominal mean cost gap is +.720371 = +.548110 latency
+residual -.015239 energy +.187500 MEC. Extra final-MEC tasks predominantly
+come from initial MEC selection, not additional fallback alone. Fast-server
+fallback incidence is lower than greedy despite worse latency/deadlines.
+All per-case query counts and recorded mean query RTTs match greedy across
+all 68 rows. Query RTT is 30 ms; equal counts/RTT do not prove equal query
+energy attribution. The archive lacks final per-task phase ledgers and
+route/deadline associations, so a causal queue/channel explanation remains
+unidentified. All seeds/modes and undefined conditional ratios are retained;
+no new learner, tensor load, episode, test access or scientific source change
+occurred. Next prepare the calibration and future telemetry specification,
+keeping current assumptions explicit and avoiding outcome-driven retuning.
+Main training remains for Colab with advance notice.
+
+The [SV self-load evaluation](../docs/sv_load_frozen_evaluation_20261210.md)
+uses a separate source and validation protocol, with all twelve historical
+checkpoints pinned at 500 episodes. The four original physical profiles,
+four SV stress profiles and two mean-matched controls each receive 40 new
+paired cases. `high_load` raises per-user arrival intensity from 3 to 12
+tasks/s and keeps MEC background at 10%. Separate SV load traces affect
+service CPU without preloading the offload queues. The frozen evaluation
+records task-level latency and vehicle-energy ledgers with route and
+interruption evidence. See the protocol document for the runner, output
+paths and comparisons. Main training and held-out testing are separate.

@@ -196,10 +196,17 @@ The implementation milestones are:
    Own-context QR-CVaR mean energy/on-time result is 3.61-11.84% below greedy
    across profiles, but mean cost/CVaR are higher, deadline compliance lower
    and MEC workload share greater. All seeds/profiles remain included;
-32. **next:** review the observed energy/deadline/MEC tradeoff using existing
-   records, then proceed to physical calibration, frozen paper
-   protocols, adapted paper/query-free MEC baselines and final evaluation.
-   Main training has not started.
+32. **verified:** the [existing-record tradeoff diagnostic](docs/own_context_tradeoff_diagnostics_20261206.md)
+   reconciles all 68 cohorts. Increased normalized-latency and per-task MEC
+   cost outweigh energy savings; extra MEC use is mainly direct selection.
+   Query counts/recorded mean RTT match per case; missing phase ledgers
+   prevent a causal queue/channel attribution. No new episode or source change;
+33. **in progress:** the [frozen SV self-load evaluation](docs/sv_load_frozen_evaluation_20261210.md)
+   adds bursty and busy-start scenarios and mean-matched controls. The 12
+   existing models and five fixed policies use 40 paired validation cases
+   per profile. `high_load` remains higher user task arrival intensity,
+   with 10% MEC background load. The development evaluation is running after
+   focused checks passed. Main training has not started.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

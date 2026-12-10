@@ -12,7 +12,7 @@ from ..entities import (
     ExecutorKind, MECServer, QueryStatus, ServerVehicle, Task, TaskStatus, UserVehicle,
 )
 from ..entities.metadata import MECSnapshot
-from ..entities._validation import require_non_negative_int
+from ..entities._validation import require_fraction, require_non_negative_int
 from ..models.energy import cpu_energy_j, radio_energy_j
 from ..models.latency import WorkProgress, progress_work, query_response_size_bits
 from ..models.mobility import advance_straight_line, advance_vehicle, MotionState, distance_m
@@ -74,7 +74,8 @@ class SlottedEnvironment:
 
     def __init__(self, *, config: EnvironmentConfig, users: Iterable[UserVehicle],
                  server_vehicles: Iterable[ServerVehicle], mec: MECServer,
-                 task_trace: Iterable[Task]) -> None:
+                 task_trace: Iterable[Task],
+                 server_load_trace: Mapping[int, tuple[float, ...]] | None = None) -> None:
         if not isinstance(config, EnvironmentConfig):
             raise TypeError("config must be an EnvironmentConfig")
         users, servers, trace = tuple(users), tuple(server_vehicles), tuple(task_trace)
@@ -107,6 +108,19 @@ class SlottedEnvironment:
             if task.arrival_slot >= config.arrival_horizon_slots or task.status is not TaskStatus.CREATED:
                 raise ValueError("trace tasks must be pristine and arrive before horizon")
         self.config = config
+        self._server_load_trace = {}
+        if server_load_trace is not None:
+            if set(server_load_trace) != {server.vehicle_id for server in servers}:
+                raise ValueError("load trace must cover exactly the scenario's SV IDs")
+            for server in servers:
+                levels = server_load_trace[server.vehicle_id]
+                if len(levels) != config.max_episode_slots:
+                    raise ValueError("load trace must cover every slot through full drain")
+                levels = tuple(require_fraction("SV self-load fraction", value) for value in levels)
+                if (max(levels) * server.cpu_capacity_hz
+                        >= server.cpu_capacity_hz - server.min_self_reserved_cpu_hz):
+                    raise ValueError("load trace must leave positive service CPU in every slot")
+                self._server_load_trace[server.vehicle_id] = levels
         self._templates = copy.deepcopy((users, servers, mec, trace))
         self._initialized = False
 
@@ -169,6 +183,10 @@ class SlottedEnvironment:
     def _begin_slot(self) -> None:
         self._slot_costs = {user_id: 0.0 for user_id in self.users}
         self._slot_events: list[SimulationEvent] = []
+        for server_id, levels in self._server_load_trace.items():
+            server = self.server_vehicles[server_id]
+            if self.slot < len(levels):
+                server.apply_self_workload(levels[self.slot] * server.cpu_capacity_hz)
         arrivals, index = [], self._next_arrival
         while index < len(self._trace) and self._trace[index].arrival_slot == self.slot:
             arrivals.append(self._trace[index])

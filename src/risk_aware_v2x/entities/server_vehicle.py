@@ -172,6 +172,25 @@ class ServerVehicle:
             - sum(self.cpu_allocations_hz.values())
         )
 
+    def apply_self_workload(self, workload_hz: float) -> None:
+        """Set the external CPU demand at a slot boundary, without doing work.
+
+        Cap any carried allocations at the new service capacity before a
+        snapshot can read them. EDF plans the actual allocations for the slot.
+        """
+        workload = require_non_negative_float("workload_hz", workload_hz)
+        capacity = self.cpu_capacity_hz - self.min_self_reserved_cpu_hz - workload
+        if capacity <= 0.0:
+            raise ValueError("external workload must leave positive service CPU")
+        allocated = sum(self.cpu_allocations_hz.values())
+        if allocated > capacity:
+            scaled = {}
+            for task_id, old_hz in self.cpu_allocations_hz.items():
+                scaled[task_id] = min(old_hz * (capacity / allocated),
+                                      max(0.0, capacity - sum(scaled.values())))
+            self.cpu_allocations_hz = scaled
+        self.self_workload_cpu_hz = workload
+
     @property
     def can_accept_task(self) -> bool:
         """Whether visible state permits admission to the waiting queue."""

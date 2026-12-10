@@ -50,11 +50,13 @@ class GeneratedScenario:
     mec: MECServer
     tasks: tuple[Task, ...]
     candidate_counts: tuple[int, ...]
+    server_load_trace: tuple[tuple[int, tuple[float, ...]], ...] = ()
 
     def environment(self) -> SlottedEnvironment:
         """Each method gets a deep-copied pristine simulator from the same prototypes."""
         return SlottedEnvironment(config=self.configuration, users=self.users,
-                                  server_vehicles=self.servers, mec=self.mec, task_trace=self.tasks)
+                                  server_vehicles=self.servers, mec=self.mec, task_trace=self.tasks,
+                                  server_load_trace=dict(self.server_load_trace) if self.server_load_trace else None)
 
     def manifest(self) -> dict:
         def initial(entity):
@@ -64,7 +66,7 @@ class GeneratedScenario:
         counts = [sum(task.owner_vehicle_id == user.vehicle_id for task in self.tasks) for user in self.users]
         mean_cycles = (sum(self.specification.input_size_bits) / 2
                        * sum(self.specification.cpu_cycles_per_bit) / 2)
-        return json.loads(canonical_json({
+        manifest = {
             "schema_version": 2, "model_contract": model_contract(), "scenario_seed": self.scenario_seed,
             "specification": asdict(self.specification), "configuration": asdict(self.configuration),
             "users": [initial(user) for user in self.users],
@@ -77,7 +79,10 @@ class GeneratedScenario:
                              / (self.mec.cpu_capacity_hz - self.mec.background_cpu_load_hz)),
                          "candidate_counts": self.candidate_counts, "admitted_counts": counts,
                          "excluded_candidates_by_cap": [candidate - count for candidate, count in zip(self.candidate_counts, counts, strict=True)]},
-        }))
+        }
+        if self.server_load_trace:
+            manifest["server_load_trace"] = self.server_load_trace
+        return json.loads(canonical_json(manifest))
 
     @property
     def fingerprint(self) -> str:
