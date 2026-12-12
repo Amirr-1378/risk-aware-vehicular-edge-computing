@@ -7,6 +7,10 @@ reports 8,979 gradient updates. The six summaries cover all ten profiles
 and indicate that the held-out split remained closed. This report checks
 the supplied summaries and the local reference archive. Direct
 verification of Drive checkpoint and journal bytes remains pending.
+The [Drive verifier](../notebooks/verify_sv_load_colab.py) checks all
+six complete journals against their reported terminal commit hashes
+and recomputes the validation summaries from the stored reports.
+It reads the original Colab output paths and runs zero episodes.
 
 ## Predeclared outcome
 
