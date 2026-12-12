@@ -1017,5 +1017,6 @@ include six complete Colab summaries, 3,000 training episodes and 2,400
 learned validation rollouts. Mixture training reduces mean vehicle energy
 per on-time result under SV stress by about 25% relative to nominal-only
 training. Mean cost, CVaR and MEC workload increase. The report retains
-all 60 learned rows and the archived fixed-policy references. Verification
-of the Drive journals remains pending.
+all 60 learned rows and the archived fixed-policy references. The Colab
+receipt confirms verification of 312 journal steps and 306 checkpoint
+files and exact reproduction of all six validation summaries.

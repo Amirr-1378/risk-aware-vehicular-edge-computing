@@ -4,13 +4,11 @@ All six Colab summaries report 500 training episodes and 400 validation
 rollouts, for totals of 3,000 and 2,400. The pairs match in initial
 weights, scientific source, study protocol and CPU runtime. Each chain
 reports 8,979 gradient updates. The six summaries cover all ten profiles
-and indicate that the held-out split remained closed. This report checks
-the supplied summaries and the local reference archive. Direct
-verification of Drive checkpoint and journal bytes remains pending.
-The [Drive verifier](../notebooks/verify_sv_load_colab.py) checks all
-six complete journals against their reported terminal commit hashes
-and recomputes the validation summaries from the stored reports.
-It reads the original Colab output paths and runs zero episodes.
+and indicate that the held-out split remained closed. The Colab receipt
+confirms verification of all six Drive journals, with 312 journal steps
+and 306 checkpoint files. Each recomputed validation summary matched the
+summary used in this report. The verification ran zero episodes.
+[Drive verifier](../notebooks/verify_sv_load_colab.py)
 
 ## Predeclared outcome
 
@@ -136,6 +134,21 @@ first-decision underestimation, actual minus predicted.
 | sv_constant_matched_severe | 47 | nominal_sv_mixture | 4.907 | 7.090 | 2.424 | 99.312 | 85.084 | 0.437 |
 
 ## Evidence
+
+The Colab verification used scientific source
+`06146374b75136946cc06366eb19a05bf2a0de2ca8a5e54362100202e8947f2f`.
+All six terminal commit and summary hashes in the returned receipt
+match the values pinned in the verifier. These artifact hashes were
+reported by the verifier running against the original Drive directories.
+
+| Seed | Arm | Final checkpoint SHA256 | Final validation report SHA256 |
+| ---: | --- | --- | --- |
+| 11 | nominal_only | `b76cc404c503545a37f8788a9a1bf7225ee30fabd78f4bc6c604732c9ff5727d` | `99b22523cadff657645b6dc79df496235b9bb6680d7f61b900abe5f6000039b5` |
+| 11 | nominal_sv_mixture | `8a7cc54d2553b07b802c328587ddbf6ff89ed1545fff977bb8d44d553f435ea8` | `2756b4a71354d9356c569623b9e8195798fd48d8e7b7aed19ff97c59cd27b903` |
+| 29 | nominal_only | `5aa01912eff4ef13fcd8e2115b1ec0a91dee27671468971fe4f407daa455117d` | `1401411bd1f92c4d7c7ed6dcbed27db161effe032eff39bef0578b13773d0c69` |
+| 29 | nominal_sv_mixture | `09511d856542a72271030ace0929a137ebf383ca3d713a3e24b74a0a5c18d6e6` | `7873f62d073502d6ecf1890f83c805dc2ea199d05e2424c1b048ade0caf521e9` |
+| 47 | nominal_only | `f6d636359b2c50f2e58d754ed981eeeee60e4ce34915a013cca3da87bc2161ae` | `8c1a5e28eb1d2e137f1401b0c895599625e205647759e2267d882f8ee11b2aae` |
+| 47 | nominal_sv_mixture | `487e7a5201a5374ef7c2714e58db60bd702830c20e7d81f866dd48edf3a43f22` | `f60db46a6355fb4a1782091d862400e7d60ff0fc0fc69353c7fd2c27369757a3` |
 
 The hashes below identify the supplied summary files. The original
 frozen evaluation contains the detailed comparisons and case-level

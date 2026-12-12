@@ -227,10 +227,11 @@ The implementation milestones are:
 37. **handoff ready:** the [paired SV-load Colab handoff](docs/sv_load_colab_handoff_20261212.md)
    provides one resumable session per arm/seed and a separate four-episode
    checkpoint check. Local and Colab resume checks passed;
-38. **results reported:** the [paired SV-load training results](docs/sv_load_training_mixture_results.md)
+38. **Drive verified:** the [paired SV-load training results](docs/sv_load_training_mixture_results.md)
    include all six completed Colab summaries. Mixture training reduces
    vehicle energy per on-time result under SV stress, with higher mean
-   cost, CVaR and MEC workload. Drive journal verification remains pending.
+   cost, CVaR and MEC workload. The six Colab journals passed byte and
+   validation-summary verification.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
