@@ -1011,3 +1011,11 @@ chains. The local smoke test verifies continuous and resumed checkpoint
 state, paired initialization and frozen endpoint and quantile capture.
 Colab starts with source, runtime and plan checks, followed by the
 separate Drive checkpoint check.
+
+The [paired SV-load study results](../docs/sv_load_training_mixture_results.md)
+include six complete Colab summaries, 3,000 training episodes and 2,400
+learned validation rollouts. Mixture training reduces mean vehicle energy
+per on-time result under SV stress by about 25% relative to nominal-only
+training. Mean cost, CVaR and MEC workload increase. The report retains
+all 60 learned rows and the archived fixed-policy references. Verification
+of the Drive journals remains pending.
