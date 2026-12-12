@@ -1002,4 +1002,12 @@ includes 300 nominal episodes and 50 episodes of each SV stress profile,
 paired with the nominal-only arm on exogenous inputs. The planning CLI
 declares the full sequence and links the existing 400-case validation
 cohort and archived fixed policies. It executes zero rollouts. A
-resumable Colab driver is the next deliverable.
+resumable driver now uses the same episode-boundary journal for both arms.
+
+The [SV-load Colab handoff](../docs/sv_load_colab_handoff_20261212.md)
+packages a pinned source ZIP and a notebook with setup-only defaults.
+It separates the four-episode runtime smoke from the six development
+chains. The local smoke test verifies continuous and resumed checkpoint
+state, paired initialization and frozen endpoint and quantile capture.
+Colab starts with source, runtime and plan checks, followed by the
+separate Drive checkpoint check.

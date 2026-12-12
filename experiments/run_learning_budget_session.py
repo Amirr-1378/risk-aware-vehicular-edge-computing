@@ -8,6 +8,7 @@ learner. One writer per directory is required; Drive durability is not assured.
 import argparse
 import json
 from dataclasses import asdict
+from functools import partial
 from pathlib import Path
 
 from risk_aware_v2x.agents.neural import NeuralCostAgent, encoder_signature
@@ -61,10 +62,15 @@ def _check_updates(episode, *, seen_before, updates_before, config):
     return seen, updates
 
 
+def _default_scene(scenarios, profile, key):
+    return generate_scenario(scenarios.profile(profile), seed=key.scenario_seed)
+
+
 def _validate_budget_history(output, entries, plan, scenarios, train_keys, val_keys, config,
-                             *, run_kind=RUN_KIND, episode_validator=None):
+                             *, run_kind=RUN_KIND, episode_validator=None, scene_for=None):
     """Validate a state machine, not a step-index/episode-index coincidence."""
     episode_validator = episode_validator or _check_episode
+    scene_for = scene_for or partial(_default_scene, scenarios)
     validated, previous = [], None
     latest_validation = None
     for index, entry in enumerate(entries):
@@ -99,7 +105,7 @@ def _validate_budget_history(output, entries, plan, scenarios, train_keys, val_k
                 if not isinstance(item, dict) or set(item) != {"episode", "scenario_manifest"}:
                     raise ValueError("invalid training chunk episode record")
                 key = train_keys[completed + offset]
-                scene = generate_scenario(scenarios.profile(plan.learning.training_profile), seed=key.scenario_seed)
+                scene = scene_for(plan.learning.training_profile, key)
                 episode = item["episode"]
                 episode_validator(episode, scene, key, clock=clock, training=True)
                 if (episode["metrics"]["arrived_tasks"] != len(scene.tasks)
@@ -127,7 +133,7 @@ def _validate_budget_history(output, entries, plan, scenarios, train_keys, val_k
                 if not isinstance(episodes, list) or len(episodes) != len(val_keys):
                     raise ValueError("incomplete validation cohort")
                 for key, episode in zip(val_keys, episodes, strict=True):
-                    scene = generate_scenario(scenarios.profile(profile), seed=key.scenario_seed)
+                    scene = scene_for(profile, key)
                     episode_validator(episode, scene, key, clock=meta["training_slots"], training=False)
             validated.append(budget)
             latest_validation = report["validation"]
@@ -144,7 +150,8 @@ def _run_learning_session(*, output_directory,
                                  scenarios: DevelopmentProtocol | None = None,
                                  variant="log_snr_v4", algorithm="qr_dqn_cvar", agent_seed=11,
                                  resume=False, max_additional_episodes=10,
-                                 run_kind, protocol_key, episode_runner, episode_validator, checkpoint_extras) -> dict:
+                                 run_kind, protocol_key, episode_runner, episode_validator, checkpoint_extras,
+                                 scene_for=None) -> dict:
     """Advance a single fixed chain; pause limits do not extend its total plan.
 
     Interrupted uncommitted chunks rerun the same seed prefix from the last
@@ -153,12 +160,13 @@ def _run_learning_session(*, output_directory,
     """
     if not isinstance(resume, bool):
         raise TypeError("resume must be boolean")
-    if protocol_key not in ("learning_budget_protocol", "own_context_protocol"):
+    if protocol_key not in ("learning_budget_protocol", "own_context_protocol", "sv_load_training_protocol"):
         raise ValueError("unknown private session protocol binding")
     require_positive_int("max_additional_episodes", max_additional_episodes)
     require_non_negative_int("agent_seed", agent_seed)
     plan = protocol if protocol is not None else LearningBudgetProtocol.load(DEFAULT_LEARNING_BUDGET_PROTOCOL)
     scenarios = scenarios if scenarios is not None else DevelopmentProtocol.load(DEFAULT_BUDGET_SCENARIO_PROTOCOL)
+    scene_for = scene_for or partial(_default_scene, scenarios)
     plan.validate_against(scenarios)
     config = plan.learning.agent_configuration(algorithm)
     if agent_seed not in plan.learning.agent_seeds:
@@ -187,7 +195,7 @@ def _run_learning_session(*, output_directory,
         raise FileExistsError("choose a new budget-session directory or explicitly resume")
     entries = inspect_session(output, contract) if resume else []
     validated, latest_validation = _validate_budget_history(output, entries, plan, scenarios, train_keys, val_keys, config,
-        run_kind=run_kind, episode_validator=episode_validator)
+        run_kind=run_kind, episode_validator=episode_validator, scene_for=scene_for)
     with deterministic_cpu():
         if entries:
             checkpoint_entry = next(entry for entry in reversed(entries) if "agent.pt" in entry["artifacts"])
@@ -227,7 +235,7 @@ def _run_learning_session(*, output_directory,
                 for profile in plan.learning.validation_profiles:
                     validation[profile] = []
                     for key in val_keys:
-                        scene = generate_scenario(scenarios.profile(profile), seed=key.scenario_seed)
+                        scene = scene_for(profile, key)
                         report, unchanged = episode_runner(scene, key, encoder, agent, plan.learning, clock,
                                                      training=False, return_scope="individual")
                         episode_validator(report, scene, key, clock=clock, training=False)
@@ -248,7 +256,7 @@ def _run_learning_session(*, output_directory,
             records, seen, updates = [], agent.seen_transitions, agent.gradient_updates
             for index in range(completed, end):
                 key = train_keys[index]
-                scene = generate_scenario(scenarios.profile(plan.learning.training_profile), seed=key.scenario_seed)
+                scene = scene_for(plan.learning.training_profile, key)
                 before = clock
                 report, clock = episode_runner(scene, key, encoder, agent, plan.learning, clock,
                                          training=True, return_scope="individual")

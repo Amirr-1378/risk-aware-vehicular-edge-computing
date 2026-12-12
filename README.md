@@ -223,7 +223,11 @@ The implementation milestones are:
    compares nominal-only and 60% nominal / 40% SV stress at the same
    500-episode budget for each of three seeds. It reuses 400 paired
    validation cases and the verified fixed-policy archive. Preparation
-   of the Colab driver is the next milestone.
+   of the Colab driver follows this plan;
+37. **handoff ready:** the [paired SV-load Colab handoff](docs/sv_load_colab_handoff_20261212.md)
+   provides one resumable session per arm/seed and a separate four-episode
+   checkpoint check. The local resume test passes. The user-run Colab
+   setup and Drive check are the next milestone.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
