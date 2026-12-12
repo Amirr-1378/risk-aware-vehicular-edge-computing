@@ -218,7 +218,12 @@ The implementation milestones are:
    The proposed models underestimate first-decision remaining returns more
    under all four SV stress profiles than in nominal, including with fresh
    snapshots. A matched training-distribution comparison is the next
-   proposed experiment. QR-DQN + CVaR remains the User Vehicle's selector.
+   proposed experiment. QR-DQN + CVaR remains the User Vehicle's selector;
+36. **plan verified:** the [paired SV-load training plan](docs/sv_load_training_mixture_plan_20261212.md)
+   compares nominal-only and 60% nominal / 40% SV stress at the same
+   500-episode budget for each of three seeds. It reuses 400 paired
+   validation cases and the verified fixed-policy archive. Preparation
+   of the Colab driver is the next milestone.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

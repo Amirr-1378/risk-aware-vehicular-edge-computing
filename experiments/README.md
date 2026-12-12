@@ -994,3 +994,12 @@ model seeds. Across the full episode the sign varies by profile and seed.
 The replay preserves all original endpoint results and uses a separate
 source and output identity. It ran zero model training and opened zero
 held-out test cases.
+
+The [paired SV-load training plan](../docs/sv_load_training_mixture_plan_20261212.md)
+fixes the next development comparison for own-context QR-DQN + CVaR.
+Both arms use 500 episodes for each of seeds 11, 29 and 47. The mixture
+includes 300 nominal episodes and 50 episodes of each SV stress profile,
+paired with the nominal-only arm on exogenous inputs. The planning CLI
+declares the full sequence and links the existing 400-case validation
+cohort and archived fixed policies. It executes zero rollouts. A
+resumable Colab driver is the next deliverable.
