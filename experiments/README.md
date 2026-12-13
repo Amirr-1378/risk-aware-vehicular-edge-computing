@@ -1036,3 +1036,9 @@ All 60 model/profile rows are retained. The completed margin analyzer
 distinguishes the best V2V under the deployed score from the destination
 displaced in mean-only rescoring. In the mixed arm, 2537 of 2960 SV-stress
 switches to MEC have a score margin below 0.01 against the former.
+
+The [frozen risk-weight pilot](../docs/sv_load_risk_weight_pilot.md)
+tests weight 0.25 against the archived 0.50 behavior on nominal and the
+four SV stress profiles. The three checkpoints remain fixed. The
+pilot records 600 paired validation rows and has a predefined mean
+cost, tail, nominal cost and MEC-workload screen.

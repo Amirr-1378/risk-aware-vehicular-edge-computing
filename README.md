@@ -243,7 +243,11 @@ The implementation milestones are:
    term. The comparison evaluates the same valid actions at each recorded
    decision and runs zero episodes. The completed margin check finds
    that 85.71% of mixed-arm switches to MEC under stress have a score
-   margin below 0.01 against the best valid V2V.
+   margin below 0.01 against the best valid V2V;
+41. **pilot ready:** the [frozen risk-weight pilot](docs/sv_load_risk_weight_pilot.md)
+   evaluates one candidate inference weight of 0.25 on 600 matched
+   validation rollouts across the three mixed models. It changes no
+   training state or held-out cohort.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
