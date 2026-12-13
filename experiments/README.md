@@ -1020,3 +1020,9 @@ training. Mean cost, CVaR and MEC workload increase. The report retains
 all 60 learned rows and the archived fixed-policy references. The Colab
 receipt confirms verification of 312 journal steps and 306 checkpoint
 files and exact reproduction of all six validation summaries.
+
+The [routing and cost diagnostic](../docs/sv_load_training_routing_diagnostic.md)
+uses these summaries to reconcile the cost increase and identify more
+direct MEC selections in the mixed arm. The read-only Colab analyzer
+is ready to verify route-specific CPU shares and latency phases from
+the six pinned validation reports.

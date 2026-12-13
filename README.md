@@ -231,7 +231,12 @@ The implementation milestones are:
    include all six completed Colab summaries. Mixture training reduces
    vehicle energy per on-time result under SV stress, with higher mean
    cost, CVaR and MEC workload. The six Colab journals passed byte and
-   validation-summary verification.
+   validation-summary verification;
+39. **routing diagnostic:** the [summary-level decomposition](docs/sv_load_training_routing_diagnostic.md)
+   attributes the increase in combined cost to the direct MEC charge,
+   with reductions in latency, energy and fallback charges. The
+   prepared analyzer reads the Drive phase ledgers for route-specific
+   CPU workload and latency detail.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
