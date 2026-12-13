@@ -1032,6 +1032,7 @@ the verified on-policy summaries to check the switch counts under
 mean-only rescoring and deployed QR-CVaR. Most of the increase in
 direct MEC on SV stress appears in net MEC switches under the tail
 term, including at the first decisions and early with fresh snapshots.
-All 60 model/profile rows are retained. The next analyzer distinguishes
-the actual best opposite route from the destination displaced in
-mean-only rescoring and reports score margins for both.
+All 60 model/profile rows are retained. The completed margin analyzer
+distinguishes the best V2V under the deployed score from the destination
+displaced in mean-only rescoring. In the mixed arm, 2537 of 2960 SV-stress
+switches to MEC have a score margin below 0.01 against the former.

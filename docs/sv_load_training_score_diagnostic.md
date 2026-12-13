@@ -53,7 +53,7 @@ of a mean-only policy and the realized costs of rejected destinations
 unmeasured. The analysis changes no training, model, observation or deployed
 action score and runs zero episodes.
 
-## Follow-up margin check
+## Verified margin check
 
 The [read-only margin analyzer](../notebooks/analyze_sv_load_score_margins.py)
 uses the original six pinned reports and reconstructs the recorded
@@ -70,8 +70,37 @@ median and 90th percentile, and switch counts with a margin below
 pool switches descriptively by arm and also retain every seed/profile
 and first-decision and early-fresh strata. Reverse switches are retained.
 Seven focused tests and a check of 2,790 archived decisions from the
-earlier frozen replay passed. The six training-study reports await this
-read-only check in Colab.
+earlier frozen replay passed. The returned Colab analysis covers all
+2,400 validation rollouts and 56,070 decisions. All 180 model/profile/
+subgroup switch counts and stress totals match the verified validation
+summaries. The analysis file SHA256 is
+`3ade0db369c43587a5a62c1e6380e9bcc9fa95aa3ad04215870c8cf91ab0c699`.
+
+For CVaR switches to MEC under SV stress, the margins below compare MEC
+with the best valid V2V under the deployed score. Thresholds refer to
+dimensionless score units.
+
+| Arm and subgroup | Switches to MEC | Median margin | 90th percentile | Margin below 0.01 |
+| --- | ---: | ---: | ---: | ---: |
+| Nominal-only, all | 96 | 0.01449 | 0.02184 | 11 (11.46%) |
+| Mixture, all | 2960 | 0.00654 | 0.01368 | 2537 (85.71%) |
+| Mixture, first decision | 439 | 0.00654 | 0.01368 | 391 (89.07%) |
+| Mixture, early with fresh snapshot | 295 | 0.00654 | 0.01068 | 265 (89.83%) |
+
+All 2960 mixed-arm switches to MEC under SV stress have a margin less
+than 0.05. At the 0.01 threshold the rates for seeds 11, 29 and 47 are
+99.18%, 93.61% and 79.64% (723/729, 249/266 and 1565/1965).
+The stress distribution pools switches, so seed 47 contributes 1965
+of the 2960 observations.
+
+The best valid V2V under the deployed score differs from the displaced
+mean-only V2V in 1860 of the 2960 switches. Relative to the displaced
+V2V, MEC has a mean predicted-cost disadvantage of 0.01593 and a predicted
+CVaR advantage of 0.04447. Their equal mix gives a 0.01427 average score
+advantage over that displaced option, while the mean advantage over
+the best V2V under the deployed score is 0.00774. The ranking margins
+describe predictions and do not estimate the cost of a V2V action
+that the policy did not execute.
 
 ## All model/profile rows
 
