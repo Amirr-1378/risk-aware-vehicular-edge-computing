@@ -9,13 +9,16 @@ from dataclasses import dataclass
 from ..entities._validation import (
     require_non_negative_float, require_non_negative_int, require_positive_float, require_positive_int,
 )
-from ..environment.observations import OffloadingObservation
+from ..environment.observations import OffloadingObservation, estimated_service_time_s
 from ..environment.receipts import OwnResultReceipt
 from .encoding import EncodedObservation, FeatureScales, ObservationEncoder
 
 ZERO_CONTEXT_SCHEMA_VERSION = 5
 OWN_ISSUED_CONTEXT_SCHEMA_VERSION = 6
-OWN_CONTEXT_SCHEMAS = (ZERO_CONTEXT_SCHEMA_VERSION, OWN_ISSUED_CONTEXT_SCHEMA_VERSION)
+DEADLINE_CONTROL_SCHEMA_VERSION = 7
+DEADLINE_SLACK_SCHEMA_VERSION = 8
+DEADLINE_FEATURE_SCHEMAS = (DEADLINE_CONTROL_SCHEMA_VERSION, DEADLINE_SLACK_SCHEMA_VERSION)
+OWN_CONTEXT_SCHEMAS = (ZERO_CONTEXT_SCHEMA_VERSION, OWN_ISSUED_CONTEXT_SCHEMA_VERSION, *DEADLINE_FEATURE_SCHEMAS)
 CONTEXT_MODES = ("zero_context", "own_issued_context")
 
 
@@ -183,3 +186,44 @@ class OwnIssuedObservationEncoder(ObservationEncoder):
                 "client_history_schema_version": 1, "result_receipt": "own-final-positive-size-result-download",
                 "work": "original-requested-cycles-until-result-receipt",
                 "coordinates": self._context_names, "fitted": False, "clipped": False}
+
+
+class DeadlineSlackObservationEncoder(OwnIssuedObservationEncoder):
+    """Append per-action projected slack using cached service estimates only."""
+
+    def __init__(self, *, max_server_vehicles: int, scales: FeatureScales, enabled: bool):
+        super().__init__(max_server_vehicles=max_server_vehicles, scales=scales, mode="own_issued_context")
+        if not isinstance(enabled, bool):
+            raise TypeError("deadline slack feature flag must be boolean")
+        self._enabled = enabled
+
+    @property
+    def schema_version(self):
+        return DEADLINE_SLACK_SCHEMA_VERSION if self._enabled else DEADLINE_CONTROL_SCHEMA_VERSION
+
+    @property
+    def _deadline_names(self):
+        return tuple(f"action[{i}].projected_deadline_slack" for i in range(self.max_server_vehicles + 1))
+
+    @property
+    def feature_names(self):
+        return self._base.feature_names + self._deadline_names + self._context_names
+
+    def encode_with_context(self, observation, summary):
+        base = super().encode_with_context(observation, summary)
+        values = []
+        for action, valid in enumerate(base.action_mask):
+            slack = 0.
+            if self._enabled and valid:
+                service = estimated_service_time_s(observation, action)
+                normalized = (observation.deadline_slack_s - service) / observation.deadline_s
+                slack = max(-1., min(1., normalized))
+            values.append(slack)
+        return EncodedObservation(self.schema_version, base.values[:-2] + tuple(values) + base.values[-2:],
+                                  base.action_mask, base.user_vehicle_id, base.task_id)
+
+    def representation_contract(self):
+        return {**super().representation_contract(), "schema_version": 2, "kind": "own-issued-deadline-slack-v1",
+                "deadline_features_enabled": self._enabled, "deadline_coordinates": self._deadline_names,
+                "deadline_formula": "clip((slack_s - cached_service_s) / deadline_s, -1, 1)",
+                "masked_coordinate": 0.0, "deadline_clip_range": (-1., 1.), "clipped": self._enabled}

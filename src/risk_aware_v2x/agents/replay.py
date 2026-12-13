@@ -14,7 +14,7 @@ from .encoding import (
     EncodedObservation,
 )
 from .transitions import DecisionTransition
-from .own_context import OWN_CONTEXT_SCHEMAS
+from .own_context import DEADLINE_CONTROL_SCHEMA_VERSION, DEADLINE_FEATURE_SCHEMAS, OWN_CONTEXT_SCHEMAS
 
 
 def validate_observation(observation: EncodedObservation) -> None:
@@ -22,7 +22,7 @@ def validate_observation(observation: EncodedObservation) -> None:
             or type(observation.schema_version) is not int
             or observation.schema_version not in (
                 ENCODED_OBSERVATION_SCHEMA_VERSION, LOG_SNR_ENCODED_OBSERVATION_SCHEMA_VERSION, *OWN_CONTEXT_SCHEMAS)):
-        raise ValueError("expected explicit encoded observation schema v3/v4 or opt-in own-context v5/v6")
+        raise ValueError("expected explicit encoded observation schema v3 through v8")
     require_non_negative_int("user_vehicle_id", observation.user_vehicle_id)
     require_non_negative_int("task_id", observation.task_id)
     if not isinstance(observation.values, tuple) or not observation.values:
@@ -34,8 +34,15 @@ def validate_observation(observation: EncodedObservation) -> None:
             or not all(isinstance(flag, bool) for flag in mask)):
         raise ValueError("encoded mask must be an immutable boolean tuple with valid MEC")
     if observation.schema_version in OWN_CONTEXT_SCHEMAS:
-        if len(observation.values) != 38 + 15 * (len(mask) - 1):
+        deadline_count = len(mask) if observation.schema_version in DEADLINE_FEATURE_SCHEMAS else 0
+        if len(observation.values) != 38 + 15 * (len(mask) - 1) + deadline_count:
             raise ValueError("own-context schema requires its full explicit vector dimensions")
+        if deadline_count:
+            controls = observation.schema_version == DEADLINE_CONTROL_SCHEMA_VERSION
+            coordinates = observation.values[-2 - deadline_count:-2]
+            if any(not -1. <= value <= 1. or ((controls or not valid) and value != 0.)
+                   for value, valid in zip(coordinates, mask, strict=True)):
+                raise ValueError("invalid projected deadline-slack coordinates")
         count, work = observation.values[-2:]
         if (count < 0. or work < 0. or (count == 0.) != (work == 0.)
                 or (observation.schema_version == OWN_CONTEXT_SCHEMAS[0] and (count != 0. or work != 0.))):

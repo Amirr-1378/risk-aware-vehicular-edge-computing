@@ -1047,3 +1047,9 @@ pass the four aggregate checks. Weight 0.25 lowers stress mean cost
 by 0.047 and MEC workload by 10.05 percentage points versus 0.50.
 Energy and deadline compliance move in the opposite direction against
 that control. Combined-cost greedy retains lower mean cost and CVaR.
+
+The [deadline-slack observation pilot](../docs/sv_load_deadline_slack_pilot_20261213.md)
+adds a cached service-time projection as an opt-in feature. Both matched
+arms finish 100 training episodes and 200 validation episodes at seed 11.
+The candidate reduces stress MEC workload by 1.34 points, but fails the
+mean-cost, CVaR and nominal-cost checks. The held-out split stays closed.

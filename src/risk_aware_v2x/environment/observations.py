@@ -81,6 +81,29 @@ def observed_valid_actions(observation: OffloadingObservation) -> tuple[int, ...
     return tuple(index for index, flag in enumerate(mask) if flag)
 
 
+def estimated_service_time_s(observation: OffloadingObservation, action: int) -> float:
+    """Cached upload, queue, compute and download time in seconds.
+
+    The point estimate excludes sunk query time and future contention.
+    An unavailable cached service rate can give an infinite estimate.
+    """
+    if isinstance(action, bool) or action not in observed_valid_actions(observation):
+        raise ValueError("action must be a valid integer index")
+    if not isinstance(action, int):
+        raise TypeError("action must be an integer")
+    if action == 0:
+        record = observation.mec
+        uplink, downlink = record.estimated_uplink_rate_bps, record.estimated_downlink_rate_bps
+        wait = record.estimated_queue_delay_s
+    else:
+        record = observation.servers[action - 1].record
+        uplink, downlink = record.estimated_rate_bps, record.estimated_downlink_rate_bps
+        wait = computation_time_s(record.queue_workload_cycles, record.available_cpu_hz)
+    return (transmission_time_s(observation.input_size_bits, uplink) + wait
+            + computation_time_s(observation.required_cpu_cycles, record.available_cpu_hz)
+            + transmission_time_s(observation.output_size_bits, downlink))
+
+
 def build_observation(
     user: UserVehicle, task: Task, tasks: Mapping[int, Task], mec: MECServer,
     config: EnvironmentConfig, current_time_s: float,

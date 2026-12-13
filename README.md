@@ -248,7 +248,11 @@ The implementation milestones are:
    evaluates one candidate inference weight of 0.25 on 600 matched
    validation rollouts across the three mixed models. It changes no
    training state or held-out cohort. Stress cost and MEC workload
-   decrease against weight 0.50, and greedy retains lower cost and tail cost.
+   decrease against weight 0.50, and greedy retains lower cost and tail cost;
+42. **pilot complete:** the [projected deadline-slack test](docs/sv_load_deadline_slack_pilot_20261213.md)
+   compares two equal-width arms with matched initial weights. The feature
+   reduces MEC workload but increases mean and tail costs in the 100-episode
+   development screen. The default observation is unchanged.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

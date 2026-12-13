@@ -150,6 +150,18 @@ def run_chain(*, output_root, arm, agent_seed, mode, resume=False, max_additiona
     plan, scenes, scene_for = _inputs(arm, mode)
     if type(agent_seed) is not int or agent_seed not in (AGENT_SEEDS if mode == "study" else (11,)):
         raise ValueError("the runtime smoke uses seed 11, and the study uses seeds 11, 29 and 47")
+    directory = Path(output_root).resolve() / mode / arm / f"seed-{agent_seed}"
+    result = _run_sv_session(
+        directory, plan, scenes, scene_for, agent_seed=agent_seed, resume=resume,
+        max_additional_episodes=max_additional_episodes,
+        run_kind=RUN_KIND if mode == "study" else SMOKE_KIND, episode_runner=_episode,
+    )
+    return {**result, "training_arm": arm, "output_directory": str(directory),
+            "study_protocol_sha256": PROTOCOL_SHA256, "mode": mode}
+
+
+def _run_sv_session(directory, plan, scenes, scene_for, *, agent_seed, resume,
+                    max_additional_episodes, run_kind, episode_runner):
     encoder = plan.encoder_for(CONTEXT, max_server_vehicles=scenes.profile("nominal").max_server_vehicle_slots)
 
     def validate(report, scene, key, *, clock, training):
@@ -166,16 +178,13 @@ def run_chain(*, output_root, arm, agent_seed, mode, resume=False, max_additiona
             _check_boundary(boundary, encoder)
         return {"own_context_boundary": boundary}
 
-    directory = Path(output_root).resolve() / mode / arm / f"seed-{agent_seed}"
-    result = _run_learning_session(
+    return _run_learning_session(
         output_directory=directory, protocol=plan, scenarios=scenes, variant=CONTEXT,
         algorithm=ALGORITHM, agent_seed=agent_seed, resume=resume,
         max_additional_episodes=max_additional_episodes,
-        run_kind=RUN_KIND if mode == "study" else SMOKE_KIND, protocol_key="sv_load_training_protocol",
-        episode_runner=_episode, episode_validator=validate, checkpoint_extras=checkpoint_extras, scene_for=scene_for,
+        run_kind=run_kind, protocol_key="sv_load_training_protocol",
+        episode_runner=episode_runner, episode_validator=validate, checkpoint_extras=checkpoint_extras, scene_for=scene_for,
     )
-    return {**result, "training_arm": arm, "output_directory": str(directory),
-            "study_protocol_sha256": PROTOCOL_SHA256, "mode": mode}
 
 
 def validation_summary(validation):

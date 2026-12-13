@@ -2,8 +2,8 @@
 
 from typing import Protocol
 
-from ..environment.observations import OffloadingObservation, observed_valid_actions as valid_actions
-from ..models.latency import computation_time_s, transmission_time_s
+from ..environment.observations import OffloadingObservation, estimated_service_time_s
+from ..environment.observations import observed_valid_actions as valid_actions
 from ..models.randomness import RandomStreams
 
 
@@ -11,32 +11,6 @@ class OffloadingPolicy(Protocol):
     def act(self, observation: OffloadingObservation) -> int:
         """Return one action from the received observation's mask."""
         ...
-
-
-def estimated_service_time_s(observation: OffloadingObservation, action: int) -> float:
-    """Cached UL + backlog/CPU + task/CPU + DL, not a completion guarantee.
-
-    Excludes already incurred query delay, future arrivals, slot-boundary gates,
-    and future contention. Infinity is allowed for an unavailable cached rate.
-    """
-    if isinstance(action, bool) or action not in valid_actions(observation):
-        raise ValueError("action must be a valid integer index")
-    if not isinstance(action, int):
-        raise TypeError("action must be an integer")
-    if action == 0:
-        record = observation.mec
-        uplink, downlink = record.estimated_uplink_rate_bps, record.estimated_downlink_rate_bps
-        # Use the provided backlog delay once; do not count backlog twice.
-        wait = record.estimated_queue_delay_s
-        cpu_hz = record.available_cpu_hz
-    else:
-        record = observation.servers[action - 1].record
-        uplink, downlink = record.estimated_rate_bps, record.estimated_downlink_rate_bps
-        wait = computation_time_s(record.queue_workload_cycles, record.available_cpu_hz)
-        cpu_hz = record.available_cpu_hz
-    return (transmission_time_s(observation.input_size_bits, uplink) + wait
-            + computation_time_s(observation.required_cpu_cycles, cpu_hz)
-            + transmission_time_s(observation.output_size_bits, downlink))
 
 
 class AlwaysMEC:
