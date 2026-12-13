@@ -53,6 +53,26 @@ of a mean-only policy and the realized costs of rejected destinations
 unmeasured. The analysis changes no training, model, observation or deployed
 action score and runs zero episodes.
 
+## Follow-up margin check
+
+The [read-only margin analyzer](../notebooks/analyze_sv_load_score_margins.py)
+uses the original six pinned reports and reconstructs the recorded
+mean and CVaR rankings from their quantiles. For a switch to MEC, it
+measures the deployed score advantage over the best valid V2V under
+the deployed score. It also compares MEC with the V2V destination
+displaced by the switch. Those two V2V candidates can differ. The
+decomposition for the displaced candidate reports the increase in
+predicted mean cost and the decrease in predicted upper CVaR.
+
+The analyzer reports decision counts, the empirical 10th percentile,
+median and 90th percentile, and switch counts with a margin below
+0.01 or 0.05 in cost-score units. The overall stress distributions
+pool switches descriptively by arm and also retain every seed/profile
+and first-decision and early-fresh strata. Reverse switches are retained.
+Seven focused tests and a check of 2,790 archived decisions from the
+earlier frozen replay passed. The six training-study reports await this
+read-only check in Colab.
+
 ## All model/profile rows
 
 | Profile | Seed | Arm | Mean-only MEC (%) | V2V to MEC (%) | MEC to V2V (%) | QR-CVaR MEC (%) |

@@ -241,7 +241,8 @@ The implementation milestones are:
    attributes 32.82 of the 37.04-point increase in direct MEC decisions
    under SV stress to the change in net ranking switches under the CVaR
    term. The comparison evaluates the same valid actions at each recorded
-   decision and runs zero episodes.
+   decision and runs zero episodes. A read-only analyzer is ready to
+   check the margin of each switch against the logged V2V alternatives.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
