@@ -1042,3 +1042,8 @@ tests weight 0.25 against the archived 0.50 behavior on nominal and the
 four SV stress profiles. The three checkpoints remain fixed. The
 pilot records 600 paired validation rows and has a predefined mean
 cost, tail, nominal cost and MEC-workload screen.
+The [verified results](../docs/sv_load_risk_weight_pilot_results.md)
+pass the four aggregate checks. Weight 0.25 lowers stress mean cost
+by 0.047 and MEC workload by 10.05 percentage points versus 0.50.
+Energy and deadline compliance move in the opposite direction against
+that control. Combined-cost greedy retains lower mean cost and CVaR.
