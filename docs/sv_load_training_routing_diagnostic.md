@@ -42,8 +42,45 @@ candidate. Paired differences retain all 30 seed/profile pairs and
 use equal weights for the twelve SV stress pairs.
 
 Local checks reconciled 204 archived rollouts from the frozen evaluation
-covering all three routes. The six Colab validation reports remain on
-Drive. Their detailed route/workload and phase results are pending a
-read-only Colab run. The analyzer does not execute any episodes, load
-checkpoints or request held-out cases.
+covering all three routes. The returned Colab analysis covers all 2,400
+study validation rollouts. All 60 model/profile rows reconcile with the
+verified cost, MEC workload and task route summaries. All 30 paired
+differences and the twelve-row stress average recompute from those rows.
+The source analysis file SHA256 is
+`03437af16a879b0da2521a0b141d60af9aac6615d539d2db4470a47ad28d8d12`.
+The analysis ran zero new rollouts and kept the held-out split closed.
 [Verified study results](sv_load_training_mixture_results.md)
+
+## Completed CPU workload and latency phases
+
+The shares below use each nonempty episode's completed CPU cycles
+as the denominator. The averages weight the three seeds and four stress
+profiles equally.
+
+| Route | Nominal-only (%) | Mixture (%) | Difference (pp) |
+| --- | ---: | ---: | ---: |
+| Direct MEC | 7.79 | 44.77 | +36.97 |
+| V2V fallback to MEC | 4.33 | 2.89 | -1.43 |
+| Completed on V2V | 87.88 | 52.34 | -35.54 |
+
+The share of all tasks sent directly to MEC with at least one valid SV
+candidate increased from 7.29% to 44.50%. Direct MEC CPU workload rose
+for all three seeds, by 33.09, 6.60 and 71.24 percentage points for seeds
+11, 29 and 47. A valid action indicates feasibility under the recorded
+mask. Its counterfactual cost is unobserved.
+
+| Weighted latency phase | Mixture minus nominal-only cost per episode |
+| --- | ---: |
+| Compute | -0.558000 |
+| Queue wait | -0.165792 |
+| Upload | -0.009681 |
+| Download | -0.000424 |
+| Interrupted attempt | -0.005375 |
+| Slot boundary wait | +0.007181 |
+| Query and admission waits | 0.000000 |
+| Total weighted latency | -0.732091 |
+
+Compute and queue wait account for approximately 99% of the net latency
+cost decrease. A follow-up can use the recorded valid-action scores to
+compare the relative contributions of the estimated mean and upper tail
+to direct MEC selections when V2V is available.
