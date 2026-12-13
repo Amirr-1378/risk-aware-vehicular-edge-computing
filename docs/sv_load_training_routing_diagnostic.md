@@ -81,6 +81,7 @@ mask. Its counterfactual cost is unobserved.
 | Total weighted latency | -0.732091 |
 
 Compute and queue wait account for approximately 99% of the net latency
-cost decrease. A follow-up can use the recorded valid-action scores to
-compare the relative contributions of the estimated mean and upper tail
-to direct MEC selections when V2V is available.
+cost decrease. The follow-up ranking comparison uses the verified
+decision summaries to quantify the mean-only MEC preference and the
+net switches under the CVaR term.
+[Score diagnostic](sv_load_training_score_diagnostic.md)

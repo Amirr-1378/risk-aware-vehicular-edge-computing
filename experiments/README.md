@@ -1026,3 +1026,10 @@ reconciles all 2,400 validation rollouts from the six pinned reports.
 The direct-MEC CPU-workload share rises while fallback workload falls.
 Compute and queue wait dominate the latency reduction. The diagnostic
 preserves all 30 paired seed/profile differences and runs zero episodes.
+
+The [score diagnostic](../docs/sv_load_training_score_diagnostic.md) uses
+the verified on-policy summaries to check the switch counts under
+mean-only rescoring and deployed QR-CVaR. Most of the increase in
+direct MEC on SV stress appears in net MEC switches under the tail
+term, including at the first decisions and early with fresh snapshots.
+All 60 model/profile rows are retained.

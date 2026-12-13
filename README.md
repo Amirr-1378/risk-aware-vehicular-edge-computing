@@ -236,7 +236,12 @@ The implementation milestones are:
    attributes the increase in combined cost to the direct MEC charge,
    with reductions in latency, energy and fallback charges. Direct MEC
    CPU-workload share rises 36.97 points and fallback share falls 1.43
-   points. All 60 model/profile rows reconcile with the verified summaries.
+   points. All 60 model/profile rows reconcile with the verified summaries;
+40. **score diagnostic verified:** the [archived ranking comparison](docs/sv_load_training_score_diagnostic.md)
+   attributes 32.82 of the 37.04-point increase in direct MEC decisions
+   under SV stress to the change in net ranking switches under the CVaR
+   term. The comparison evaluates the same valid actions at each recorded
+   decision and runs zero episodes.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
