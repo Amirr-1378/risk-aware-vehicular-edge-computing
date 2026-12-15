@@ -75,7 +75,8 @@ class SlottedEnvironment:
     def __init__(self, *, config: EnvironmentConfig, users: Iterable[UserVehicle],
                  server_vehicles: Iterable[ServerVehicle], mec: MECServer,
                  task_trace: Iterable[Task],
-                 server_load_trace: Mapping[int, tuple[float, ...]] | None = None) -> None:
+                 server_load_trace: Mapping[int, tuple[float, ...]] | None = None,
+                 v2v_gain_trace: Mapping[tuple[int, int], tuple[float, ...]] | None = None) -> None:
         if not isinstance(config, EnvironmentConfig):
             raise TypeError("config must be an EnvironmentConfig")
         users, servers, trace = tuple(users), tuple(server_vehicles), tuple(task_trace)
@@ -121,6 +122,16 @@ class SlottedEnvironment:
                         >= server.cpu_capacity_hz - server.min_self_reserved_cpu_hz):
                     raise ValueError("load trace must leave positive service CPU in every slot")
                 self._server_load_trace[server.vehicle_id] = levels
+        self._v2v_gain_trace = {}
+        if v2v_gain_trace is not None:
+            links = {(user.vehicle_id, server.vehicle_id) for user in users for server in servers}
+            for link, trace_values in v2v_gain_trace.items():
+                if link not in links or len(trace_values) != config.max_episode_slots:
+                    raise ValueError("V2V gain trace requires a known link and one value per slot")
+                levels = tuple(require_fraction("V2V gain multiplier", value) for value in trace_values)
+                if min(levels) <= 0.:
+                    raise ValueError("V2V gain multipliers must remain positive")
+                self._v2v_gain_trace[link] = levels
         self._templates = copy.deepcopy((users, servers, mec, trace))
         self._initialized = False
 
@@ -202,7 +213,9 @@ class SlottedEnvironment:
         self._next_arrival = index
         if self.slot >= self.config.arrival_horizon_slots:
             self.reserves.close_arrivals()
-        self.wireless.refresh()
+        self.wireless.refresh(v2v_gain_multipliers={
+            link: levels[self.slot] for link, levels in self._v2v_gain_trace.items() if self.slot < len(levels)
+        })
         for task in self.tasks.values():
             if task.status is TaskStatus.FALLBACK_PENDING:
                 task.prepare_mec_fallback()

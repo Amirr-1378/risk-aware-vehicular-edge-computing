@@ -252,7 +252,12 @@ The implementation milestones are:
 42. **pilot complete:** the [projected deadline-slack test](docs/sv_load_deadline_slack_pilot_20261213.md)
    compares two equal-width arms with matched initial weights. The feature
    reduces MEC workload but increases mean and tail costs in the 100-episode
-   development screen. The default observation is unchanged.
+   development screen. The default observation is unchanged;
+43. **pilot complete:** the [V2V blockage screen](docs/v2v_blockage_pilot_20261215.md)
+   compares persistent blockage with a matched-order control on 264
+   validation rollouts. The frozen QR-CVaR models use less vehicle energy
+   per on-time result than combined-cost greedy but have higher mean
+   cost, CVaR and MEC workload.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

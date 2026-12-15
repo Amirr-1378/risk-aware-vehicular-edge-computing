@@ -1053,3 +1053,10 @@ adds a cached service-time projection as an opt-in feature. Both matched
 arms finish 100 training episodes and 200 validation episodes at seed 11.
 The candidate reduces stress MEC workload by 1.34 points, but fails the
 mean-cost, CVaR and nominal-cost checks. The held-out split stays closed.
+
+The [V2V blockage screen](../docs/v2v_blockage_pilot_20261215.md)
+uses synthetic, exogenous attenuation, with a matched shuffle control
+for blockage persistence. The 264 validation rollouts retain all three
+seeds for both own-context learners and all five fixed references.
+The frozen QR-CVaR averages do not dominate the references. Training
+and held-out cases were outside the screen.

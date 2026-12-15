@@ -1,6 +1,7 @@
 """Physical per-slot channels, fair spectrum shares, and cached metadata building."""
 
 import math
+from dataclasses import replace
 
 from ..entities import MECServer, ServerVehicle, Task, UserVehicle
 from ..entities.metadata import MECMetadataRecord, MECSnapshot, ServerVehicleMetadata
@@ -19,9 +20,10 @@ class WirelessState:
         self.config, self.users, self.servers, self.mec, self.streams = config, users, servers, mec, streams
         self.links = {}
 
-    def refresh(self) -> None:
+    def refresh(self, *, v2v_gain_multipliers=None) -> None:
         """One draw per named link at slot boundaries, independent of queries/actions."""
         config, mec = self.config, self.mec
+        multipliers = v2v_gain_multipliers or {}
         self.links = {}
         for user_id, user in sorted(self.users.items()):
             for target_id, provider in [(None, mec), *sorted(self.servers.items())]:
@@ -30,7 +32,7 @@ class WirelessState:
                     bandwidth = (mec.total_uplink_bandwidth_hz if direction == "up" else mec.total_downlink_bandwidth_hz) if target_id is None else config.v2v_bandwidth_hz
                     power = user.tx_power_w if direction == "up" else (mec.max_downlink_power_w if target_id is None else provider.max_tx_power_w)
                     name = f"{user_id}:{target_id}:{direction}"
-                    self.links[user_id, target_id, direction] = channel.sample(
+                    link = channel.sample(
                         distance_m=distance_m(user.position_m, provider.position_m), tx_power_w=power,
                         bandwidth_hz=bandwidth,
                         noise_w=noise_power_w(config.noise_density_w_per_hz, bandwidth),
@@ -39,6 +41,13 @@ class WirelessState:
                         shadowing_rng=self.streams.stream("shadowing:" + name),
                         fading_rng=self.streams.stream("fading:" + name),
                     )
+                    scale = multipliers.get((user_id, target_id), 1.)
+                    if scale != 1.:
+                        link = replace(link,
+                            large_scale_gain_linear=link.large_scale_gain_linear * scale,
+                            large_scale_sinr_linear=link.large_scale_sinr_linear * scale,
+                            sinr_linear=link.sinr_linear * scale)
+                    self.links[user_id, target_id, direction] = link
         mec.registered_server_vehicle_ids = {
             server_id for server_id, server in self.servers.items() if mec.covers(server.position_m)
         }
