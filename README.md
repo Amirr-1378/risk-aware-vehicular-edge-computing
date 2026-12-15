@@ -263,6 +263,12 @@ The implementation milestones are:
    rollouts. The frozen QR-DQN + CVaR models use 7.05% less vehicle energy
    per on-time result under bursts. Combined-cost greedy achieves lower mean
    cost, CVaR and MEC workload and higher deadline compliance.
+45. **pilot complete:** the [workload cost and selector screen](docs/objective_selector_pilot_20261215.md)
+   compares a CPU-proportional MEC charge and isotonic quantile selection on
+   the same 48 archived cases. The charge cuts mean MEC workload in both
+   stress profiles, with higher cost and CVaR under persistent blockage.
+   Quantile projection changes one of 5,496 decisions. The default objective
+   and selector remain in use.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

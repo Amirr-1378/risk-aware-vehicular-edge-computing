@@ -70,20 +70,23 @@ def _run_models(scene, base, seeds):
     return models
 
 
-def _case(identity, contract_sha):
+def _case_inputs(identity, plan):
     profile, index = identity
     seeds = _case_seeds(index)
-    base = generate_scenario(_RUNNER.plan.base.profile("nominal"), seed=seeds["scene"])
+    base = generate_scenario(plan.base.profile("nominal"), seed=seeds["scene"])
     scene = with_blockage(base, profile, seed=seeds["blockage"])
-    models = _run_models(scene, base, seeds)
     links = {f"{uid}/{sid}": sum(value < 1. for value in levels[:base.configuration.arrival_horizon_slots])
              for (uid, sid), levels in scene.gain_trace}
-    return {
+    return scene, base, {
         "profile": profile, "index": index, "episode_id": f"{profile}:validation:{index}",
         "base_fingerprint": base.fingerprint, "gain_trace_sha256": digest(scene.gain_trace),
-        "blocked_slots_during_arrivals": links, "seeds": seeds, "policies": models,
-        "contract_sha256": contract_sha,
+        "blocked_slots_during_arrivals": links, "seeds": seeds,
     }
+
+
+def _case(identity, contract_sha):
+    scene, base, inputs = _case_inputs(identity, _RUNNER.plan)
+    return {**inputs, "policies": _run_models(scene, base, inputs["seeds"]), "contract_sha256": contract_sha}
 
 
 def _summarize(cases):

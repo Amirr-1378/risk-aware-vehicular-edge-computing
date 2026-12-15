@@ -15,27 +15,31 @@ REVISION = "bursty-arrivals-development-v1"
 MASTER_SEED = 20261215
 
 
-def _case(identity, contract_sha):
+def _case_inputs(identity, plan):
     profile, index = identity
     streams = RandomStreams(MASTER_SEED)
     seeds = {role: streams.stream(f"{REVISION}:{index}:{role}").getrandbits(63)
              for role in ("scene", "channel", "policy", "arrival_timing")}
-    *scenes, phase = paired_arrival_scenarios(SVLoadEvaluation().base.profile("nominal"),
+    *scenes, phase = paired_arrival_scenarios(plan.base.profile("nominal"),
                 scene_seed=seeds["scene"], timing_seed=seeds["arrival_timing"])
     scene = scenes[PROFILES.index(profile)]
     task_attributes = sorted((t.task_id, t.owner_vehicle_id, t.input_size_bits,
                               t.output_size_bits, t.required_cpu_cycles, t.deadline_s, t.energy_budget_j)
                              for t in scene.tasks)
     arrivals = Counter(task.arrival_slot for task in scene.tasks)
-    return {
+    return scene, scene, {
         "profile": profile, "index": index, "episode_id": f"{profile}:validation:{index}",
         "scene_fingerprint": scene.fingerprint, "seeds": seeds, "phase_slot": phase,
         "task_attributes_sha256": digest(task_attributes),
         "arrived_tasks": len(scene.tasks), "multi_user_arrival_slots": sum(n >= 2 for n in arrivals.values()),
         "max_arrivals_in_100ms": max(sum(arrivals[s] for s in range(start, start+10))
                                    for start in range(scene.configuration.arrival_horizon_slots-9)),
-        "policies": _run_models(scene, scene, seeds), "contract_sha256": contract_sha,
     }
+
+
+def _case(identity, contract_sha):
+    scene, base, inputs = _case_inputs(identity, SVLoadEvaluation())
+    return {**inputs, "policies": _run_models(scene, base, inputs["seeds"]), "contract_sha256": contract_sha}
 
 
 def main(argv=None):

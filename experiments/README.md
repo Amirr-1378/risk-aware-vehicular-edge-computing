@@ -1068,3 +1068,11 @@ and references as the blockage screen. QR-DQN + CVaR uses less vehicle
 energy per on-time result under bursts, and combined-cost greedy achieves
 lower mean cost and CVaR. This screen uses development validation cases
 and the existing checkpoints.
+
+The [workload cost and selector screen](../docs/objective_selector_pilot_20261215.md)
+uses six matched 200-episode QR-DQN + CVaR development chains and 672 new
+validation rollouts on the 48 archived cases. It compares a one-time MEC
+charge proportional to task CPU cycles and an inference-only monotone
+quantile projection. Both changes use the same headline evaluation metrics
+as the earlier screens. The joint promotion check fails under persistent
+blockage, and the held-out split stays closed.

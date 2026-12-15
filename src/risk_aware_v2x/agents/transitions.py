@@ -115,6 +115,10 @@ class DecisionAdapter:
     def _after_environment_step(self, actions, result):
         """Optional causal delivery hook, before encoding the next inputs."""
 
+    def _learning_slot_costs(self, result):
+        """Return per-owner slot costs for decision intervals and replay."""
+        return result.costs
+
     def reset(self, *, seed: int = 0) -> dict[int, EncodedObservation]:
         self._raw = self.environment.reset(seed=seed)
         self._reset_observation_context()
@@ -142,7 +146,7 @@ class DecisionAdapter:
         for user_id, action in actions.items():
             self._pending[user_id] = _Pending(self._observations[user_id], action, result.slot)
             self._has_acted.add(user_id)
-        for user_id, cost in result.costs.items():
+        for user_id, cost in self._learning_slot_costs(result).items():
             absolute_discounted = self.gamma_per_slot ** result.slot * cost
             self._total[user_id].append(cost)
             self._discounted_total[user_id].append(absolute_discounted)
