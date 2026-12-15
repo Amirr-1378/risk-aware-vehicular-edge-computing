@@ -269,6 +269,13 @@ The implementation milestones are:
    stress profiles, with higher cost and CVaR under persistent blockage.
    Quantile projection changes one of 5,496 decisions. The default objective
    and selector remain in use.
+46. **diagnosis complete.** The [frozen deadline and ranking audit](docs/deadline_diagnosis_20261215.md)
+   reconciles 158,865 task executions. On the 48 blockage and arrival
+   cases the final hidden vector is zero on 82.21% of QR-CVaR decisions.
+   The separate 400-case archive shows exact output-bias matches on 70.54%
+   of own-context QR-CVaR decisions. Averaging over SV orders reduces misses
+   but increases MEC work. The next proposed pilot isolates log-SNR in
+   the own-context encoder with unchanged cost and QR-CVaR selection.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

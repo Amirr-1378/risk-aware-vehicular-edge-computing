@@ -1076,3 +1076,16 @@ charge proportional to task CPU cycles and an inference-only monotone
 quantile projection. Both changes use the same headline evaluation metrics
 as the earlier screens. The joint promotion check fails under persistent
 blockage, and the held-out split stays closed.
+
+The [frozen deadline and ranking audit](../docs/deadline_diagnosis_20261215.md)
+checks 400 archived cases and replays the 48 blockage and arrival cases
+with the three nominal 500-episode own-context QR-CVaR models. It verifies
+task accounting, traces hidden activations, and changes one destination
+at a time in cloned simulator states. On 2,259 of 2,748 original decisions
+the last hidden layer is entirely zero. Removing only the linear SNR
+coordinates in a hidden-layer probe restores activity in 2,249 of these.
+The separate order-averaging experiment reduces late executions from 63
+to 38 while increasing mean MEC work from 21.63% to 32.34%. It remains
+diagnostic. A paired test of log-SNR with own-issued history is proposed.
+The report includes commands, identities, limitations and all profiles.
+No training, held-out access or default policy changes occurred.
