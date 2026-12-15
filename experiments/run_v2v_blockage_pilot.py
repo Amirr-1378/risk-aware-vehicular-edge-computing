@@ -53,11 +53,7 @@ def _read_metrics(result):
     }
 
 
-def _case(identity, contract_sha):
-    profile, index = identity
-    seeds = _case_seeds(index)
-    base = generate_scenario(_RUNNER.plan.base.profile("nominal"), seed=seeds["scene"])
-    scene = with_blockage(base, profile, seed=seeds["blockage"])
+def _run_models(scene, base, seeds):
     fixed, _ = comparison_policies(base.configuration, base.users, base.servers, seed=seeds["policy"])
     models = {}
     with torch.inference_mode():
@@ -71,6 +67,15 @@ def _case(identity, contract_sha):
             models[name] = _read_metrics(_rollout(
                 scene, encoder=_RUNNER.fixed_encoder, channel_seed=seeds["channel"], fixed_policy=policy,
             ))
+    return models
+
+
+def _case(identity, contract_sha):
+    profile, index = identity
+    seeds = _case_seeds(index)
+    base = generate_scenario(_RUNNER.plan.base.profile("nominal"), seed=seeds["scene"])
+    scene = with_blockage(base, profile, seed=seeds["blockage"])
+    models = _run_models(scene, base, seeds)
     links = {f"{uid}/{sid}": sum(value < 1. for value in levels[:base.configuration.arrival_horizon_slots])
              for (uid, sid), levels in scene.gain_trace}
     return {
@@ -83,7 +88,7 @@ def _case(identity, contract_sha):
 
 def _summarize(cases):
     rows = {}
-    for profile in PROFILES:
+    for profile in dict.fromkeys(case["profile"] for case in cases):
         cohort = [case for case in cases if case["profile"] == profile]
         methods = tuple(sorted(cohort[0]["policies"]))
         rows[profile] = {}
@@ -107,6 +112,8 @@ def _mean_group(rows, prefix):
 
 
 def dominates(candidate, control):
+    if any(candidate[k] is None or control[k] is None for k in METRICS):
+        return False
     differences = [candidate[k] - control[k] for k in METRICS]
     deadline_index = METRICS.index("deadline_compliance_fraction")
     differences[deadline_index] *= -1
@@ -114,14 +121,20 @@ def dominates(candidate, control):
 
 
 def run(root, output, workers):
+    _run_paired_pilot(root, output, workers, _case, {
+        "revision": REVISION, "master_seed": MASTER_SEED, "cases_per_profile": CASES_PER_PROFILE,
+        "profiles": PROFILES, "blocked_gain": BLOCKED_GAIN, "p_enter": P_ENTER, "p_leave": P_LEAVE,
+    }, shared_keys=("base_fingerprint", "seeds", "blocked_slots_during_arrivals"))
+
+
+def _run_paired_pilot(root, output, workers, evaluate_case, settings, *, shared_keys):
     plan, inventory, _ = _input_plan()
     inventory["models"] = [row for row in inventory["models"]
                            if _model_name(row).startswith((PROPOSED_PREFIX, NEUTRAL_PREFIX))]
     if len(inventory["models"]) != 6:
         raise ValueError("the screen requires all six pinned own-context models")
     contract = {
-        "revision": REVISION, "master_seed": MASTER_SEED, "cases_per_profile": CASES_PER_PROFILE,
-        "profiles": PROFILES, "blocked_gain": BLOCKED_GAIN, "p_enter": P_ENTER, "p_leave": P_LEAVE,
+        **settings,
         "inventory": inventory, "scenario_protocol_sha256": plan.base.fingerprint,
         "source_sha256": source_provenance()["source_sha256"], "runtime": runtime_identity(),
         "proposed_inference_risk_weight": .25, "training_executed": False, "test_split_accessed": False,
@@ -131,17 +144,18 @@ def run(root, output, workers):
     (output / "cases").mkdir()
     _publish(output / "contract.json", contract)
     cases = []
+    profiles, cases_per_profile = settings["profiles"], settings["cases_per_profile"]
     with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(root, inventory)) as pool:
-        for case in pool.map(_case, product(PROFILES, range(CASES_PER_PROFILE)), repeat(contract_sha)):
+        for case in pool.map(evaluate_case, product(profiles, range(cases_per_profile)), repeat(contract_sha)):
             path = output / "cases" / f'{case["profile"]}-{case["index"]:02}.json'
             _publish(path, {"sha256": digest(case), "result": case})
             cases.append(case)
-            print(f"Committed {len(cases)}/{len(PROFILES) * CASES_PER_PROFILE} cases", flush=True)
+            print(f"Committed {len(cases)}/{len(profiles) * cases_per_profile} cases", flush=True)
     by_id = {(row["profile"], row["index"]): row for row in cases}
-    for index in range(CASES_PER_PROFILE):
-        first, second = (by_id[profile, index] for profile in PROFILES)
-        if any(first[key] != second[key] for key in ("base_fingerprint", "seeds", "blocked_slots_during_arrivals")):
-            raise RuntimeError("paired profiles differ outside the order of blockage")
+    for index in range(cases_per_profile):
+        first, second = (by_id[profile, index] for profile in profiles)
+        if any(first[key] != second[key] for key in shared_keys):
+            raise RuntimeError("paired profiles differ on shared case inputs")
     rows = _summarize(cases)
     aggregated = {profile: {label: _mean_group(values, prefix) for label, prefix in
                             (("qr_cvar_seed_mean", PROPOSED_PREFIX), ("qr_seed_mean", NEUTRAL_PREFIX))}
@@ -159,8 +173,8 @@ def run(root, output, workers):
     _publish(output / "summary.json", result)
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+def _parse_args(argv, description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--checkpoint-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=2)
@@ -170,7 +184,11 @@ def main(argv=None):
     root, output = args.checkpoint_root.resolve(), args.output.resolve()
     if output.is_relative_to(root) or root.is_relative_to(output):
         parser.error("output must be separate from checkpoint evidence")
-    run(root, output, args.workers)
+    return root, output, args.workers
+
+
+def main(argv=None):
+    run(*_parse_args(argv, __doc__))
 
 
 if __name__ == "__main__":

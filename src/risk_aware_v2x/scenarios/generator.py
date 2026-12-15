@@ -89,9 +89,13 @@ class GeneratedScenario:
         return hashlib.sha256(canonical_json(self.manifest()).encode("utf-8")).hexdigest()
 
 
-def generate_scenario(spec: ScenarioSpec, *, seed: int) -> GeneratedScenario:
+def generate_scenario(spec: ScenarioSpec, *, seed: int, arrival_rates_hz: tuple[float, ...] | None = None) -> GeneratedScenario:
     if not isinstance(spec, ScenarioSpec):
         raise TypeError("spec must be ScenarioSpec")
+    rates = (spec.arrival_rate_per_user_hz,) * spec.arrival_horizon_slots if arrival_rates_hz is None else arrival_rates_hz
+    if len(rates) != spec.arrival_horizon_slots:
+        raise ValueError("arrival rate schedule must cover every offered slot")
+    probabilities = tuple(arrival_probability(rate, spec.slot_duration_s) for rate in rates)
     streams = RandomStreams(seed)
     v2i = LogDistanceChannel(5.9e9, 2.2)
     config = EnvironmentConfig(
@@ -120,8 +124,7 @@ def generate_scenario(spec: ScenarioSpec, *, seed: int) -> GeneratedScenario:
             acceleration_mps2=-rng.uniform(*spec.user_braking_magnitude_mps2),
         ))
         arrival_rng = streams.stream(f"arrivals:{user_id}")
-        p = arrival_probability(spec.arrival_rate_per_user_hz, spec.slot_duration_s)
-        slots = [slot for slot in range(spec.arrival_horizon_slots) if arrival_rng.random() < p]
+        slots = [slot for slot, p in enumerate(probabilities) if arrival_rng.random() < p]
         if len(slots) > spec.max_tasks_per_user:
             raise OverflowError("offered arrivals exceed the configured envelope; increase it, do not discard tasks or reroll seeds")
         candidates.append(len(slots))

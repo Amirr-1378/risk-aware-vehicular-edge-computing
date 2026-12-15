@@ -1060,3 +1060,11 @@ for blockage persistence. The 264 validation rollouts retain all three
 seeds for both own-context learners and all five fixed references.
 The frozen QR-CVaR averages do not dominate the references. Training
 and held-out cases were outside the screen.
+
+The [synchronized-arrival screen](../docs/bursty_arrival_pilot_20261215.md)
+uses a uniform-timing control that preserves each user's task count and
+task attributes. The 264 validation rollouts use the same frozen models
+and references as the blockage screen. QR-DQN + CVaR uses less vehicle
+energy per on-time result under bursts, and combined-cost greedy achieves
+lower mean cost and CVaR. This screen uses development validation cases
+and the existing checkpoints.

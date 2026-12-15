@@ -258,6 +258,11 @@ The implementation milestones are:
    validation rollouts. The frozen QR-CVaR models use less vehicle energy
    per on-time result than combined-cost greedy but have higher mean
    cost, CVaR and MEC workload.
+44. **pilot complete:** the [synchronized-arrival screen](docs/bursty_arrival_pilot_20261215.md)
+   compares bursts with uniform timing for the same tasks on 264 validation
+   rollouts. The frozen QR-DQN + CVaR models use 7.05% less vehicle energy
+   per on-time result under bursts. Combined-cost greedy achieves lower mean
+   cost, CVaR and MEC workload and higher deadline compliance.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
