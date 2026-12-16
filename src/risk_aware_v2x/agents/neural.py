@@ -90,7 +90,8 @@ class CostNetwork(nn.Module):
         self.layers = nn.Sequential(*layers)
         self.action_count, self.atom_count = action_count, atom_count
 
-    def forward(self, values):
+    def forward(self, values, masks=None):
+        # Flat checkpoints use the mask only in the action selector.
         return self.layers(values).reshape(-1, self.action_count, self.atom_count)
 
 
@@ -123,6 +124,7 @@ class NeuralCostAgent:
     _replay_type = ReplayBuffer
     _transition_validator = staticmethod(validate_transition)
     _checkpoint_schema_version = 2
+    _network_type = CostNetwork
 
     @classmethod
     def learning_return_contract(cls):
@@ -142,8 +144,8 @@ class NeuralCostAgent:
         # nn.Linear initializes from torch's RNG; isolate and restore that state.
         with torch.random.fork_rng(devices=[]):
             torch.random.default_generator.manual_seed(initialization_seed)
-            self.online = CostNetwork(self.input_dimension, self.action_count,
-                                      config.atom_count, config.hidden_sizes)
+            self.online = self._network_type(self.input_dimension, self.action_count,
+                                             config.atom_count, config.hidden_sizes)
         self.target = copy.deepcopy(self.online).eval()
         self.target.requires_grad_(False)
         self.optimizer = torch.optim.Adam(self.online.parameters(), lr=config.learning_rate,
@@ -172,8 +174,8 @@ class NeuralCostAgent:
             rng = self._exploration[user_id]
             if rng.random() < epsilon:
                 return rng.choice([index for index, valid in enumerate(observation.action_mask) if valid])
-        atoms = self.online(torch.tensor([observation.values], dtype=torch.float32))
         masks = torch.tensor([observation.action_mask], dtype=torch.bool)
+        atoms = self.online(torch.tensor([observation.values], dtype=torch.float32), masks)
         return int(masked_cost_actions(atoms, masks, alpha=self.config.alpha,
                                       risk_weight=self.config.effective_risk_weight)[0])
 
@@ -195,8 +197,8 @@ class NeuralCostAgent:
         targets() deliberately do not read beta or these preference scores.
         """
         self._validate_input(observation)
-        atoms = self.online(torch.tensor([observation.values], dtype=torch.float32))
         masks = torch.tensor([observation.action_mask], dtype=torch.bool)
+        atoms = self.online(torch.tensor([observation.values], dtype=torch.float32), masks)
         selected = int(masked_cost_actions(atoms, masks, alpha=self.config.alpha,
                                            risk_weight=self.config.effective_risk_weight)[0])
         safe = atoms.masked_fill(~masks.unsqueeze(-1), 0.)
@@ -239,8 +241,8 @@ class NeuralCostAgent:
             if item.next_observation is not None and item.bootstrap_discount > 0.:
                 next_values[index] = torch.tensor(item.next_observation.values, dtype=torch.float32)
                 next_masks[index] = torch.tensor(item.next_observation.action_mask, dtype=torch.bool)
-        target_atoms = self.target(next_values)
-        selector = self.online(next_values) if self.config.algorithm == "double_dqn" else None
+        target_atoms = self.target(next_values, next_masks)
+        selector = self.online(next_values, next_masks) if self.config.algorithm == "double_dqn" else None
         return bootstrap_cost_targets(
             torch.tensor([item.discounted_cost for item in batch], dtype=torch.float32),
             torch.tensor([item.bootstrap_discount for item in batch], dtype=torch.float32),
@@ -254,7 +256,8 @@ class NeuralCostAgent:
         batch = self.replay.sample(self.config.batch_size)
         values = torch.tensor([item.observation.values for item in batch], dtype=torch.float32)
         actions = torch.tensor([item.action for item in batch], dtype=torch.int64)
-        predictions = self.online(values)[torch.arange(len(batch)), actions]
+        masks = torch.tensor([item.observation.action_mask for item in batch], dtype=torch.bool)
+        predictions = self.online(values, masks)[torch.arange(len(batch)), actions]
         targets = self.targets(batch)
         if self.config.atom_count == 1:
             loss = F.huber_loss(predictions, targets, delta=self.config.huber_kappa)

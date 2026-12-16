@@ -1100,4 +1100,19 @@ The [per-seed results](../docs/own_log_snr_by_profile_20261216.csv) cover
 all 14 profiles. Nominal mean cost and CVaR fell versus the linear arm.
 The log arm beat compute-load greedy on cost in 9/10 grid profiles and
 trailed combined-cost greedy in all ten. SV order sensitivity remains high.
-The next proposed pilot tests a shared SV scorer. Held-out data stays closed.
+These results motivated testing a shared SV scorer.
+
+The [shared SV development pilot](../docs/shared_sv_pilot_20261216.md)
+uses `run_shared_sv_pilot.py` to fit three schema 9 QR-CVaR models with a
+shared SV embedding, a masked mean, a shared SV head and a separate MEC
+head. The flat log-SNR checkpoints and six fixed references are preserved.
+`analysis/evaluate_shared_sv.py` verifies the parent reports and joins
+1,344 new rollouts to 4,032 archived outcomes on the same 400 validation
+cases and 48 additional screens. The [full results](../docs/shared_sv_by_profile_20261216.csv)
+retain each seed and reference. No reversal changed a valid quantile or
+destination. Nominal mean cost and CVaR fell by 8.18% and 9.87% versus
+flat log-SNR. On the ten-profile grid, energy per on-time result rose
+5.26%. Shared scoring beat compute-load greedy on cost in all ten
+profiles and combined-cost greedy in `high_load` only. Of 590 grid misses,
+522 occurred on 150 ms tasks. The next proposed check revisits cached
+deadline slack with this architecture. The held-out split stays closed.

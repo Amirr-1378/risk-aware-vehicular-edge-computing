@@ -57,10 +57,14 @@ def protocol(plan, screens):
 
 def _train(arm, seed, output, identity, episodes):
     plan = SVLoadEvaluation()
+    return train_fixed_chain(plan, encoder_for(plan, arm), NeuralCostAgent, arm, seed, output, identity, episodes)
+
+
+def train_fixed_chain(plan, encoder, agent_type, arm, seed, output, identity, episodes):
+    """Run the same fixed nominal trace and update schedule for either network."""
     spec, learning = plan.base.profile("nominal"), plan.learner.learning
-    encoder = encoder_for(plan, arm)
     with deterministic_cpu():
-        agent = NeuralCostAgent(learning.agent_configuration("qr_dqn_cvar"), encoder, seed=seed)
+        agent = agent_type(learning.agent_configuration("qr_dqn_cvar"), encoder, seed=seed)
         initial = model_fingerprint(agent)
         clock, scenes = 0, []
         for i in range(episodes):

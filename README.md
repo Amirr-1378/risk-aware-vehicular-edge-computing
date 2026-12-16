@@ -281,8 +281,16 @@ The implementation milestones are:
    Across the ten 40-case profiles, mean cost fell 7.78% versus the paired
    linear control and 6.64% versus compute-load greedy. Combined-cost greedy
    retained lower cost. MEC work rose 4.53 percentage points versus linear.
-   The next proposed comparison isolates shared SV scoring and keeps log-SNR,
-   owner history and the existing QR-CVaR objective fixed.
+   This motivated testing a shared SV scorer with the log-SNR inputs.
+48. **pilot complete.** The [shared SV architecture](docs/shared_sv_pilot_20261216.md)
+   produced identical mapped quantiles and destinations in all 27,058
+   valid reversal probes. Across the ten 40-case profiles, mean cost fell
+   9.27% and CVaR fell 13.38% versus flat log-SNR. On-time delivery rose
+   from 96.67% to 97.78% and MEC work fell from 20.00% to 9.85%.
+   Vehicle energy per on-time result rose 5.26%. Grid cost was 15.30%
+   below compute-load greedy and 5.05% above combined-cost greedy.
+   The next proposed check tests cached deadline slack in the shared
+   network, with particular attention to the remaining 150 ms misses.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

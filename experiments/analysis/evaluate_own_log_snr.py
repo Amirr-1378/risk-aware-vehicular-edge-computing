@@ -81,7 +81,7 @@ def probe(adapter, agent, uid, selected):
 
 
 @torch.inference_mode()
-def evaluate_episode(scene, channel_seed, encoder, agent):
+def evaluate_episode(scene, channel_seed, encoder, agent, *, probe_fn=probe):
     adapter = OwnIssuedDecisionAdapter(scene.environment(), encoder)
     adapter.reset(seed=channel_seed)
     counts, decisions = Counter(), []
@@ -92,7 +92,7 @@ def evaluate_episode(scene, channel_seed, encoder, agent):
                 chosen = agent.act(raw)
             else:
                 chosen = agent.act(adapter.observations[uid], epsilon=0.)
-                counts.update(probe(adapter, agent, uid, chosen))
+                counts.update(probe_fn(adapter, agent, uid, chosen))
             actions[uid] = chosen
             decisions.append({"valid_sv_count": sum(raw.action_mask) - 1})
         adapter.step(actions)
@@ -108,7 +108,7 @@ def evaluate_episode(scene, channel_seed, encoder, agent):
     return {**_read_metrics({"metrics": metrics, "decisions": decisions}), "counts": dict(counts)}
 
 
-def _evaluate(training, record, cases):
+def _evaluate(training, record, cases, *, agent_type=NeuralCostAgent, encoder_arm=None, probe_fn=probe):
     plan = SVLoadEvaluation()
     with deterministic_cpu():
         if record is None:
@@ -117,11 +117,11 @@ def _evaluate(training, record, cases):
         else:
             arm, seed = record["arm"], record["seed"]
             name = f"{arm}/seed-{seed}"
-            encoder = encoder_for(plan, arm)
+            encoder = encoder_for(plan, encoder_arm or arm)
             checkpoint = training / f"{arm}-{seed}.pt"
             if _sha(checkpoint) != record["checkpoint_sha256"]:
                 raise ValueError("checkpoint file changed")
-            actor, metadata = NeuralCostAgent.load_checkpoint(checkpoint, encoder)
+            actor, metadata = agent_type.load_checkpoint(checkpoint, encoder)
             if (metadata != {k: v for k, v in record.items() if k != "checkpoint_sha256"}
                     or model_fingerprint(actor) != record["final_model_sha256"]
                     or actor.config != plan.learner.learning.agent_configuration("qr_dqn_cvar") or actor.seed != seed):
@@ -131,7 +131,7 @@ def _evaluate(training, record, cases):
         results = {}
         for case in cases:
             scene, channel_seed = replay_inputs(plan, case)
-            results[case["episode_id"]] = evaluate_episode(scene, channel_seed, encoder, actor)
+            results[case["episode_id"]] = evaluate_episode(scene, channel_seed, encoder, actor, probe_fn=probe_fn)
             if len(results) % 100 == 0:
                 print(f"{name} validated {len(results)}/{len(cases)}", flush=True)
         if record and (model_fingerprint(actor) != record["final_model_sha256"]
@@ -140,8 +140,8 @@ def _evaluate(training, record, cases):
     return name, results
 
 
-def summarize(cases, seeds):
-    expected = {*FIXED_POLICY_NAMES, LOWEST, *(f"{a}/seed-{s}" for a, s in product(ARMS, seeds))}
+def summarize(cases, seeds, *, arms=ARMS):
+    expected = {*FIXED_POLICY_NAMES, LOWEST, *(f"{a}/seed-{s}" for a, s in product(arms, seeds))}
     counts = {}
     for case in cases:
         policies = case["policies"]
@@ -157,9 +157,9 @@ def summarize(cases, seeds):
                 counter.update(decisions=int(row["metrics"]["arrived_tasks"]),
                                multi_sv=row["decisions_with_multiple_valid_v2v"])
     rows = _summarize(cases)
-    means = {profile: {arm: _mean_group(policies, arm + "/") for arm in ARMS}
+    means = {profile: {arm: _mean_group(policies, arm + "/") for arm in arms}
              for profile, policies in rows.items()}
-    control, candidate = [means["nominal"][arm] for arm in ARMS]
+    control, candidate = [means["nominal"][arm] for arm in arms]
     return {"rows": rows, "means": means, "counts": counts,
             "nominal_mean_cost_lower": candidate["mean_episode_total_cost"] < control["mean_episode_total_cost"],
             "nominal_tail_guard": candidate["cvar_episode_total_cost"] <= control["cvar_episode_total_cost"]}
