@@ -11,14 +11,16 @@ from ..entities._validation import (
 )
 from ..environment.observations import OffloadingObservation, estimated_service_time_s
 from ..environment.receipts import OwnResultReceipt
-from .encoding import EncodedObservation, FeatureScales, ObservationEncoder
+from .encoding import EncodedObservation, FeatureScales, LogSNRObservationEncoder, ObservationEncoder
 
 ZERO_CONTEXT_SCHEMA_VERSION = 5
 OWN_ISSUED_CONTEXT_SCHEMA_VERSION = 6
 DEADLINE_CONTROL_SCHEMA_VERSION = 7
 DEADLINE_SLACK_SCHEMA_VERSION = 8
+OWN_LOG_SNR_SCHEMA_VERSION = 9
 DEADLINE_FEATURE_SCHEMAS = (DEADLINE_CONTROL_SCHEMA_VERSION, DEADLINE_SLACK_SCHEMA_VERSION)
-OWN_CONTEXT_SCHEMAS = (ZERO_CONTEXT_SCHEMA_VERSION, OWN_ISSUED_CONTEXT_SCHEMA_VERSION, *DEADLINE_FEATURE_SCHEMAS)
+OWN_CONTEXT_SCHEMAS = (ZERO_CONTEXT_SCHEMA_VERSION, OWN_ISSUED_CONTEXT_SCHEMA_VERSION,
+                       *DEADLINE_FEATURE_SCHEMAS, OWN_LOG_SNR_SCHEMA_VERSION)
 CONTEXT_MODES = ("zero_context", "own_issued_context")
 
 
@@ -186,6 +188,21 @@ class OwnIssuedObservationEncoder(ObservationEncoder):
                 "client_history_schema_version": 1, "result_receipt": "own-final-positive-size-result-download",
                 "work": "original-requested-cycles-until-result-receipt",
                 "coordinates": self._context_names, "fitted": False, "clipped": False}
+
+
+class OwnLogSNRObservationEncoder(OwnIssuedObservationEncoder):
+    """Schema 9. Use the v4 SNR scale with the v6 owner history and mask."""
+
+    schema_version = OWN_LOG_SNR_SCHEMA_VERSION
+
+    def __init__(self, *, max_server_vehicles: int, scales: FeatureScales):
+        super().__init__(max_server_vehicles=max_server_vehicles, scales=scales, mode="own_issued_context")
+        self._base = LogSNRObservationEncoder(max_server_vehicles=max_server_vehicles, scales=scales)
+
+    def representation_contract(self):
+        return {**super().representation_contract(), "kind": "own-issued-log-snr-v1",
+                "base_encoder_schema_version": self._base.schema_version,
+                "snr_transform": self._base.representation_contract()}
 
 
 class DeadlineSlackObservationEncoder(OwnIssuedObservationEncoder):

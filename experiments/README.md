@@ -1086,6 +1086,18 @@ the last hidden layer is entirely zero. Removing only the linear SNR
 coordinates in a hidden-layer probe restores activity in 2,249 of these.
 The separate order-averaging experiment reduces late executions from 63
 to 38 while increasing mean MEC work from 21.63% to 32.34%. It remains
-diagnostic. A paired test of log-SNR with own-issued history is proposed.
+diagnostic. These results motivated a paired test of log-SNR with own-issued history.
 The report includes commands, identities, limitations and all profiles.
 No training, held-out access or default policy changes occurred.
+
+The [own-history log-SNR development pilot](../docs/own_log_snr_pilot_20261216.md)
+uses fresh, paired QR-CVaR models at 500 episodes for seeds 11, 29 and 47.
+`run_own_log_snr_pilot.py` freezes the comparison of encoder schemas 6 and 9.
+`analysis/evaluate_own_log_snr.py` runs the final checkpoints and a new
+compute-load greedy policy on 400 validation cases plus 48 matched screens.
+It preserves the five historical fixed policies as separate references.
+The [per-seed results](../docs/own_log_snr_by_profile_20261216.csv) cover
+all 14 profiles. Nominal mean cost and CVaR fell versus the linear arm.
+The log arm beat compute-load greedy on cost in 9/10 grid profiles and
+trailed combined-cost greedy in all ten. SV order sensitivity remains high.
+The next proposed pilot tests a shared SV scorer. Held-out data stays closed.

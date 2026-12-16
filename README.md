@@ -274,8 +274,15 @@ The implementation milestones are:
    cases the final hidden vector is zero on 82.21% of QR-CVaR decisions.
    The separate 400-case archive shows exact output-bias matches on 70.54%
    of own-context QR-CVaR decisions. Averaging over SV orders reduces misses
-   but increases MEC work. The next proposed pilot isolates log-SNR in
-   the own-context encoder with unchanged cost and QR-CVaR selection.
+   but increases MEC work. These findings motivated the paired log-SNR pilot.
+47. **pilot complete.** The [own-context log-SNR comparison](docs/own_log_snr_pilot_20261216.md)
+   trained six paired development models and evaluated 448 validation cases.
+   The last hidden vector was never entirely zero in 30,783 log-SNR decisions.
+   Across the ten 40-case profiles, mean cost fell 7.78% versus the paired
+   linear control and 6.64% versus compute-load greedy. Combined-cost greedy
+   retained lower cost. MEC work rose 4.53 percentage points versus linear.
+   The next proposed comparison isolates shared SV scoring and keeps log-SNR,
+   owner history and the existing QR-CVaR objective fixed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
