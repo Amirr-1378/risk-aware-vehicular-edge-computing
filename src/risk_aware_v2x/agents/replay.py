@@ -22,7 +22,7 @@ def validate_observation(observation: EncodedObservation) -> None:
             or type(observation.schema_version) is not int
             or observation.schema_version not in (
                 ENCODED_OBSERVATION_SCHEMA_VERSION, LOG_SNR_ENCODED_OBSERVATION_SCHEMA_VERSION, *OWN_CONTEXT_SCHEMAS)):
-        raise ValueError("expected explicit encoded observation schema v3 through v8")
+        raise ValueError("expected a supported encoded observation schema")
     require_non_negative_int("user_vehicle_id", observation.user_vehicle_id)
     require_non_negative_int("task_id", observation.task_id)
     if not isinstance(observation.values, tuple) or not observation.values:

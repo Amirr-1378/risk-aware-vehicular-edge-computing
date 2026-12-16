@@ -221,6 +221,9 @@ checkpoint files, per-deadline totals and all summary metrics were
 verified. The full unit suite passed 753 tests. One symbolic-link
 test was skipped because symlinks are unavailable for this account.
 
+The measured source snapshot is commit `bac2678`. A subsequent change
+updates the error text for unsupported replay schemas. To verify the
+original training files with the strict source guard, use that commit.
 Use fresh output names under `reports` with the original five-policy
 archives in place. The evaluation verifies the training source and
 runtime. Its own script has a separate fingerprint. These local runs
