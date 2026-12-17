@@ -310,8 +310,15 @@ The implementation milestones are:
    25.35% versus nominal-only training. Nominal mean cost rose 13.54%
    and nominal CVaR rose 10.66%, failing both nominal checks. Grid MEC
    work ranged from 4.48% to 93.14% among the mixed seeds. Keep nominal-only
-   projected slack as the development reference. The next proposed check
-   reduces high-load exposure to 50 of 500 episodes. Main paper training
+   projected slack as the development reference. This prompted a direct
+   check of the network's response to congestion before further training.
+51. **inference pilot complete.** The [MEC congestion study](docs/mec_congestion_20261218.md)
+   reproduced 240 control episodes and evaluated two local QR-CVaR
+   comparisons with frozen weights. The joint view lowered high-load cost
+   from 18.963 to 17.491 and CVaR from 34.787 to 23.873. More SV work
+   raised vehicle energy per timely result. Nominal cost rose 0.008%,
+   missing the preservation check. The next check limits interventions
+   using each model's retained training observations. Main paper training
    and the held-out split remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that

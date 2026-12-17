@@ -1147,5 +1147,15 @@ across the whole trace and retains every transition for replay insertion.
 show lower high-load CVaR in all three mixed runs, with higher nominal cost
 and CVaR in every seed. Mixed training reduced mean grid energy per on-time
 result by 13.62%, driven by one seed with 93.14% MEC work. The nominal-only
-model remains the development reference. A lighter 450/50 mixture is the
-next proposed experiment. No held-out cases or main paper training were used.
+model remains the development reference. No held-out cases or main paper
+training were used.
+
+The [cached MEC congestion study](../docs/mec_congestion_20261218.md)
+uses `analysis/evaluate_mec_congestion.py` to reproduce 240 control runs
+and compare two local prediction views on all 448 validation scenarios.
+It reuses the three nominal-only checkpoints, five references and archived
+control outcomes. The [238 rows](../docs/mec_congestion_by_profile_20261218.csv)
+retain each seed. The joint view reduced high-load misses from 167 to 94
+and reduced cost and CVaR, with higher energy and seven more 150 ms misses.
+Both variants slightly increased nominal cost. This motivated a separate
+follow-up using limits from the frozen replay buffers.
