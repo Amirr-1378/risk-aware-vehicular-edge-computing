@@ -40,9 +40,12 @@ The approved 2026-11-02 revision uses exactly
 `z=.60*T/D+.25*E_mobile/E_budget+.15*M`, without a manual task multiplier or
 deadline surcharge. Queues use plain EDF. QR-CVaR uses alpha=.9 and
 training risk weight .5. The shared SV development pilots use weight .25
-for validation. The learned policy selects the valid destination with
-minimum J. The sigmoid of beta times the SV-to-MEC score difference
-reports preference only. Deadline misses and tardiness remain metrics.
+for validation. The original policy selects the valid destination with
+minimum J. The opt-in congestion variant in step 52 compares the same
+network's MEC-versus-SV margins on two views when a busy snapshot and
+the replay limits warrant a second prediction. The sigmoid of beta times
+the SV-to-MEC score difference reports preference only. Deadline misses
+and tardiness remain metrics.
 
 The approved design baseline is documented in:
 
@@ -317,9 +320,18 @@ The implementation milestones are:
    comparisons with frozen weights. The joint view lowered high-load cost
    from 18.963 to 17.491 and CVaR from 34.787 to 23.873. More SV work
    raised vehicle energy per timely result. Nominal cost rose 0.008%,
-   missing the preservation check. The next check limits interventions
-   using each model's retained training observations. Main paper training
-   and the held-out split remain closed.
+   missing the preservation check. This motivated limits based on each
+   model's retained training observations.
+52. **high-load development checks passed.** The
+   [replay-limited comparison](docs/replay_congestion_20261218.md)
+   keeps QR-DQN + CVaR in control on each user vehicle. With 12 arrivals/s
+   per user and 10% background MEC load, mean cost fell from 18.963 to
+   17.393 and CVaR from 34.787 to 23.475. Late results fell from 167 to
+   77 across the three seeds. Nominal cost decreased 0.019% with unchanged
+   CVaR. Use `mec_replay_limits` as the working development candidate.
+   The next priority is vehicle energy per timely result, which remains
+   21.19% above Greedy in high load. Of the 77 misses, 64 have a 150 ms
+   deadline. Main paper training and the held-out split remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

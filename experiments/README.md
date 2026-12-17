@@ -1159,3 +1159,16 @@ retain each seed. The joint view reduced high-load misses from 167 to 94
 and reduced cost and CVaR, with higher energy and seven more 150 ms misses.
 Both variants slightly increased nominal cost. This motivated a separate
 follow-up using limits from the frozen replay buffers.
+
+The [replay-limited follow-up](../docs/replay_congestion_20261218.md)
+uses `analysis/evaluate_replay_congestion.py`. It authenticates the
+preceding archive and extracts per-model limits on cached queue delay
+and pending requests from retained training transitions. All 1,344
+model-case outcomes are included, with 393 fresh rollouts and 951
+verified identical trajectories. The [280 rows](../docs/replay_congestion_by_profile_20261218.csv)
+retain each seed, all profiles, both previous variants and the five
+fixed references. High-load cost and CVaR fell 8.28% and 32.52% against
+the original frozen model while the nominal checks passed. The working
+candidate is `mec_replay_limits`. Next assess vehicle energy per timely
+result while retaining the congestion and deadline checks. The validation
+set is reused. Main training and the held-out split remain closed.
