@@ -1133,6 +1133,19 @@ retain all seeds and references. The candidate passed the nominal check
 and lowered grid mean cost by 15.45% versus Greedy Lowest Compute Load.
 Against the prior shared model, its grid compliance rose from 97.78% to
 98.59% and energy per on-time result fell 2.57%. Grid CVaR rose 8.77%
-and MEC work rose 4.97 percentage points. The next proposed experiment
-tests exposure to higher user arrival rates during training at a fixed
-update budget. No held-out cases or main paper training were used.
+and MEC work rose 4.97 percentage points. This motivated the arrival mix.
+
+The [arrival mixture pilot](../docs/shared_arrival_mix_pilot_20261217.md)
+uses `run_shared_arrival_mix.py` for one seeded high-load episode per
+five training episodes. Each mixed agent sees 14,427 transitions versus
+8,930 in the archived nominal-only control. Both use 8,899 optimizer
+steps. The optional update budget in `learning_runtime.py` spreads steps
+across the whole trace and retains every transition for replay insertion.
+`analysis/evaluate_shared_arrival_mix.py` verifies 1,344 new rollouts and
+4,928 archived outcomes on all 448 validation cases. The
+[per-seed results](../docs/shared_arrival_mix_by_profile_20261217.csv)
+show lower high-load CVaR in all three mixed runs, with higher nominal cost
+and CVaR in every seed. Mixed training reduced mean grid energy per on-time
+result by 13.62%, driven by one seed with 93.14% MEC work. The nominal-only
+model remains the development reference. A lighter 450/50 mixture is the
+next proposed experiment. No held-out cases or main paper training were used.

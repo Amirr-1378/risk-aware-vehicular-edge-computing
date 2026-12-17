@@ -55,8 +55,8 @@ def check_counts(row):
         raise ValueError("invalid probe counts")
 
 
-def summarize(cases, seeds):
-    result = flat.summarize(cases, seeds, arms=ARMS, references=REFERENCES, historical_arms=(shared.CANDIDATE,))
+def summarize(cases, seeds, *, arms=ARMS):
+    result = flat.summarize(cases, seeds, arms=arms, references=REFERENCES, historical_arms=(shared.CANDIDATE,))
     for case in cases:
         for name, row in case["policies"].items():
             if name not in REFERENCES:
@@ -96,8 +96,16 @@ def run(training, archive_root, output, workers):
     if records[0]["scenes_sha256"] != contract["scenes_sha256"]:
         raise ValueError("unmatched training scenes")
     cases = reference_cohort(archive_root, plan)
+    evaluate_verified(training, contract, journal, cases, output, workers,
+                      encoder_factory=encoder_for, summarize_fn=summarize, hashes=script_hashes)
+
+
+def evaluate_verified(training, contract, journal, cases, output, workers, *, encoder_factory,
+                      summarize_fn, hashes):
+    """Run only the verified checkpoint records and join archived policies after inference."""
+    records, seeds = journal["records"], contract["seeds"]
     identity = {"training_sha256": digest(journal), "cohort_sha256": digest(cases),
-                "evaluation_scripts": script_hashes(), "validation_cases": len(cases),
+                "evaluation_scripts": hashes(), "validation_cases": len(cases),
                 "references": REFERENCES, "greedy_reference": LOWEST,
                 "new_rollouts": len(cases) * len(records),
                 "reused_rollouts": sum(len(c["policies"]) for c in cases),
@@ -107,7 +115,7 @@ def run(training, archive_root, output, workers):
     inputs = [{k: v for k, v in case.items() if k != "policies"} for case in cases]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         jobs = [pool.submit(flat._evaluate, training, record, inputs, agent_type=SharedDeadlineAgent,
-                            encoder_factory=encoder_for, probe_fn=shared.probe) for record in records]
+                            encoder_factory=encoder_factory, probe_fn=shared.probe) for record in records]
         for job in as_completed(jobs):
             name, results = job.result()
             _publish(output / (name.replace("/", "-") + ".json"), results)
@@ -115,10 +123,10 @@ def run(training, archive_root, output, workers):
     for record in records:
         name = f"{record['arm']}/seed-{record['seed']}"
         shared.attach(cases, name, _read(output / (name.replace("/", "-") + ".json")))
-    if (script_hashes() != identity["evaluation_scripts"]
+    if (hashes() != identity["evaluation_scripts"]
             or source_provenance()["source_sha256"] != contract["source"]["source_sha256"]):
         raise RuntimeError("evaluation source changed")
-    result = summarize(cases, seeds)
+    result = summarize_fn(cases, seeds)
     csv_path = output / "profile-results.csv"
     write_csv(csv_path, result, cases)
     _publish(output / "summary.json", {**result, "contract_sha256": digest(identity),

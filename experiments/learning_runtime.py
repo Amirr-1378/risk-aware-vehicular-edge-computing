@@ -3,7 +3,7 @@
 import math
 import platform
 from contextlib import contextmanager
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from importlib.metadata import distributions
 
 import numpy
@@ -39,14 +39,34 @@ def runtime_metadata() -> dict:
     }
 
 
+@dataclass(frozen=True)
+class UpdateBudget:
+    """Spread a fixed number of optimizer steps across eligible replay insertions."""
+
+    eligible: int
+    steps: int
+
+    def __post_init__(self):
+        if type(self.eligible) is not int or type(self.steps) is not int or not 0 < self.steps <= self.eligible:
+            raise ValueError("update budget requires 0 < steps <= eligible transitions")
+
+    def cumulative(self, count):
+        if type(count) is not int or not 0 <= count <= self.eligible:
+            raise ValueError("eligible count outside the planned training trace")
+        return count * self.steps // self.eligible
+
+
 def run_episode(adapter, agent, *, environment_seed: int, training: bool,
-                schedule, training_slots: int, behavior_policy=None) -> tuple[dict, int]:
+                schedule, training_slots: int, behavior_policy=None, update_budget=None) -> tuple[dict, int]:
     """Choose the complete user batch before service/updates; fully drain.
 
-    One update per newly eligible transition, after all transitions in that
-    slot have been inserted. Evaluation does not advance training slots or
+    One update per newly eligible transition by default. An optional budget
+    thins updates after all transitions in a slot have been inserted.
+    Evaluation does not advance training slots or
     consume exploration/replay RNG. Costs include the pre-decision prefix.
     """
+    if update_budget is not None and (training is not True or not isinstance(update_budget, UpdateBudget)):
+        raise ValueError("an update budget requires training")
     team = isinstance(adapter, TeamReturnAdapter)
     if behavior_policy is not None:
         if training is not True:
@@ -91,7 +111,10 @@ def run_episode(adapter, agent, *, environment_seed: int, training: bool,
                 for item in result.transitions:
                     agent.observe(item)
                 eligible_after = max(0, agent.seen_transitions - warmup + 1)
-                for _ in range(eligible_after - eligible_before):
+                steps = eligible_after - eligible_before
+                if update_budget is not None:
+                    steps = update_budget.cumulative(eligible_after) - update_budget.cumulative(eligible_before)
+                for _ in range(steps):
                     update = agent.learn()
                     if update is not None:
                         losses.append(asdict(update))

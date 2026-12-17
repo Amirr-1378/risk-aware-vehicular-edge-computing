@@ -303,8 +303,16 @@ The implementation milestones are:
    energy per on-time result and lower deadline compliance. The candidate
    had the lowest mean cost in 13 of 14 profiles, including all four
    additional screens. In `high_load`, CVaR rose 40.69% versus the prior
-   network. The next proposed comparison varies training arrival rates
-   at a fixed update budget. The main training and test split remain closed.
+   network. This motivated a fixed-update comparison of training arrival rates.
+50. **pilot complete.** The [arrival mixture experiment](docs/shared_arrival_mix_pilot_20261217.md)
+   trained three projected-slack models on 400 nominal and 100 high-load
+   episodes each, with 8,899 updates per model. Mean high-load CVaR fell
+   25.35% versus nominal-only training. Nominal mean cost rose 13.54%
+   and nominal CVaR rose 10.66%, failing both nominal checks. Grid MEC
+   work ranged from 4.48% to 93.14% among the mixed seeds. Keep nominal-only
+   projected slack as the development reference. The next proposed check
+   reduces high-load exposure to 50 of 500 episodes. Main paper training
+   and the held-out split remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

@@ -60,26 +60,36 @@ def _train(arm, seed, output, identity, episodes):
     return train_fixed_chain(plan, encoder_for(plan, arm), NeuralCostAgent, arm, seed, output, identity, episodes)
 
 
-def train_fixed_chain(plan, encoder, agent_type, arm, seed, output, identity, episodes):
-    """Run the same fixed nominal trace and update schedule for either network."""
-    spec, learning = plan.base.profile("nominal"), plan.learner.learning
+def train_fixed_chain(plan, encoder, agent_type, arm, seed, output, identity, episodes,
+                      *, profiles=None, update_budget=None):
+    """Run a predeclared profile sequence, defaulting to nominal training."""
+    learning = plan.learner.learning
+    if profiles is None:
+        profiles = ("nominal",) * episodes
+    if len(profiles) != episodes:
+        raise ValueError("one training profile is required per episode")
     with deterministic_cpu():
         agent = agent_type(learning.agent_configuration("qr_dqn_cvar"), encoder, seed=seed)
         initial = model_fingerprint(agent)
         clock, scenes = 0, []
         for i in range(episodes):
             keys = plan.base.episode_seeds("train", i)
-            scene = generate_scenario(spec, seed=keys.scenario_seed)
+            scene = generate_scenario(plan.base.profile(profiles[i]), seed=keys.scenario_seed)
             scenes.append(scene.fingerprint)
             adapter = OwnIssuedDecisionAdapter(scene.environment(), encoder, gamma_per_slot=agent.config.gamma_per_slot)
             row, clock = run_episode(adapter, agent, environment_seed=keys.channel_seed, training=True,
-                                     schedule=learning.epsilon_schedule, training_slots=clock)
+                                     schedule=learning.epsilon_schedule, training_slots=clock,
+                                     update_budget=update_budget)
             adapter.episode_boundary_metadata()
+            if row["transition_count"] != len(scene.tasks) or row["metrics"]["completed_tasks"] != len(scene.tasks):
+                raise RuntimeError("incomplete training episode or missing transitions")
             if not math.isclose(math.fsum(adapter.accounting.total_cost.values()), row["metrics"]["total_cost"],
                                 rel_tol=1e-12, abs_tol=1e-12):
                 raise RuntimeError("cost conservation failed")
             if (i + 1) % 100 == 0:
                 print(f"{arm} seed {seed} completed {i + 1}/{episodes}", flush=True)
+        if update_budget is not None and agent.gradient_updates != update_budget.steps:
+            raise RuntimeError("incomplete optimizer budget")
         record = {"arm": arm, "seed": seed, "contract_sha256": identity, "episodes": len(scenes),
                   "scenes_sha256": digest(scenes), "initial_model_sha256": initial,
                   "final_model_sha256": model_fingerprint(agent), "training_slots": clock,
