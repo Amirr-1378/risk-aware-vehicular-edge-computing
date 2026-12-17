@@ -89,8 +89,8 @@ def train_fixed_chain(plan, encoder, agent_type, arm, seed, output, identity, ep
         return {**record, "checkpoint_sha256": _sha(checkpoint)}
 
 
-def verify_pairs(records, seeds, episodes, identity):
-    expected = set(product(ARMS, seeds))
+def verify_pairs(records, seeds, episodes, identity, *, arms=ARMS):
+    expected = set(product(arms, seeds))
     if len(records) != len(expected) or {(r["arm"], r["seed"]) for r in records} != expected:
         raise ValueError("incomplete or duplicated paired run")
     if any(r["episodes"] != episodes or r["contract_sha256"] != identity for r in records):
@@ -107,18 +107,25 @@ def run(output, archive_root, workers):
     with deterministic_cpu():
         contract = {**protocol(plan, _read_archive(archive_root)), "source": source_provenance(),
                     "runtime": runtime_identity()}
+    run_pairs(contract, output, workers, arms=ARMS, train=_train)
+
+
+def run_pairs(contract, output, workers, *, arms, train):
+    """Persist all matched final checkpoints under a fresh scientific contract."""
     output.mkdir(parents=True, exist_ok=False)
     _publish(output / "contract.json", contract)
     identity = digest(contract)
     episodes, seeds = len(contract["training"]), contract["seeds"]
     records = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        jobs = [pool.submit(_train, arm, seed, output, identity, episodes) for seed, arm in product(seeds, ARMS)]
+        jobs = [pool.submit(train, arm, seed, output, identity, episodes) for seed, arm in product(seeds, arms)]
         for job in as_completed(jobs):
             record = job.result()
             _publish(output / f"{record['arm']}-{record['seed']}.json", record)
             records.append(record)
-    verify_pairs(records, seeds, episodes, identity)
+    verify_pairs(records, seeds, episodes, identity, arms=arms)
+    if "scenes_sha256" in contract and records[0]["scenes_sha256"] != contract["scenes_sha256"]:
+        raise ValueError("training trace differs from the reference")
     if source_provenance()["source_sha256"] != contract["source"]["source_sha256"]:
         raise RuntimeError("scientific sources changed during training")
     _publish(output / "training.json", {"contract_sha256": identity,

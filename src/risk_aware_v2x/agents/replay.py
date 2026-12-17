@@ -14,7 +14,7 @@ from .encoding import (
     EncodedObservation,
 )
 from .transitions import DecisionTransition
-from .own_context import DEADLINE_CONTROL_SCHEMA_VERSION, DEADLINE_FEATURE_SCHEMAS, OWN_CONTEXT_SCHEMAS
+from .own_context import DEADLINE_CONTROL_SCHEMAS, DEADLINE_FEATURE_SCHEMAS, OWN_CONTEXT_SCHEMAS
 
 
 def validate_observation(observation: EncodedObservation) -> None:
@@ -38,7 +38,7 @@ def validate_observation(observation: EncodedObservation) -> None:
         if len(observation.values) != 38 + 15 * (len(mask) - 1) + deadline_count:
             raise ValueError("own-context schema requires its full explicit vector dimensions")
         if deadline_count:
-            controls = observation.schema_version == DEADLINE_CONTROL_SCHEMA_VERSION
+            controls = observation.schema_version in DEADLINE_CONTROL_SCHEMAS
             coordinates = observation.values[-2 - deadline_count:-2]
             if any(not -1. <= value <= 1. or ((controls or not valid) and value != 0.)
                    for value, valid in zip(coordinates, mask, strict=True)):

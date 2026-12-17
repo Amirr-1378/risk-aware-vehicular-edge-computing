@@ -20,7 +20,7 @@ from experiments.run_deadline_diagnosis import _deadline_probe, _reversed_server
 from experiments.run_learning_audit import model_fingerprint
 from experiments.run_objective_selector_pilot import _case_inputs, _read_archive
 from experiments.run_own_log_snr_pilot import ARMS, LOWEST, RISK, encoder_for, protocol, verify_pairs
-from experiments.run_sv_load_evaluation import FIXED_POLICY_NAMES, GREEDY, _publish, _read, _sha
+from experiments.run_sv_load_evaluation import FIXED_POLICY_NAMES, _publish, _read, _sha
 from experiments.run_sv_load_return_audit import PARENT_CONTRACT, PARENT_SUMMARY
 from experiments.run_v2v_blockage_pilot import _mean_group, _read_metrics, _summarize
 from experiments.runtime_preflight import runtime_identity
@@ -108,7 +108,8 @@ def evaluate_episode(scene, channel_seed, encoder, agent, *, probe_fn=probe):
     return {**_read_metrics({"metrics": metrics, "decisions": decisions}), "counts": dict(counts)}
 
 
-def _evaluate(training, record, cases, *, agent_type=NeuralCostAgent, encoder_arm=None, probe_fn=probe):
+def _evaluate(training, record, cases, *, agent_type=NeuralCostAgent, encoder_arm=None,
+              encoder_factory=encoder_for, probe_fn=probe):
     plan = SVLoadEvaluation()
     with deterministic_cpu():
         if record is None:
@@ -117,7 +118,7 @@ def _evaluate(training, record, cases, *, agent_type=NeuralCostAgent, encoder_ar
         else:
             arm, seed = record["arm"], record["seed"]
             name = f"{arm}/seed-{seed}"
-            encoder = encoder_for(plan, encoder_arm or arm)
+            encoder = encoder_factory(plan, encoder_arm or arm)
             checkpoint = training / f"{arm}-{seed}.pt"
             if _sha(checkpoint) != record["checkpoint_sha256"]:
                 raise ValueError("checkpoint file changed")
@@ -140,8 +141,9 @@ def _evaluate(training, record, cases, *, agent_type=NeuralCostAgent, encoder_ar
     return name, results
 
 
-def summarize(cases, seeds, *, arms=ARMS):
-    expected = {*FIXED_POLICY_NAMES, LOWEST, *(f"{a}/seed-{s}" for a, s in product(arms, seeds))}
+def summarize(cases, seeds, *, arms=ARMS, references=(*FIXED_POLICY_NAMES, LOWEST), historical_arms=()):
+    all_arms = (*arms, *historical_arms)
+    expected = {*references, *(f"{a}/seed-{s}" for a, s in product(all_arms, seeds))}
     counts = {}
     for case in cases:
         policies = case["policies"]
@@ -149,7 +151,7 @@ def summarize(cases, seeds, *, arms=ARMS):
             raise ValueError("one or more methods missing")
         totals = counts.setdefault(case["profile"], {})
         for name, row in policies.items():
-            if row["metrics"]["arrived_tasks"] != policies[GREEDY]["metrics"]["arrived_tasks"]:
+            if row["metrics"]["arrived_tasks"] != policies[LOWEST]["metrics"]["arrived_tasks"]:
                 raise ValueError("offered task count differs between policies")
             if "counts" in row:
                 counter = totals.setdefault(name, Counter())
@@ -157,7 +159,7 @@ def summarize(cases, seeds, *, arms=ARMS):
                 counter.update(decisions=int(row["metrics"]["arrived_tasks"]),
                                multi_sv=row["decisions_with_multiple_valid_v2v"])
     rows = _summarize(cases)
-    means = {profile: {arm: _mean_group(policies, arm + "/") for arm in arms}
+    means = {profile: {arm: _mean_group(policies, arm + "/") for arm in all_arms}
              for profile, policies in rows.items()}
     control, candidate = [means["nominal"][arm] for arm in arms]
     return {"rows": rows, "means": means, "counts": counts,

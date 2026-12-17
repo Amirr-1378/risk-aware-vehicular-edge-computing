@@ -27,17 +27,22 @@ parameters are explicitly synthetic. A bounded multi-seed neural audit now
 connects those scenarios to fixed-final-model training/validation and matched
 analytical baselines, with separate per-model risk and conditional seed
 variation. Calibrated paper-scale experiments remain a subsequent milestone.
-The fixed-policy suite now includes cached combined-cost greedy control with
-shared objective/hardware assumptions. Own-task deadlines are explicit in
-raw/vector input schema v3 removes manual priority labels; old checkpoints
-are preserved but incompatible with cost model v2.
+From the shared deadline-slack study onward, **Greedy** means
+**Greedy Lowest Compute Load** (`greedy_lowest_compute_load`). It chooses
+the eligible destination with the shortest projected CPU time using
+cached queue work, incoming cycles and available CPU rate. The other
+fixed references are always MEC, always V2V, minimum estimated latency
+and uniform random. Earlier studies retain their original definitions
+and results. Raw and vector schema v3 include the task deadline and
+omit manual priority labels. We preserve older checkpoints separately.
 
 The approved 2026-11-02 revision uses exactly
 `z=.60*T/D+.25*E_mobile/E_budget+.15*M`, without a manual task multiplier or
-deadline surcharge. Queues use plain EDF. QR-CVaR retains alpha=.9 and
-lambda=.5; sigmoid(beta*(J_SV-J_MEC)), beta=1 by default, reports preference
-only. Greedy destination selection remains masked argmin J, independent of
-beta. Deadline misses/tardiness remain metrics, not added costs.
+deadline surcharge. Queues use plain EDF. QR-CVaR uses alpha=.9 and
+training risk weight .5. The shared SV development pilots use weight .25
+for validation. The learned policy selects the valid destination with
+minimum J. The sigmoid of beta times the SV-to-MEC score difference
+reports preference only. Deadline misses and tardiness remain metrics.
 
 The approved design baseline is documented in:
 
@@ -289,8 +294,17 @@ The implementation milestones are:
    from 96.67% to 97.78% and MEC work fell from 20.00% to 9.85%.
    Vehicle energy per on-time result rose 5.26%. Grid cost was 15.30%
    below compute-load greedy and 5.05% above combined-cost greedy.
-   The next proposed check tests cached deadline slack in the shared
-   network, with particular attention to the remaining 150 ms misses.
+   The remaining 150 ms misses motivated a matched deadline-slack test.
+49. **pilot complete.** The [projected slack comparison](docs/shared_slack_pilot_20261217.md)
+   passed the nominal cost and CVaR check against matched zero inputs.
+   On the 400-case grid, 150 ms misses fell from 369 to 311 versus
+   matched zeros and from 522 to 311 versus the prior shared network.
+   Grid cost was 15.45% below Greedy Lowest Compute Load, with higher
+   energy per on-time result and lower deadline compliance. The candidate
+   had the lowest mean cost in 13 of 14 profiles, including all four
+   additional screens. In `high_load`, CVaR rose 40.69% versus the prior
+   network. The next proposed comparison varies training arrival rates
+   at a fixed update budget. The main training and test split remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

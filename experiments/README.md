@@ -1,7 +1,13 @@
 # Experiments
 
-Experiment entry points and versioned configurations will live here.
+This directory contains experiment entry points and versioned configurations.
 Generated figures, checkpoints, and reports are intentionally ignored by Git.
+
+Starting with the shared slack pilot, **Greedy** refers to
+`greedy_lowest_compute_load` (Greedy Lowest Compute Load). It ranks cached
+CPU service times including queue work and arriving task cycles. Keep
+the same five fixed references as `run_shared_slack_pilot.REFERENCES`
+for subsequent comparisons. Archived runs retain their own contracts.
 
 `run_environment_smoke.py` is a synthetic integration demonstration with two
 fixed rules (`mec` and `first_cached_server`). It prints a reproducibility
@@ -1114,5 +1120,19 @@ destination. Nominal mean cost and CVaR fell by 8.18% and 9.87% versus
 flat log-SNR. On the ten-profile grid, energy per on-time result rose
 5.26%. Shared scoring beat compute-load greedy on cost in all ten
 profiles and combined-cost greedy in `high_load` only. Of 590 grid misses,
-522 occurred on 150 ms tasks. The next proposed check revisits cached
-deadline slack with this architecture. The held-out split stays closed.
+522 occurred on 150 ms tasks. These misses motivated the matched slack pilot.
+
+The [shared deadline-slack pilot](../docs/shared_slack_pilot_20261217.md)
+uses `run_shared_slack_pilot.py` for six 500-episode QR-CVaR development
+chains with paired initial weights and seeds 11, 29 and 47. Schema 10 adds
+zero inputs and schema 11 supplies per-destination cached slack. The
+evaluation in `analysis/evaluate_shared_slack.py` joins 2,688 new rollouts
+to 3,584 verified outcomes from the prior shared network and five fixed
+policies. The [196 profile rows](../docs/shared_slack_by_profile_20261217.csv)
+retain all seeds and references. The candidate passed the nominal check
+and lowered grid mean cost by 15.45% versus Greedy Lowest Compute Load.
+Against the prior shared model, its grid compliance rose from 97.78% to
+98.59% and energy per on-time result fell 2.57%. Grid CVaR rose 8.77%
+and MEC work rose 4.97 percentage points. The next proposed experiment
+tests exposure to higher user arrival rates during training at a fixed
+update budget. No held-out cases or main paper training were used.

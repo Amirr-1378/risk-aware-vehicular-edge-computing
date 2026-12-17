@@ -18,7 +18,11 @@ OWN_ISSUED_CONTEXT_SCHEMA_VERSION = 6
 DEADLINE_CONTROL_SCHEMA_VERSION = 7
 DEADLINE_SLACK_SCHEMA_VERSION = 8
 OWN_LOG_SNR_SCHEMA_VERSION = 9
-DEADLINE_FEATURE_SCHEMAS = (DEADLINE_CONTROL_SCHEMA_VERSION, DEADLINE_SLACK_SCHEMA_VERSION)
+LOG_DEADLINE_CONTROL_SCHEMA_VERSION = 10
+LOG_DEADLINE_SLACK_SCHEMA_VERSION = 11
+DEADLINE_CONTROL_SCHEMAS = (DEADLINE_CONTROL_SCHEMA_VERSION, LOG_DEADLINE_CONTROL_SCHEMA_VERSION)
+DEADLINE_FEATURE_SCHEMAS = (*DEADLINE_CONTROL_SCHEMAS, DEADLINE_SLACK_SCHEMA_VERSION,
+                            LOG_DEADLINE_SLACK_SCHEMA_VERSION)
 OWN_CONTEXT_SCHEMAS = (ZERO_CONTEXT_SCHEMA_VERSION, OWN_ISSUED_CONTEXT_SCHEMA_VERSION,
                        *DEADLINE_FEATURE_SCHEMAS, OWN_LOG_SNR_SCHEMA_VERSION)
 CONTEXT_MODES = ("zero_context", "own_issued_context")
@@ -244,3 +248,20 @@ class DeadlineSlackObservationEncoder(OwnIssuedObservationEncoder):
                 "deadline_features_enabled": self._enabled, "deadline_coordinates": self._deadline_names,
                 "deadline_formula": "clip((slack_s - cached_service_s) / deadline_s, -1, 1)",
                 "masked_coordinate": 0.0, "deadline_clip_range": (-1., 1.), "clipped": self._enabled}
+
+
+class LogDeadlineSlackEncoder(DeadlineSlackObservationEncoder):
+    """Schema 10 (matched zeros) or 11 (cached slack), both with log-SNR."""
+
+    def __init__(self, *, max_server_vehicles: int, scales: FeatureScales, enabled: bool):
+        super().__init__(max_server_vehicles=max_server_vehicles, scales=scales, enabled=enabled)
+        self._base = LogSNRObservationEncoder(max_server_vehicles=max_server_vehicles, scales=scales)
+
+    @property
+    def schema_version(self):
+        return LOG_DEADLINE_SLACK_SCHEMA_VERSION if self._enabled else LOG_DEADLINE_CONTROL_SCHEMA_VERSION
+
+    def representation_contract(self):
+        return {**super().representation_contract(), "kind": "own-issued-log-snr-deadline-v1",
+                "base_encoder_schema_version": self._base.schema_version,
+                "snr_transform": self._base.representation_contract()}
