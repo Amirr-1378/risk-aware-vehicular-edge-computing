@@ -1235,6 +1235,27 @@ High-load cost fell to 16.949, with 99.822% timely and 31.98% MEC work.
 Mean wait rose to 45.28 ms and system energy was 0.84% above Greedy.
 See [all references and variants](../docs/local_wait_means_20261218.csv)
 and [integrity checks](../docs/local_wait_summary_20261218.json).
-Compare `trio_wait` and `local_wait` on fresh development inputs and
-measure inference overhead next. Cost v2 and reward remain unchanged.
-Main paper training and the held-out split remain closed.
+Both policies progressed to fresh development validation.
+
+### Fresh validation and decision latency
+
+The [study and commands](../docs/fresh_wait_20261218.md) cover 5,376
+simulations across 448 fresh development cases with matched external
+inputs. The [member results](../docs/fresh_wait_members_20261218.csv)
+retain each frozen seed (11, 29 and 47), the trio and every fixed policy.
+The [means](../docs/fresh_wait_means_20261218.csv) and [paired differences](../docs/fresh_wait_paired_cost_20261218.csv)
+show nominal costs of 3.640 for `local_wait`, 3.591 for `trio_wait`
+and 4.900 for Greedy. Each forecast policy met eight of nine checks.
+Always V2V had lower CVaR on the uniform arrival screen.
+
+The [CPU benchmark](../docs/fresh_wait_clock_20261218.csv) timed 48,420
+uncached choices on matched earlier inputs. Keep its [fixed-path
+sensitivity](../docs/fresh_wait_sensitivity_20261218.csv) separate from
+the simulator results. With median delay alone, nominal costs were
+3.669 for the single models and 3.676 for the trio. At high load, a
+common assumed incremental power above 24.4 mW for the single comparison
+or 3.56 mW for the trio comparison erased the respective energy lead
+over Greedy. These [crossovers](../docs/fresh_wait_crossovers_20261218.csv)
+depend on laptop timings. Next optimize the single model, verify identical
+actions and measure target hardware. Cost v2 and reward remain unchanged.
+No new training or held-out evaluation occurred.

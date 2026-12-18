@@ -356,10 +356,21 @@ The implementation milestones are:
    vehicle. Its nominal cost was 3.421 and high-load compliance was 99.822%.
    Cost and CVaR beat all five references across all 14 profiles. High-load
    system energy still exceeded Greedy by 0.84%. The trio increased mean
-   waiting relative to the prior single-model average. Keep `local_wait`
-   for the single-model comparison. Next measure inference overhead and
-   check both on fresh development cases. Training variability remains
-   open. Main training and the held-out split remain closed.
+   waiting relative to the prior single-model average. These results
+   informed the fresh validation and decision timing study.
+56. **Fresh validation and inference overhead.** On [448 new development
+   cases](docs/fresh_wait_20261218.md), both `local_wait` and `trio_wait`
+   beat all five references on mean cost and matched system energy in
+   all 14 profiles before inference overhead. They led on CVaR in 13.
+   The trio missed 8 of 2,978 high-load tasks. The single models averaged
+   12 misses and Greedy had 36. Mean warm CPU decision time was 1.16 ms
+   for a single model and 3.37 ms for the trio. Adding median delay to
+   fixed trajectories reversed the small nominal cost advantage of the
+   trio. Under a hypothetical 1 W, both retained lower cost and CVaR than
+   Greedy across profiles but lost the system energy advantage. Prioritize
+   single-network runtime optimization with action parity checks and
+   target-device measurements. Training variability remains open.
+   Main training and the held-out split remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
