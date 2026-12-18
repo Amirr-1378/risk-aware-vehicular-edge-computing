@@ -1191,3 +1191,24 @@ high load. A common CPU clock reverses the high-load ranking. Measure
 single-job and concurrent MEC power before choosing a hardware calibration.
 The original mobile ledger, primary cost, CVaR and reward are unchanged.
 No new training or held-out evaluation is involved.
+
+### Frozen slot-aware deadline comparison
+
+The [deadline study](../docs/slot_deadline_20261218.md) compares
+`mec_replay_limits` and `slot_deadline` on all 448 validation scenarios
+and seeds 11, 29 and 47. The local screen rounds upload and computation
+up to the next slot boundaries and keeps fractional result airtime.
+It preserves the original QR-CVaR choice when that choice looks timely
+or no eligible alternative looks timely. The learned scores choose among
+remaining destinations. The policy uses the existing snapshot and slack.
+
+The [profile means](../docs/slot_deadline_means_20261218.csv) and
+[paired deadline counts](../docs/slot_deadline_changes_20261218.csv)
+retain all 14 profiles. In high load, short misses fell from 64 to 25,
+all misses from 77 to 35 and cost from 17.393 to 17.262. Two new 600 ms
+misses occurred at seed 29. Grid MEC work increased 1.16 percentage points.
+All 24 development checks passed on reused validation. An offline
+single-dispatch audit found at least one timely, lower-cost alternative
+for 84 of the 95 remaining misses. These alternatives never enter policy
+inputs. Retain the existing objective and investigate contention next.
+Main paper training and the held-out split remain closed.
