@@ -1210,5 +1210,31 @@ misses occurred at seed 29. Grid MEC work increased 1.16 percentage points.
 All 24 development checks passed on reused validation. An offline
 single-dispatch audit found at least one timely, lower-cost alternative
 for 84 of the 95 remaining misses. These alternatives never enter policy
-inputs. Retain the existing objective and investigate contention next.
+inputs. These runs supply the controls for the local contention study.
+
+### Frozen local forecasts and training-seed sensitivity
+
+The [local wait study](../docs/local_wait_20261218.md) replayed all 448
+cases for each seed individually with and without the forecast, every
+two-member subset with the forecast, and the trio with and without it.
+All 4,928 trajectories used the same paired exogenous inputs per case.
+The [forecast errors](../docs/local_wait_forecast_20261218.csv) compare
+CPU estimates on the original routes. Only the CPU error calculation
+excludes fallback. Deadline and energy endpoints retain every task.
+
+With the same three single models, grid misses fell from 95 to 38,
+including 74 to 25 at 150 ms. In high load mean waiting fell from
+44.10 to 43.25 ms. The [member results](../docs/local_wait_by_team_20261218.csv)
+and [dispersion](../docs/local_wait_spread_20261218.csv) show a narrower
+high-load MEC work range across pairs (7.99 percentage points) than
+singletons (14.66). Overlapping pairs cannot establish training stability.
+
+Using all three models locally with the forecast passed all nine checks.
+It yielded 12 misses in 9,345 grid tasks and zero in the extra screens.
+High-load cost fell to 16.949, with 99.822% timely and 31.98% MEC work.
+Mean wait rose to 45.28 ms and system energy was 0.84% above Greedy.
+See [all references and variants](../docs/local_wait_means_20261218.csv)
+and [integrity checks](../docs/local_wait_summary_20261218.json).
+Compare `trio_wait` and `local_wait` on fresh development inputs and
+measure inference overhead next. Cost v2 and reward remain unchanged.
 Main paper training and the held-out split remain closed.

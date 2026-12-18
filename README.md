@@ -345,10 +345,21 @@ The implementation milestones are:
    on the ten-profile grid, late 150 ms results fell from 309 to 74 and
    total misses from 342 to 95. Cost, CVaR and reference system energy fell
    in every profile on the seed mean. Grid MEC work rose from 14.28% to
-   15.44%, compared with 84.13% for Greedy. Use `slot_deadline` as the
-   working development policy. Keep cost v2 without an extra miss penalty.
-   Next investigate contention using local request and receipt history.
-   This is reused validation. Main training and the held-out split remain closed.
+   15.44%, compared with 84.13% for Greedy. This became the control
+   for investigating contention with cost v2 and no extra miss penalty.
+55. **Local wait prediction and seed sensitivity.** The [paired follow-up](docs/local_wait_20261218.md)
+   used 448 validation scenarios and all three frozen seeds. Owner dispatch
+   history and aged queue reports reduced high-load CPU wait MAE from
+   38.16 ms (cached) to 19.66 ms. With a conditional radio allowance,
+   single-model grid misses fell from 95 to 38 across the three runs.
+   The three-model policy `trio_wait` averaged learned action scores on each
+   vehicle. Its nominal cost was 3.421 and high-load compliance was 99.822%.
+   Cost and CVaR beat all five references across all 14 profiles. High-load
+   system energy still exceeded Greedy by 0.84%. The trio increased mean
+   waiting relative to the prior single-model average. Keep `local_wait`
+   for the single-model comparison. Next measure inference overhead and
+   check both on fresh development cases. Training variability remains
+   open. Main training and the held-out split remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
