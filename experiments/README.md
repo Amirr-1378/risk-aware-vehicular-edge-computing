@@ -1169,6 +1169,25 @@ verified identical trajectories. The [280 rows](../docs/replay_congestion_by_pro
 retain each seed, all profiles, both previous variants and the five
 fixed references. High-load cost and CVaR fell 8.28% and 32.52% against
 the original frozen model while the nominal checks passed. The working
-candidate is `mec_replay_limits`. Next assess vehicle energy per timely
-result while retaining the congestion and deadline checks. The validation
-set is reused. Main training and the held-out split remain closed.
+candidate is `mec_replay_limits`. The higher battery cost motivated separate
+accounting for vehicle and infrastructure energy.
+
+### Frozen MEC energy evaluation
+
+The [energy study](../docs/mec_energy_20261218.md) uses
+`analysis/replay_mec_energy.py` to meter the same 448 validation cases for
+five fixed policies and five learned policy configurations at seeds 11, 29
+and 47. The runner requires exact agreement with every archived terminal
+metric. It observes served cycles at each CPU allocation, actual uplink
+airtime, downlink power shares, traffic volumes and query processing.
+The same seven hardware assumptions apply to every policy.
+
+`analysis/summarize_mec_energy.py` checks the replay manifest and produces
+[seed-level totals and ratios](../docs/mec_energy_by_profile_20261218.csv)
+and [profile and group means](../docs/mec_energy_averages_20261218.csv).
+The reference estimate for combined energy per timely delivery is 5.887
+versus 6.765 mJ for Greedy at nominal demand and 6.086 versus 5.959 mJ in
+high load. A common CPU clock reverses the high-load ranking. Measure
+single-job and concurrent MEC power before choosing a hardware calibration.
+The original mobile ledger, primary cost, CVaR and reward are unchanged.
+No new training or held-out evaluation is involved.

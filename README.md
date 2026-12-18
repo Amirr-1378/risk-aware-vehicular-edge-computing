@@ -329,9 +329,17 @@ The implementation milestones are:
    17.393 and CVaR from 34.787 to 23.475. Late results fell from 167 to
    77 across the three seeds. Nominal cost decreased 0.019% with unchanged
    CVaR. Use `mec_replay_limits` as the working development candidate.
-   The next priority is vehicle energy per timely result, which remains
-   21.19% above Greedy in high load. Of the 77 misses, 64 have a 150 ms
-   deadline. Main paper training and the held-out split remain closed.
+   Vehicle energy per timely result remained 21.19% above Greedy in
+   high load. Of the 77 misses, 64 have a 150 ms deadline.
+53. **MEC energy accounting.** The [frozen energy comparison](docs/mec_energy_20261218.md)
+   keeps vehicle battery use visible and adds the estimated energy of MEC
+   processing, access radio and queries for every policy. With the reference
+   hardware assumptions, combined energy per timely result was 12.98% below
+   Greedy at nominal demand and 2.13% above Greedy in high load. The
+   high-load ranking reverses with a shared CPU clock. Both energy ratios
+   remain supplementary. Cost v2, reward and destination choices are unchanged.
+   Next establish how MEC power changes with concurrent work before drawing
+   hardware conclusions. Main paper training and the held-out split remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
