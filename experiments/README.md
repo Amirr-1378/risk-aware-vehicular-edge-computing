@@ -1316,5 +1316,28 @@ arm, [misses](../docs/seed_stability_changes_20261219.csv) fell from
 retain each earlier cost and tail advantage over fixed references.
 One nominal cohort regressed against the original single model on both
 metrics. The [paired intervals](../docs/seed_stability_paired_intervals_20261219.csv)
-condition on the same three fitted seeds. The next check requires
-independently trained seeds. No training or held-out access occurred.
+condition on the same three fitted seeds. No training or held-out access
+occurred in that study.
+
+### Replication on five independent training seeds
+
+The [fixed protocol, results and commands](../docs/seed_replication_20261219.md)
+cover five new nominal fits with 500 episodes each, followed by 9,760
+learned rollouts across the original 976 validation cases. The
+[paired seed intervals](../docs/seed_replication_paired_intervals_20261219.csv)
+hold these cases fixed. Each [member](../docs/seed_replication_members_20261219.csv)
+uses one prepared QR-CVaR network. Keep the final online policy.
+
+The midpoint increased nominal cost and CVaR in all three cohorts.
+High-load MEC work ranges rose from 28.92, 28.54 and 29.92 percentage
+points to 33.40, 32.25 and 33.67 respectively. Across all profiles
+[deadline misses](../docs/seed_replication_changes_20261219.csv)
+fell from 220 to 218, while high-load misses rose from 163 to 165.
+The [five reference comparisons](../docs/seed_replication_references_20261219.csv)
+show one lost cost advantage and one lost CVaR advantage against uniform
+random. Both versions beat Greedy on simulated system energy per timely
+result in all 30 comparisons. Vehicle energy alone favored Greedy.
+See the [acceptance checks](../docs/seed_replication_summary_20261219.json)
+and [CPU timings](../docs/seed_replication_clock_20261219.json).
+Further work should isolate initialization from differences in training
+experience. Main training and held-out evaluation remain closed.

@@ -394,8 +394,17 @@ The implementation milestones are:
    5.62 percentage points. Mean MEC use rose to 40.60% versus 55.73%
    for Greedy. Mean cost remained below all five references in every
    comparison. Cost dispersion was mixed and one nominal cohort missed
-   the cost and tail checks. Keep the original default pending evaluation
-   on independent training seeds. No new training or test access occurred.
+   the cost and tail checks. This study used only existing checkpoints.
+60. **Replication with five new training seeds.** The
+   [five-seed comparison](docs/seed_replication_20261219.md) retained the
+   original prepared single-model policy. The midpoint increased mean
+   cost and the range and SD of MEC work share on all 30 cohort and
+   profile pairs. Both policies still beat Greedy on cost, CVaR, MEC work
+   and modeled system energy per timely result in all 30 comparisons.
+   The online model beat all five references on cost in 28, with uniform
+   random lower on two high-load cohorts. The next development check
+   should isolate initialization from replay variability. Main training
+   and the held-out split remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
