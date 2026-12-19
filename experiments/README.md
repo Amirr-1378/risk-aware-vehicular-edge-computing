@@ -1276,5 +1276,23 @@ at 1 W with median delay, system energy per timely delivery favored
 the fast model over Greedy in 13 profiles. High load still favored
 Greedy. Its [power crossover](../docs/fast_wait_crossovers_20261219.csv)
 rose from 23.7 to 50.1 mW in this benchmark. Use the [fingerprints](../docs/fast_wait_summary_20261219.json)
-to audit the tables. Next measure energy and timing on the target device.
+to audit the tables.
 Training, reward, cost v2 and the held-out split were untouched.
+
+### Single-model inference with prepared service estimates
+
+The [implementation and reproduction guide](../docs/prepared_wait_20261219.md)
+covers the second CPU optimization. The [trajectory inventory](../docs/prepared_wait_parity_20261219.csv)
+matched the earlier digest for all 2,688 rollouts. No destination,
+dispatch slot or eligible quantile changed. The [interleaved timings](../docs/prepared_wait_clock_20261219.csv)
+separate observation encoding through QR-CVaR scores from full decisions.
+Under high load, the [paired reductions](../docs/prepared_wait_speedups_20261219.csv)
+relative to the first fast actor were 26.95% and 29.32% respectively.
+
+Only full decision times enter the [fixed-path sensitivity](../docs/prepared_wait_sensitivity_20261219.csv).
+At a common assumed 1 W and median delay, estimated high-load system
+energy per timely result fell from 6.570 to 6.409 mJ. Greedy remained
+lower at 6.056 mJ. See [power crossovers](../docs/prepared_wait_crossovers_20261219.csv)
+and [audit hashes](../docs/prepared_wait_summary_20261219.json).
+Keep the prepared path available for further CPU work. Target-device
+measurements are deferred. No training or held-out evaluation occurred.

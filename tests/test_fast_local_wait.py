@@ -33,6 +33,8 @@ def reference(slots=4, weight=.25, alpha=.9):
 
 
 class FastLocalWaitTests(unittest.TestCase):
+    policy_type = FastLocalWaitPolicy
+
     def setUp(self):
         self.enterContext(deterministic_cpu())
         env = make_env()
@@ -46,7 +48,7 @@ class FastLocalWaitTests(unittest.TestCase):
         self.history = OwnIssuedSummary(1, 0, 0.)
         self.queue = LocalQueue(1, .01)
         self.source = reference()
-        self.fast = FastLocalWaitPolicy(self.source)
+        self.fast = self.policy_type(self.source)
 
     def compare(self, raw):
         before = self.source.views(raw, self.history)
@@ -86,7 +88,7 @@ class FastLocalWaitTests(unittest.TestCase):
                     p.zero_()
                 for head in (self.source.agent.online.sv, self.source.agent.online.mec):
                     head[-1].bias.copy_(torch.arange(51, 0, -1))
-            self.fast = FastLocalWaitPolicy(self.source)
+            self.fast = self.policy_type(self.source)
             self.compare(self.raw)
             self.assertEqual(self.fast.predict(self.raw, self.history).action, 0)
 
@@ -115,10 +117,10 @@ class FastLocalWaitTests(unittest.TestCase):
     def test_reject_training_double_and_nonfinite_models(self):
         self.source.agent.online.train()
         with self.assertRaises(ValueError):
-            FastLocalWaitPolicy(self.source)
+            self.policy_type(self.source)
         self.source.agent.online.eval().double()
         with self.assertRaises(ValueError):
-            FastLocalWaitPolicy(self.source)
+            self.policy_type(self.source)
         self.fast.mec[1][1].fill_(math.nan)
         with self.assertRaises(ValueError):
             self.fast.predict(self.raw, self.history)
@@ -132,6 +134,8 @@ class FastLocalWaitTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify.check_views((actual, None), (actual, actual), self.raw.action_mask)
 
+
+class FastAuditTests(unittest.TestCase):
     def test_audit_rejects_changed_trajectory_and_metrics(self):
         row = dict(decisions=verify.digest([(1, (0, 1))]), tasks=[dict(
             id=1, deadline=.15, late=False, fallback=False, wait=0.)], metrics={}, activity={})

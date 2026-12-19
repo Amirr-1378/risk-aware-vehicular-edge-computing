@@ -49,15 +49,20 @@ def dispatch_action(raw, slot_s, actual, anchor):
     Apply restrictions only to the final score vectors. The network still
     sees the original observations, eligible action set and context.
     """
+    return _screen(raw, actual, anchor, observed_valid_actions(raw),
+                   lambda action: solo_receipt_s(raw, action, slot_s))
+
+
+def _screen(raw, actual, anchor, valid, solo):
+    """Apply the same deadline rule to validated actions and solo receipt estimates in seconds."""
     chosen = bounded_action(actual, anchor)
-    valid = observed_valid_actions(raw)
     if chosen not in valid:
         raise ValueError("original policy selected a masked destination")
     if len(valid) == 1 or raw.deadline_slack_s <= 0.:
         return chosen
 
     def timely(action):
-        return solo_receipt_s(raw, action, slot_s) <= raw.deadline_slack_s + 1e-12
+        return solo(action) <= raw.deadline_slack_s + 1e-12
 
     if timely(chosen):
         return chosen

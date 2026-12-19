@@ -95,8 +95,12 @@ class LocalQueue:
     def forecast(self, raw, action, now_s):
         """Estimate work still ahead at upload completion, using the same clock as the sender."""
         now = self._time(raw, now_s)
+        return self._forecast_service(raw, now, _service(raw, action, self.slot_s))
+
+    def _forecast_service(self, raw, now, service):
+        """Use a validated decision time and slotted service tuple in seconds."""
         dt = self.slot_s
-        dest, up, cpu, down, cached = _service(raw, action, dt)
+        dest, up, cpu, down, cached = service
         ready = now + up
         # The busy-period end depends on releases and aggregate work. A later EDF
         # deadline cannot block this job on a preemptible, single-lane SV.
@@ -146,13 +150,19 @@ def select_destination(raw, views, queue, now_s, *, forecast=True):
     choice = dispatch_action(raw, queue.slot_s, actual, anchor)
     if not forecast or raw.deadline_slack_s <= 0:
         return choice
+    return _forecast_choice(raw, actual, anchor, choice, lambda a: queue.forecast(raw, a, now_s),
+                            lambda: observed_valid_actions(raw))
+
+
+def _forecast_choice(raw, actual, anchor, choice, estimate, eligible):
+    """Use the same queue and query screen for both independent inference paths."""
 
     def fits(a):
-        return queue.forecast(raw, a, now_s).projected_s <= raw.deadline_slack_s + _EPS
+        return estimate(a).projected_s <= raw.deadline_slack_s + _EPS
 
     if fits(choice):
         return choice
-    allowed = {a for a in observed_valid_actions(raw) if a != choice and fits(a)}
+    allowed = {a for a in eligible() if a != choice and fits(a)}
     if not allowed:
         return choice
 

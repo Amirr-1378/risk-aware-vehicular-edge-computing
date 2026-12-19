@@ -375,8 +375,16 @@ The implementation milestones are:
    (52.1% less) and P95 from 2.071 to 0.945 ms. With a hypothetical
    common 1 W and median delay, estimated system energy per timely
    result was below Greedy in 13 of 14 profiles. High load remained
-   the exception. Measure latency and incremental energy on target
-   hardware next. Training variability remains open.
+   the exception.
+58. **Reusing service estimates within one decision.** The opt-in
+   [prepared single-model path](docs/prepared_wait_20261219.md)
+   reproduced all 62,484 decisions and eligible quantiles in both
+   cohorts. Under high load, mean decision time fell another 29.3%
+   from 0.557 to 0.394 ms and P95 fell 36.2%. In the same run it was
+   2.97× faster than the original. The estimated high-load system
+   energy gap to Greedy narrowed by 31.2% under a common 1 W and
+   median delay. Greedy still used less in that projection. Target
+   hardware measurements are deferred. Training variability remains open.
    Main training and the held-out split remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
