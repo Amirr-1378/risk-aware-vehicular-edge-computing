@@ -1296,3 +1296,25 @@ lower at 6.056 mJ. See [power crossovers](../docs/prepared_wait_crossovers_20261
 and [audit hashes](../docs/prepared_wait_summary_20261219.json).
 Keep the prepared path available for further CPU work. Target-device
 measurements are deferred. No training or held-out evaluation occurred.
+
+### Single-model sensitivity to training seeds
+
+The [diagnosis and reproduction guide](../docs/seed_stability_20261219.md)
+compares the final weights with the midpoint of the same run's final
+online and last target weights. The [matched probe](../docs/seed_stability_margins_20261219.csv)
+found diverging mean route scores over the last 49 updates. Keep the
+midpoint optional. It can change destinations and uses one prepared
+network per seed.
+
+The two archived cohorts and 40 new indices at two arrival rates cover
+976 paired development cases. The [seed ranges](../docs/seed_stability_dispersion_20261219.csv)
+narrowed on all 30 profile and cohort pairs for MEC work, 20 for CVaR
+and 17 for mean cost. Average high-load MEC work increased in all three
+cohorts while remaining below Greedy. Across 73,431 task executions per
+arm, [misses](../docs/seed_stability_changes_20261219.csv) fell from
+110 to 84 and 150 ms misses from 56 to 40. The [method means](../docs/seed_stability_means_20261219.csv)
+retain each earlier cost and tail advantage over fixed references.
+One nominal cohort regressed against the original single model on both
+metrics. The [paired intervals](../docs/seed_stability_paired_intervals_20261219.csv)
+condition on the same three fitted seeds. The next check requires
+independently trained seeds. No training or held-out access occurred.

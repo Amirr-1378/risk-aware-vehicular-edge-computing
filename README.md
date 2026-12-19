@@ -384,8 +384,18 @@ The implementation milestones are:
    2.97× faster than the original. The estimated high-load system
    energy gap to Greedy narrowed by 31.2% under a common 1 W and
    median delay. Greedy still used less in that projection. Target
-   hardware measurements are deferred. Training variability remains open.
+   hardware measurements are deferred.
    Main training and the held-out split remain closed.
+59. **Reducing seed sensitivity with one network.** The opt-in
+   [within-seed midpoint](docs/seed_stability_20261219.md) averages the
+   final weights and last target copy once per frozen run. The range of
+   MEC workload shares across seeds 11, 29 and 47 fell in all 30 profile
+   and cohort pairs. On 40 fresh high-load cases it fell from 15.59 to
+   5.62 percentage points. Mean MEC use rose to 40.60% versus 55.73%
+   for Greedy. Mean cost remained below all five references in every
+   comparison. Cost dispersion was mixed and one nominal cohort missed
+   the cost and tail checks. Keep the original default pending evaluation
+   on independent training seeds. No new training or test access occurred.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

@@ -1,0 +1,7 @@
+method,profile,observations,destination_disagreements,route_disagreements
+local_wait,nominal,171,82,26
+local_wait,high_load,636,353,198
+local_wait,pooled,807,435,224
+within_seed_midpoint,nominal,171,75,22
+within_seed_midpoint,high_load,636,311,170
+within_seed_midpoint,pooled,807,386,192
