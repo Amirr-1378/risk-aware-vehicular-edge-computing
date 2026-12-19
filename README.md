@@ -367,9 +367,16 @@ The implementation milestones are:
    for a single model and 3.37 ms for the trio. Adding median delay to
    fixed trajectories reversed the small nominal cost advantage of the
    trio. Under a hypothetical 1 W, both retained lower cost and CVaR than
-   Greedy across profiles but lost the system energy advantage. Prioritize
-   single-network runtime optimization with action parity checks and
-   target-device measurements. Training variability remains open.
+   Greedy across profiles but lost the system energy advantage.
+57. **Faster single-model decisions.** The opt-in [fast CPU path](docs/fast_wait_20261219.md)
+   reproduced all 62,484 destinations and dispatch slots from both
+   development cohorts. All eligible quantiles and scores matched exactly.
+   On matched inputs, mean decision time fell from 1.195 to 0.572 ms
+   (52.1% less) and P95 from 2.071 to 0.945 ms. With a hypothetical
+   common 1 W and median delay, estimated system energy per timely
+   result was below Greedy in 13 of 14 profiles. High load remained
+   the exception. Measure latency and incremental energy on target
+   hardware next. Training variability remains open.
    Main training and the held-out split remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that

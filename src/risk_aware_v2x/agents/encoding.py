@@ -162,8 +162,11 @@ class ObservationEncoder:
                 float(r.available), r.reserve_energy_fraction, r.relative_speed_mps / s.speed_mps,
                 float(r.same_mec_region), server.record_age_s / s.time_s, server.contact_margin / s.contact_margin,
             ))
-        encoded = tuple(require_finite_float(name, value) for name, value in zip(self.feature_names, values, strict=True))
-        return EncodedObservation(self.schema_version, encoded, o.action_mask, o.user_vehicle_id, o.task_id)
+        return EncodedObservation(self.schema_version, self._validated_values(values),
+                                  o.action_mask, o.user_vehicle_id, o.task_id)
+
+    def _validated_values(self, values):
+        return tuple(require_finite_float(name, value) for name, value in zip(self.feature_names, values, strict=True))
 
 
 class LogSNRObservationEncoder(ObservationEncoder):

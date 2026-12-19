@@ -1256,6 +1256,25 @@ the simulator results. With median delay alone, nominal costs were
 common assumed incremental power above 24.4 mW for the single comparison
 or 3.56 mW for the trio comparison erased the respective energy lead
 over Greedy. These [crossovers](../docs/fresh_wait_crossovers_20261218.csv)
-depend on laptop timings. Next optimize the single model, verify identical
-actions and measure target hardware. Cost v2 and reward remain unchanged.
+depend on laptop timings. Cost v2 and reward remain unchanged.
 No new training or held-out evaluation occurred.
+
+### Single-model CPU optimization
+
+The [fast inference study and commands](../docs/fast_wait_20261219.md)
+cover the original and fresh cohorts, all 14 profiles and every frozen
+seed. The [replay checks](../docs/fast_wait_parity_20261219.csv)
+verified identical slots, destinations and outcomes for 62,484 decisions
+in 2,688 rollouts. The opt-in snapshot requires only one online network
+and fixed inference data. Earlier archives remain unchanged.
+
+The [interleaved benchmark](../docs/fast_wait_clock_20261219.csv)
+timed 44,385 decisions including the five fixed references. Mean time
+fell from 1.195 to 0.572 ms and high-load P95 from 2.088 to 0.968 ms.
+In the [fixed-path sensitivity](../docs/fast_wait_sensitivity_20261219.csv)
+at 1 W with median delay, system energy per timely delivery favored
+the fast model over Greedy in 13 profiles. High load still favored
+Greedy. Its [power crossover](../docs/fast_wait_crossovers_20261219.csv)
+rose from 23.7 to 50.1 mW in this benchmark. Use the [fingerprints](../docs/fast_wait_summary_20261219.json)
+to audit the tables. Next measure energy and timing on the target device.
+Training, reward, cost v2 and the held-out split were untouched.

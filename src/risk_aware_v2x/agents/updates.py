@@ -19,14 +19,23 @@ def cost_scores(atoms: Tensor, *, alpha: float = .9, risk_weight: float = 0.) ->
     if (alpha == 1. or atoms.ndim != 3 or min(atoms.shape) < 1
             or not atoms.is_floating_point()):
         raise ValueError("expected nonempty atoms and confidence below one")
+    weights = None if weight == 0. else _tail_weights(atoms, alpha)
+    return _scores_with_weights(atoms, weight, weights)
+
+
+def _tail_weights(atoms: Tensor, alpha: float) -> Tensor:
+    """Fractional upper-tail weights depend only on width, dtype, device and alpha."""
+    count = atoms.shape[-1]
+    mass = count * (1. - alpha)
+    # Each descending atom contributes min(1, max(0, q-index)) units of mass.
+    return (mass - torch.arange(count, dtype=atoms.dtype, device=atoms.device)).clamp(0., 1.) / mass
+
+
+def _scores_with_weights(atoms: Tensor, weight: float, weights: Tensor | None) -> Tensor:
     mean = atoms.mean(dim=-1)
     if weight == 0.:
         return mean
-    count = atoms.shape[-1]
-    mass = count * (1. - alpha)
     ordered = atoms.sort(dim=-1, descending=True).values
-    # Each descending atom contributes min(1, max(0, q-index)) units of mass.
-    weights = (mass - torch.arange(count, dtype=atoms.dtype, device=atoms.device)).clamp(0., 1.) / mass
     tail = (ordered * weights).sum(dim=-1)
     return (1. - weight) * mean + weight * tail
 
