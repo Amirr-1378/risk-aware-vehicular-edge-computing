@@ -430,8 +430,17 @@ The implementation milestones are:
    system energy fell from 6.029 to 5.909 mJ, below Greedy's 5.979 but
    above the original 5.905. Overall misses were 210 versus 220 online
    and 124 with the queue screen alone. Keep the original default.
-   Check predicted receipt time alongside energy before freezing a
-   Colab version. Main training and held-out evaluation remain closed.
+   The receipt-time follow-up is in step 64.
+64. **Projected receipt time on energy-eligible redirects.** The
+   [matched evaluation](docs/receipt_guard_20261220.md) retained all
+   976 cases and five single-model seeds. Lower mean cost and lower
+   modeled system energy than all five fixed references held in all
+   30 comparisons. High-load system energy fell from 5.909 to 5.886 mJ
+   per timely result versus step 63. Total late results fell from 210
+   to 207, but late 150 ms results rose from 84 to 95. Cost increased
+   in 23 groups relative to step 63 and seed dispersion checks failed.
+   Keep the original default and the step 63 candidate for review.
+   Main Colab training and held-out evaluation remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

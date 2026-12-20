@@ -1404,5 +1404,22 @@ against online spans zero, but the point estimate exceeded online by
 0.0040 mJ. The original non-increase check failed. The candidate
 retains 210 total misses and 84 on 150 ms tasks, compared with 124
 and 73 for the queue screen alone. Keep the original online default.
-The next proposed check compares projected receipt times before
-redirecting. Main Colab preparation remains conditional on review.
+
+### Projected receipt time on energy-eligible redirects
+
+[ReceiptGuard](analysis/receipt_guard.py) caps the forecast receipt
+time of a queue redirect at the earlier of the original projection and
+the deadline. The same single QR-DQN + CVaR model ranks eligible routes.
+The [development evaluation and commands](../docs/receipt_guard_20261220.md)
+cover all 4,880 model trajectories with 1,309 fresh executions and
+3,571 verified unchanged zero-redirect traces. The [checks](../docs/receipt_guard_summary_20261220.json)
+keep both the independent online and sharing-aware comparisons.
+
+The [reference results](../docs/receipt_guard_references_20261220.csv)
+retain all prior required fixed-policy wins. High-load system energy
+fell to 5.886 mJ per timely result, but mean cost rose in 23 of 30
+groups relative to the sharing-aware candidate. Overall late counts
+fell from 210 to 207 while late 150 ms counts rose from 84 to 95.
+The high-load MEC work dispersion tests also failed in two cohorts.
+Keep this change opt-in and retain the prior candidate for review
+before any main Colab freeze. No training or held-out access occurred.
