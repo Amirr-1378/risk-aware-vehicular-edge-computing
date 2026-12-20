@@ -402,9 +402,17 @@ The implementation milestones are:
    profile pairs. Both policies still beat Greedy on cost, CVaR, MEC work
    and modeled system energy per timely result in all 30 comparisons.
    The online model beat all five references on cost in 28, with uniform
-   random lower on two high-load cohorts. The next development check
-   should isolate initialization from replay variability. Main training
-   and the held-out split remain closed.
+   random lower on two high-load cohorts.
+61. **Five initializations with the same training experience.** In the
+   [common replay diagnostic](docs/common_replay_20261220.md), fixing the
+   experience and replay order reduced the range of high-load MEC work
+   shares by 72–74% across the five seeds. Mean cost was lower than
+   all five references in all 30 cohort and profile pairs. High-load
+   misses fell from 163 to 80, but mean MEC work rose from 41.57% to
+   51.22%. System energy per timely result rose in 25 of 30 comparisons
+   with the independent online models. Keep the existing single-model
+   policy. Next, vary training histories independently while fixing
+   only replay sampling. Main training and the held-out split remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

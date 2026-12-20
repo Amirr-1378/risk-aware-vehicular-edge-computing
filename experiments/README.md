@@ -1339,5 +1339,27 @@ random. Both versions beat Greedy on simulated system energy per timely
 result in all 30 comparisons. Vehicle energy alone favored Greedy.
 See the [acceptance checks](../docs/seed_replication_summary_20261219.json)
 and [CPU timings](../docs/seed_replication_clock_20261219.json).
-Further work should isolate initialization from differences in training
-experience. Main training and held-out evaluation remain closed.
+
+### Common replay across five initializations
+
+The [controlled experiment and commands](../docs/common_replay_20261220.md)
+use the first previously drawn seed, 883494, to regenerate 500 nominal
+episodes. Each initialization learns from the same 8,930 insertions and
+142,384 sampled positions. Each rollout uses one prepared QR-DQN + CVaR
+model. The control reproduced all 976 archived cases. Compare all
+4,880 new rollouts with their [online counterparts](../docs/common_replay_members_20261220.csv)
+and the [five archived references](../docs/common_replay_references_20261220.csv).
+
+Mean cost beat all five references in 30 of 30 cohort and profile pairs.
+High-load MEC work [ranges](../docs/common_replay_dispersion_20261220.csv)
+fell from 28.92, 28.54 and 29.92 percentage points to 7.48, 7.61 and
+8.30. The [case intervals](../docs/common_replay_paired_intervals_20261220.csv)
+condition on one shared history. High-load misses fell from 163 to 80,
+with seed 517547 accounting for 68 of the 83 fewer misses. Across all
+profiles, 150 ms misses remained at 97. Mean high-load MEC work rose
+by 9.65 percentage points and two system energy advantages against
+Always V2V were lost. Keep the original online policy.
+
+The next control should fix the replay sampling stream while allowing
+each agent to generate its own transitions. Main training and held-out
+evaluation remain closed.
