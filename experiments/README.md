@@ -1380,5 +1380,29 @@ and cohort pairs. Overall misses fell from 220 to 124 and 150 ms misses
 from 97 to 73. The [full checks](../docs/queue_screen_other_summary_20261220.json)
 show a trade-off. High-load MEC work fell to 40.10% but system energy
 rose from 5.905 to 6.029 mJ per timely result, above Greedy's 5.979.
-Keep this screen opt-in and check the energy impact of redirects next.
-Main training and the held-out split remain closed.
+The energy follow-up below keeps this screen opt-in.
+
+### Single-model energy checks for queue redirects
+
+The [experiment and reproduction commands](../docs/energy_guard_20261220.md)
+use the original independent online checkpoints. The [standalone
+estimate](analysis/evaluate_energy_guard.py) and [sharing-aware
+estimate](analysis/overlap_guard.py) each ran on 120 high-load cases
+with five seeds. Only the latter continued across the other 856 cases.
+Its [4,880 rollouts](../docs/overlap_guard_full_summary_20261220.json)
+include the initial 600. QR-DQN + CVaR still ranks eligible destinations.
+No training, cost change or held-out access occurred.
+
+The [five-reference comparison](../docs/overlap_guard_full_references_20261220.csv)
+shows lower mean cost and lower simulated system energy per timely
+result than all five in every group. Against Greedy, deadline compliance
+improved in 23 groups, tied in five and fell in two severe SV burst
+groups. Greedy used less vehicle energy in all 30. High-load system
+energy averaged 5.909 mJ per timely result versus 5.979 for Greedy.
+The [paired energy interval](../docs/guard_energy_intervals_20261220.json)
+against online spans zero, but the point estimate exceeded online by
+0.0040 mJ. The original non-increase check failed. The candidate
+retains 210 total misses and 84 on 150 ms tasks, compared with 124
+and 73 for the queue screen alone. Keep the original online default.
+The next proposed check compares projected receipt times before
+redirecting. Main Colab preparation remains conditional on review.

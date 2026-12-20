@@ -420,8 +420,18 @@ The implementation milestones are:
    work across seeds fell by 33–42% at high load. Mean cost beat all
    five references in all 30 comparisons. High-load system energy per
    timely result increased by 2.10% and exceeded Greedy by 0.84%.
-   Keep the original policy as default. Check energy before adopting
-   the screen. Main training and held-out evaluation remain closed.
+   The energy follow-up is in step 63.
+63. **Energy checks for local queue redirects.** The
+   [sharing-aware check](docs/energy_guard_20261220.md) retained the
+   original five single-model agents on 976 development cases. Mean
+   cost and simulated system energy per timely result beat all five
+   fixed references in 30 of 30 cohort and profile pairs. CVaR beat
+   all five in 26. Vehicle energy alone favored Greedy. At high load
+   system energy fell from 6.029 to 5.909 mJ, below Greedy's 5.979 but
+   above the original 5.905. Overall misses were 210 versus 220 online
+   and 124 with the queue screen alone. Keep the original default.
+   Check predicted receipt time alongside energy before freezing a
+   Colab version. Main training and held-out evaluation remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

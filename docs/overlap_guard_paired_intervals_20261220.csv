@@ -1,0 +1,13 @@
+cohort,profile,cases,metric,statistic,delta,lower,upper
+local-wait-v1-20261218,high_load,40,mean_episode_total_cost,mean,-0.3509684748268249,-0.4527648072550817,-0.2568857342164044
+local-wait-v1-20261218,high_load,40,mean_episode_total_cost,range,0.032420208160019115,-0.21071744534997458,0.2726501128620924
+local-wait-v1-20261218,high_load,40,episode_mean_mec_workload_fraction_nonempty,mean,-0.014794000741725044,-0.020178136955467014,-0.009529077549892637
+local-wait-v1-20261218,high_load,40,episode_mean_mec_workload_fraction_nonempty,range,-0.017465622635570055,-0.03316170323446567,0.0012718056157441885
+fresh-wait-v1-20261218,high_load,40,mean_episode_total_cost,mean,-0.37248132147091084,-0.4855277962151942,-0.2677513947446123
+fresh-wait-v1-20261218,high_load,40,mean_episode_total_cost,range,-0.028784218465791156,-0.3578448250392925,0.312396051237293
+fresh-wait-v1-20261218,high_load,40,episode_mean_mec_workload_fraction_nonempty,mean,-0.010499110980808635,-0.016678777902173855,-0.004802483603634182
+fresh-wait-v1-20261218,high_load,40,episode_mean_mec_workload_fraction_nonempty,range,-0.02590827638051213,-0.04523573038864497,-0.00792611195410767
+interval-validation-v1,high_load,40,mean_episode_total_cost,mean,-0.3418183928171281,-0.44591629227167495,-0.24415316809654158
+interval-validation-v1,high_load,40,mean_episode_total_cost,range,0.001312647875938211,-0.3490831820163173,0.26453232224358914
+interval-validation-v1,high_load,40,episode_mean_mec_workload_fraction_nonempty,mean,-0.013937043756247658,-0.02101630692340262,-0.00690805497717607
+interval-validation-v1,high_load,40,episode_mean_mec_workload_fraction_nonempty,range,-0.01969797867018952,-0.038411492954417814,-0.0024178309303637693

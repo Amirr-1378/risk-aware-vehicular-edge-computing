@@ -1,0 +1,16 @@
+cohort,profile,cases,seed,changed,rescued,newly_late,short_rescued,short_newly_late,redirects,filtered,vetoes
+local-wait-v1-20261218,high_load,40,883494,40,1,2,1,2,331,183,112
+local-wait-v1-20261218,high_load,40,517547,37,14,5,1,1,168,625,485
+local-wait-v1-20261218,high_load,40,251480,40,7,2,7,1,276,105,79
+local-wait-v1-20261218,high_load,40,503907,40,3,1,3,0,307,175,104
+local-wait-v1-20261218,high_load,40,757057,40,4,3,4,1,231,362,243
+fresh-wait-v1-20261218,high_load,40,883494,40,5,0,5,0,374,221,147
+fresh-wait-v1-20261218,high_load,40,517547,38,13,22,0,2,156,739,608
+fresh-wait-v1-20261218,high_load,40,251480,40,2,1,2,0,298,130,102
+fresh-wait-v1-20261218,high_load,40,503907,38,6,1,3,0,338,210,142
+fresh-wait-v1-20261218,high_load,40,757057,40,6,1,5,0,276,374,263
+interval-validation-v1,high_load,40,883494,40,0,0,0,0,392,201,131
+interval-validation-v1,high_load,40,517547,39,20,16,1,0,163,706,584
+interval-validation-v1,high_load,40,251480,40,2,4,0,2,315,116,99
+interval-validation-v1,high_load,40,503907,40,4,1,4,0,329,200,138
+interval-validation-v1,high_load,40,757057,40,1,2,0,0,302,395,273
