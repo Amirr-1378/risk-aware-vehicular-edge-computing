@@ -1360,6 +1360,25 @@ profiles, 150 ms misses remained at 97. Mean high-load MEC work rose
 by 9.65 percentage points and two system energy advantages against
 Always V2V were lost. Keep the original online policy.
 
-The next control should fix the replay sampling stream while allowing
-each agent to generate its own transitions. Main training and held-out
-evaluation remain closed.
+### Paired replay sampling and a local queue screen
+
+The [development study and reproduction commands](../docs/paired_sampling_20261220.md)
+cover two separate changes. The five online agents sampled the same
+ordered buffer positions while generating their own experience. Nominal
+cost rose in every cohort and mean high-load MEC work rose from 41.57%
+to 49.84%. The [sampling checks](../docs/paired_sampling_summary_20261220.json)
+retain all 4,880 comparisons, including 976 verified control outcomes.
+
+The [queue screen](analysis/evaluate_queue_screen.py) uses the original
+independently trained single networks. With multiple outstanding tasks,
+the vehicle checks whether a predicted CPU stall can be avoided while
+still meeting the deadline. The same QR-CVaR scores rank eligible routes.
+The [first 240 cases](../docs/queue_screen_means_20261220.csv) and
+[736 remaining cases](../docs/queue_screen_other_means_20261220.csv)
+give 4,880 new rollouts. Cost and CVaR fell for all 15 high-load seed
+and cohort pairs. Overall misses fell from 220 to 124 and 150 ms misses
+from 97 to 73. The [full checks](../docs/queue_screen_other_summary_20261220.json)
+show a trade-off. High-load MEC work fell to 40.10% but system energy
+rose from 5.905 to 6.029 mJ per timely result, above Greedy's 5.979.
+Keep this screen opt-in and check the energy impact of redirects next.
+Main training and the held-out split remain closed.

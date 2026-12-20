@@ -410,9 +410,18 @@ The implementation milestones are:
    all five references in all 30 cohort and profile pairs. High-load
    misses fell from 163 to 80, but mean MEC work rose from 41.57% to
    51.22%. System energy per timely result rose in 25 of 30 comparisons
-   with the independent online models. Keep the existing single-model
-   policy. Next, vary training histories independently while fixing
-   only replay sampling. Main training and the held-out split remain closed.
+   with the independent online models.
+62. **Replay sampling and local queue eligibility.** The
+   [two single-model experiments](docs/paired_sampling_20261220.md)
+   retained all five seeds and 976 development cases. Fixing replay
+   sampling increased nominal cost in all three cohorts. A separate
+   queue screen on the original online agents reduced high-load cost
+   by 6.94%, CVaR by 8.74% and misses from 163 to 69. The range of MEC
+   work across seeds fell by 33–42% at high load. Mean cost beat all
+   five references in all 30 comparisons. High-load system energy per
+   timely result increased by 2.10% and exceeded Greedy by 0.84%.
+   Keep the original policy as default. Check energy before adopting
+   the screen. Main training and held-out evaluation remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.
