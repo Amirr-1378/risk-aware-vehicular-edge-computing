@@ -439,8 +439,18 @@ The implementation milestones are:
    per timely result versus step 63. Total late results fell from 210
    to 207, but late 150 ms results rose from 84 to 95. Cost increased
    in 23 groups relative to step 63 and seed dispersion checks failed.
-   Keep the original default and the step 63 candidate for review.
-   Main Colab training and held-out evaluation remain closed.
+   Keep the original default. The receipt ceiling remains opt-in.
+65. **Candidate freeze and Colab preparation.** The
+   [prospective protocol](docs/colab_candidate_protocol_20261221.md)
+   selects the step 63 sharing-aware policy from `48cb81d`. Its
+   high-load energy increase against the online control remains a
+   recorded failure. The [local audit](docs/colab_candidate_readiness_20261221.json)
+   matched all 1,535 decisions in 70 sampled development trajectories.
+   A four-episode rehearsal resumed exactly on local CPU. The planned
+   independent study uses five fresh seeds and 40 cases in each of 14
+   synthetic profiles. The [Colab guide](notebooks/main_candidate_fa.md)
+   starts with code cells 1 and 2. Verify Colab and Drive before a main
+   launch. Main training and held-out evaluation remain closed.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

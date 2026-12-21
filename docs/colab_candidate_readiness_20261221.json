@@ -1,0 +1,178 @@
+{
+  "colab_verified": false,
+  "drive_verified": false,
+  "local_archive_parity": {
+    "archives": {
+      "high": "1918c35846cca83aa1f0150d743b3af1e8a4c96a9b97d852f75bddf484eda583",
+      "remaining": "c0ed6cce9fdfc6e3c02a002ce45eb21dde63207ecc0cb2021a3ab1a39e9ff797"
+    },
+    "candidate": "48cb81dc1a68112da8c3397e3a079d2e52038a53",
+    "cases": {
+      "fast_servers": {
+        "decisions": 95,
+        "redirects": 0,
+        "trajectories": 5
+      },
+      "harsh_channel": {
+        "decisions": 95,
+        "redirects": 0,
+        "trajectories": 5
+      },
+      "high_load": {
+        "decisions": 370,
+        "redirects": 15,
+        "trajectories": 5
+      },
+      "nominal": {
+        "decisions": 95,
+        "redirects": 0,
+        "trajectories": 5
+      },
+      "persistent_blockage": {
+        "decisions": 85,
+        "redirects": 4,
+        "trajectories": 5
+      },
+      "shuffled_blockage": {
+        "decisions": 85,
+        "redirects": 4,
+        "trajectories": 5
+      },
+      "sv_bursty_moderate": {
+        "decisions": 95,
+        "redirects": 0,
+        "trajectories": 5
+      },
+      "sv_bursty_severe": {
+        "decisions": 95,
+        "redirects": 0,
+        "trajectories": 5
+      },
+      "sv_busy_start_moderate": {
+        "decisions": 95,
+        "redirects": 0,
+        "trajectories": 5
+      },
+      "sv_busy_start_severe": {
+        "decisions": 95,
+        "redirects": 0,
+        "trajectories": 5
+      },
+      "sv_constant_matched_moderate": {
+        "decisions": 95,
+        "redirects": 0,
+        "trajectories": 5
+      },
+      "sv_constant_matched_severe": {
+        "decisions": 95,
+        "redirects": 0,
+        "trajectories": 5
+      },
+      "synchronized_arrivals": {
+        "decisions": 70,
+        "redirects": 4,
+        "trajectories": 5
+      },
+      "uniform_matched_arrivals": {
+        "decisions": 70,
+        "redirects": 0,
+        "trajectories": 5
+      }
+    },
+    "historical_seeds": [
+      883494,
+      517547,
+      251480,
+      503907,
+      757057
+    ],
+    "journal": "0075f29f3e74352dbba9ef6ce5b9fb82dc59b8e210bef05377db0b8d8188c804",
+    "local_parity": true,
+    "matched": {
+      "decisions": 1535,
+      "redirects": 27,
+      "trajectories": 70
+    },
+    "protocol_sha256": "22544dee994529ee77434318e219fda309360bf30dee46938b0de5cec418fffb",
+    "test_split_accessed": false,
+    "training_started": false
+  },
+  "local_cpu_smoke": {
+    "export_verified": true,
+    "matched_uninterrupted": true,
+    "probe": {
+      "high_load": {
+        "outcomes": {
+          "always_mec": "6be099d5ff42182d96c8854ec02ff405f46cadb1b5ca435c9b4c2a62236b6f47",
+          "always_v2v": "bc66e7c8f560e36fd56f8cf003f42f81d475e479d56b9d8863ef0d6a0bbf9390",
+          "greedy_lowest_compute_load": "9ffa3c0ddfbf779b02364f98d399088d285291e193f286e831874de12ea23839",
+          "local_wait": "15a7a1b78ec4d3b07cb8dcae85e3ad35b3af47d435f7ab8842d3927cb9adcde2",
+          "minimum_estimated_latency": "9ffa3c0ddfbf779b02364f98d399088d285291e193f286e831874de12ea23839",
+          "overlap_guard": "89b7ee8052c77aeff1f8e9c485c8a353f2b6be23080de289d3ea686903f3ac04",
+          "uniform_random": "d38148b32c6e39653e581e0b074ce183d7dcbb76dcf7226881dc68b4eba39a2e"
+        },
+        "tasks": 82
+      },
+      "nominal": {
+        "outcomes": {
+          "always_mec": "1481b0feacb26436163daf1bd01720be995a81af902cbd5cf33fc370226b7e36",
+          "always_v2v": "a580c24ce6df090603ef8cbe4e9b45fc5658552601a6314c45b178d0791f6b75",
+          "greedy_lowest_compute_load": "3589bbe557fb3c9799e41ebf86ca4850f2a4e9171136d0b984089ba5ebab7dd2",
+          "local_wait": "f06694fbcb40240646cc4db2883d3cb46ebf04a15ab2109f6e339e05f10490c8",
+          "minimum_estimated_latency": "3589bbe557fb3c9799e41ebf86ca4850f2a4e9171136d0b984089ba5ebab7dd2",
+          "overlap_guard": "f06694fbcb40240646cc4db2883d3cb46ebf04a15ab2109f6e339e05f10490c8",
+          "uniform_random": "2d13edea9f140240b5d5dbfee01297998bc2033a9bf89c6ba20a4fa79d41c0c9"
+        },
+        "tasks": 16
+      }
+    },
+    "probe_rollouts": 14,
+    "smoke_seed": 607094,
+    "stages": [
+      {
+        "episodes": 2,
+        "model_sha256": "346f43f4d65ffdcb118ec194fbd29bef6a63e2e3610dc16fd1be62a229551b4a",
+        "slots": 403,
+        "transitions": 52,
+        "updates": 21
+      },
+      {
+        "episodes": 4,
+        "model_sha256": "7f1dc6f452c40e72497f019ca1b29544a448325f073a65b583e3a006673cb268",
+        "slots": 812,
+        "transitions": 81,
+        "updates": 50
+      }
+    ],
+    "study_credit": 0,
+    "versions": {
+      "numpy_version": "2.5.4",
+      "platform_system": "Windows",
+      "python_version": "3.12.16",
+      "torch_threads": 1,
+      "torch_version": "2.14.1+cpu"
+    }
+  },
+  "main_training_started": false,
+  "manifest": {
+    "candidate_commit": "48cb81dc1a68112da8c3397e3a079d2e52038a53",
+    "driver": {
+      "protocol.py": "474cc32747181da2e3f46c13d908f8722398f916e9751b4bf77a4317a88f8e2a",
+      "protocol_v1.json": "933d217bd9369d1a7d43cf013d2e72ff61da51d6f3e818d2f8dfa958eb97f2fe",
+      "rehearsal.py": "88c252ac77097121895a3f64ad50d1fceca7a8a6c01638a5e32851e1bdae842b"
+    },
+    "hashes": {
+      "START_HERE_FA.md": "482e6d688e21066581749a3cf0643a7d40eebab0b5f3b8411f58217221cc97a2",
+      "colab_overlap_48cb81d.ipynb": "cab611e1d81aee63c226e0b3dec1d1829214d57f54c63e73c6eaccf2faf13290",
+      "protocol_v1.json": "933d217bd9369d1a7d43cf013d2e72ff61da51d6f3e818d2f8dfa958eb97f2fe",
+      "source.zip": "d16fd5ac287774be8e1bb31a87b7084fab177bced08c074fd4b89789684469c6"
+    },
+    "main_training_started": false,
+    "protocol_sha256": "22544dee994529ee77434318e219fda309360bf30dee46938b0de5cec418fffb",
+    "purpose": "synthetic-replication-plan-and-smoke-only",
+    "source_sha256": "59073e9abf61b8e5a9adbe43170e45fc20ff3880c74f4aceb6127b065827d771",
+    "test_split_accessed": false
+  },
+  "test_split_accessed": false,
+  "verified_git_files": 183
+}

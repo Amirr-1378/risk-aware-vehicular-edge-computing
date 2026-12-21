@@ -1421,5 +1421,23 @@ fell to 5.886 mJ per timely result, but mean cost rose in 23 of 30
 groups relative to the sharing-aware candidate. Overall late counts
 fell from 210 to 207 while late 150 ms counts rose from 84 to 95.
 The high-load MEC work dispersion tests also failed in two cohorts.
-Keep this change opt-in and retain the prior candidate for review
-before any main Colab freeze. No training or held-out access occurred.
+Keep this change opt-in. No training or held-out access occurred.
+
+### Frozen sharing-aware candidate and independent Colab plan
+
+[Protocol v1](colab_main/protocol_v1.json) locks the single prepared
+QR-DQN + CVaR actor with the energy and queue checks from `48cb81d`.
+The receipt ceiling is excluded. Read the [study design and checks](../docs/colab_candidate_protocol_20261221.md)
+for the primary comparison, the unresolved energy regression, fixed
+references and separate same-model control. The plan reserves 2,500
+training and 8,400 evaluation executions. No research runs have started
+under this plan.
+
+The [bundle builder](../notebooks/prepare_main_colab.py) uses the pinned
+Git tree plus a separate [rehearsal driver](colab_main/rehearsal.py).
+The [local checks](../docs/colab_candidate_readiness_20261221.json)
+verified the original 183 archived files, 70 matched validation
+trajectories and an isolated 2+2 episode smoke run against an
+uninterrupted run. The [handoff](../notebooks/main_candidate_fa.md)
+starts with a plan-only check. Colab, Drive recovery and the separate
+main execution driver remain future steps. The test split stays closed.
