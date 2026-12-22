@@ -1441,3 +1441,28 @@ trajectories and an isolated 2+2 episode smoke run against an
 uninterrupted run. The [handoff](../notebooks/main_candidate_fa.md)
 starts with a plan-only check. Colab, Drive recovery and the separate
 main execution driver remain future steps. The test split stays closed.
+
+### Six study outcomes
+
+Use [verified_study_plan()](colab_main/reporting.py) for the prospective
+study and `comparison(row)` for every comparison table. The
+[reporting contract](colab_main/reporting_v2.json) fixes the order to
+mean episode cost, episode cost CVaR(0.90), system J per timely result,
+deadline compliance (%), MEC workload share (%) and fallback to MEC (%).
+It replaces the base plan's supplemental list while retaining its
+primary outcome, tail check, methods, model settings and input streams.
+The [definitions](../docs/colab_candidate_protocol_20261221.md#six-comparison-outcomes)
+also apply to the control and fixed policies. Keep technical checks and
+raw observations separate.
+
+The [210 comparison rows](../docs/overlap_guard_six_metrics/means.csv)
+and [300 per-seed rows](../docs/overlap_guard_six_metrics/members.csv)
+preserve the earlier development cohorts and their original case counts.
+To reproduce both projections in a new directory without simulation,
+run the following from the repository root.
+
+```powershell
+$env:PYTHONPATH = "src;tests"
+.\.venv\Scripts\python.exe -B -m experiments.colab_main.reporting --output artifacts/six-outcomes
+.\.venv\Scripts\python.exe -B -m unittest test_colab_reporting
+```

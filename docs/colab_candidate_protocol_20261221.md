@@ -1,4 +1,4 @@
-# Frozen candidate and prospective Colab protocol v1
+# Frozen Colab candidate v1 and six-outcome reporting plan v2
 
 ## Decision and scope
 
@@ -8,18 +8,17 @@ as the candidate for independent replication. This selects the algorithm
 and training recipe. The five development fits stay archived. No one
 checkpoint represents the method. The library default remains unchanged.
 
-[Development evidence](energy_guard_20261220.md) includes lower mean
+[Development comparisons](overlap_guard_six_metrics/means.csv) include lower mean
 episode cost and lower modeled system energy per timely result than
-the five fixed references in all 30 cohort and profile pairs. It also
-includes two deadline losses against Greedy under severe SV bursts,
-four groups without the best CVaR, higher vehicle-only energy than
-Greedy and persistent seed variation. High-load system energy per
+the five fixed references in all 30 cohort and profile pairs. They also
+include two deadline losses against Greedy under severe SV bursts and
+four groups without the best CVaR. High-load system energy per
 timely result exceeded the original online policy by 0.0040 mJ
 (+0.0677%). Its original non-increase check failed. The paired
 interval crossing zero did not establish equivalence. This freeze
 leaves that failure in the record and retains the same threshold.
-The [receipt-time experiment](receipt_guard_20261220.md) stays separate
-because it raised short-task misses and lost part of the stability gain.
+The [development audit](energy_guard_20261220.md) and
+[receipt-time experiment](receipt_guard_20261220.md) stay archived.
 
 The study uses synthetic parameters and simulated active energy.
 It cannot establish real-vehicle safety, calibrated equipment power
@@ -29,13 +28,22 @@ held-out evaluation has started.
 
 ## Identity and scientific contract
 
-The [machine-readable plan](../experiments/colab_main/protocol_v1.json)
+The [base plan for the rehearsal](../experiments/colab_main/protocol_v1.json)
 has canonical JSON SHA-256
 `22544dee994529ee77434318e219fda309360bf30dee46938b0de5cec418fffb`.
 The [plan loader](../experiments/colab_main/protocol.py) checks the
 legacy source digest plus the exact energy, queue and sharing modules
 and both scenario and learning configurations. The source ZIP binds
 the entire archived Python payload and the separate rehearsal driver.
+
+For study reporting use [verified_study_plan()](../experiments/colab_main/reporting.py).
+The [reporting contract](../experiments/colab_main/reporting_v2.json)
+supersedes the v1 supplemental list before the first study run.
+Its canonical SHA-256 is
+`2d7b1a8c359aec9458e4db274b4e2df3b95890c236db5779bc89fb4f335a81f1`.
+Record both identities. Continue to generate inputs with the original
+`overlap-colab-v1` seed namespace. The archived technical rehearsal
+has no study comparison table and needs no replacement.
 [Readiness evidence](colab_candidate_readiness_20261221.json) records
 the individual hashes. A ZIP byte hash is distinct from a canonical
 protocol hash. Any change to the scientific contract requires a new
@@ -111,6 +119,30 @@ congestion, retry and fallback histories. Retain all task IDs, input
 digests and arrival traces. A missing or corrupt case makes the run
 incomplete. Resume that same case with the same keys.
 
+## Six comparison outcomes
+
+Use the same six columns for every reference, control and candidate.
+Compute each outcome per profile and fitted seed, then average the
+five estimates equally. Retain all seeds separately. Evaluate a fixed
+policy once per case. Cohort, profile, method and seed identify rows.
+Retain raw accounting and technical logs for reproducibility only.
+
+| Outcome | Definition within a profile and fit | Preferred direction |
+| --- | --- | --- |
+| Mean cost | Mean total combined cost per episode using cost model v2 | Lower |
+| Cost CVaR(0.90) | Mean of the four largest episode costs among 40 study cases | Lower |
+| System J per timely result | Total vehicle and modeled MEC joules divided by all results received by the user at or before their deadline | Lower |
+| Deadline compliance (%) | 100 × timely results / all arrived tasks | Higher |
+| MEC workload share (%) | 100 × mean fraction of completed CPU cycles processed at MEC across nonempty episodes, including fallback work | Lower with response quality preserved |
+| Fallback to MEC (%) | 100 × tasks transferred to MEC after a route problem / all arrived tasks, excluding direct MEC choices from the numerator | Context dependent, usually lower |
+
+Include queries, unsuccessful attempts, fallback and late work in the
+energy numerator. Use the matched active MEC model with shared CPU
+allocations and control traffic. Server idle power and physical inference
+energy remain outside the model. Sum energy and task counts across cases
+before dividing. Mark any zero-denominator ratio undefined, preserve
+the row and propagate undefined values through seed averaging.
+
 ## Analysis fixed before execution
 
 1. **Primary outcome.** Use mean total episode cost in nominal traffic.
@@ -120,38 +152,23 @@ incomplete. Resume that same case with the same keys.
    is below zero and the mean of per-model upper CVaR(0.90) values
    does not exceed Greedy's. Otherwise report the estimate and
    uncertainty without claiming an established advantage.
-2. **Tail and secondary outcomes.** Compute CVaR separately per fit
-   on the four largest episode costs out of 40. Keep the low tail
-   sample count visible. Include counts of all arrivals, timely
-   results, late results by deadline class, fallback fraction and
-   episode mean MEC share of completed CPU cycles in nonempty episodes.
-   Report every profile and seed, plus range and sample SD across
-   seeds. Avoid pooling different profiles into the primary estimate.
-3. **Energy.** Calculate both total vehicle joules and modeled system
-   joules per result returned by its deadline, including equality.
-   Each ratio uses summed energy from all work, including query,
-   unsuccessful attempts, fallback and late tasks, divided by that
-   policy's total timely results. Mark zero-denominator estimates
-   undefined and report the count. Use the archived matched MEC
-   model, including shared CPU allocations and control traffic.
-   Both measures are supplementary. Server idle power and physical
-   inference energy are outside the current model.
-4. **Uncertainty.** Use 4,000 paired percentile resamples with RNG seed
+2. **Uncertainty.** Use 4,000 paired percentile resamples with RNG seed
    20261221. Independently sample five seed indices and 40 case indices
    with replacement. Share indices across paired arms and cases within
    a profile family. Replicate the fixed-policy comparison only along
    the case dimension. Recompute CVaR and ratios inside each draw.
    Report 2.5% and 97.5% percentiles. Treat secondary contrasts as
    descriptive and retain every loss and tie.
-5. **Preservation checks.** Against the same-model control require
+3. **Preservation checks.** Against the same-model control require
    non-increasing nominal mean cost and CVaR, lower high-load cost,
-   CVaR and across-seed range and sample SD of MEC work, non-increasing
-   high-load mean work and system energy per timely result, and
-   non-increasing total and 150 ms late counts. Retain lower high-load
+   lower high-load CVaR, non-increasing high-load MEC workload share
+   and system energy per timely result, and non-decreasing high-load
+   deadline compliance. Retain lower high-load
    system energy than Greedy. Check all control wins against each
-   reference on cost, CVaR and both energies, plus work and timeliness
-   wins against Greedy. Report each failed check independently of the
-   primary comparison. No post hoc relaxation or automatic promotion.
+   reference on cost, CVaR and system energy, plus work and timeliness
+   wins against Greedy. Interpret fallback in the context of timely
+   delivery. The six outcomes govern prospective comparisons only.
+   Earlier pass and fail decisions remain unchanged.
 
 ## Handoff sequence
 

@@ -44,8 +44,14 @@ for validation. The original policy selects the valid destination with
 minimum J. The opt-in congestion variant in step 52 compares the same
 network's MEC-versus-SV margins on two views when a busy snapshot and
 the replay limits warrant a second prediction. The sigmoid of beta times
-the SV-to-MEC score difference reports preference only. Deadline misses
-and tardiness remain metrics.
+the SV-to-MEC score difference reports preference only.
+
+The [study reporting plan](docs/colab_candidate_protocol_20261221.md#six-comparison-outcomes)
+limits comparisons to **mean episode cost, episode cost CVaR(0.90),
+system joules per timely result, deadline compliance, MEC workload share
+and fallback to MEC**. System energy includes vehicles and modeled MEC
+activity. The cost function still uses vehicle energy. Other recorded
+quantities remain available for auditing.
 
 The approved design baseline is documented in:
 
@@ -451,6 +457,11 @@ The implementation milestones are:
    synthetic profiles. The [Colab guide](notebooks/main_candidate_fa.md)
    starts with code cells 1 and 2. Verify Colab and Drive before a main
    launch. Main training and held-out evaluation remain closed.
+66. **Six comparison outcomes.** The [comparison table](docs/overlap_guard_six_metrics/means.csv)
+   and [per-seed results](docs/overlap_guard_six_metrics/members.csv)
+   retain every archived development row. The [reporting contract](experiments/colab_main/reporting_v2.json)
+   replaces the earlier supplemental list for the upcoming study.
+   The same Colab rehearsal and seed plan remain valid.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

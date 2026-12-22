@@ -1,0 +1,12 @@
+{
+  "revision": "overlap-colab-reporting-v2",
+  "parent_protocol_sha256": "22544dee994529ee77434318e219fda309360bf30dee46938b0de5cec418fffb",
+  "metrics": [
+    {"key": "mean_episode_total_cost", "column": "mean_episode_total_cost", "direction": "lower"},
+    {"key": "cvar_episode_total_cost", "column": "episode_cost_cvar_90", "direction": "lower"},
+    {"key": "system_j_per_on_time", "column": "system_j_per_on_time", "direction": "lower"},
+    {"key": "deadline_compliance_fraction", "column": "deadline_compliance_pct", "direction": "higher"},
+    {"key": "episode_mean_mec_workload_fraction_nonempty", "column": "mec_workload_share_pct", "direction": "lower_if_quality_preserved"},
+    {"key": "fallback_task_fraction", "column": "fallback_to_mec_pct", "direction": "context_dependent_usually_lower"}
+  ]
+}
