@@ -462,6 +462,10 @@ The implementation milestones are:
    retain every archived development row. The [reporting contract](experiments/colab_main/reporting_v2.json)
    replaces the earlier supplemental list for the upcoming study.
    The same Colab rehearsal and seed plan remain valid.
+67. **Colab rehearsal verified.** The [Drive recovery check](experiments/README.md#colab-rehearsal-evidence)
+   matched uninterrupted execution after four smoke episodes.
+   All 14 probe digests were present. The next step is a separate
+   main driver with six-outcome reporting. No study runs have started.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

@@ -192,8 +192,9 @@ The [local replay audit](../notebooks/verify_main_candidate.py) uses
 index zero of the historical fresh validation cohort in all 14
 profiles for each of the five historical seeds. It matched 1,535
 dispatches including 27 redirects in 70 trajectories with exact
-terminal records. This is a parity check on archived input. Actual
-Colab and Drive behavior still requires the remote rehearsal.
+terminal records. This is a parity check on archived input. The
+[Colab rehearsal](../experiments/README.md#colab-rehearsal-evidence)
+also verified Drive recovery and uninterrupted execution parity.
 
 Rebuild in an unused directory from a checkout containing the pinned
 Git object and the handoff files.

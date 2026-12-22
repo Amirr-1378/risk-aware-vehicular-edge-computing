@@ -1439,8 +1439,21 @@ The [local checks](../docs/colab_candidate_readiness_20261221.json)
 verified the original 183 archived files, 70 matched validation
 trajectories and an isolated 2+2 episode smoke run against an
 uninterrupted run. The [handoff](../notebooks/main_candidate_fa.md)
-starts with a plan-only check. Colab, Drive recovery and the separate
-main execution driver remain future steps. The test split stays closed.
+starts with a plan-only check. The test split stays closed.
+
+### Colab rehearsal evidence
+
+The private Colab export has SHA-256
+`c9be6334bc52bd2524c10409910fecf4c73529011b7e6caf5e5173e8acef536c`.
+Seed 607094 ran on Linux CPU with Python 3.13.18, Torch 2.14.1+cpu
+and NumPy 2.4.6. Drive recovery from episode two (21 updates) reached
+episode four (50 updates). Colab verified agreement with uninterrupted
+execution, including the replay buffer. The final model fingerprint is
+`43a8f99da288194d1ff901af90df62bf796e3e53cd93c9b942e9af74136665a9`.
+Local checks matched the archive, protocol, runner, checkpoint hashes,
+linked records and trace prefix. The archive contains seven outcome
+digests each for nominal and high_load. These probes receive zero study
+credit. Prepare a separate main driver and notify Amir before launch.
 
 ### Six study outcomes
 
