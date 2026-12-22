@@ -464,8 +464,13 @@ The implementation milestones are:
    The same Colab rehearsal and seed plan remain valid.
 67. **Colab rehearsal verified.** The [Drive recovery check](experiments/README.md#colab-rehearsal-evidence)
    matched uninterrupted execution after four smoke episodes.
-   All 14 probe digests were present. The next step is a separate
-   main driver with six-outcome reporting. No study runs have started.
+   All 14 probe digests were present.
+68. **Main Colab bundle prepared.** The [execution guide](notebooks/study_fa.md)
+   and [study driver](experiments/colab_main/study.py) use the frozen
+   single-network actor, five independent fits and 560 paired cases.
+   Local checks covered recovery, case pairing and the six-outcome export.
+   The next step is the main notebook's plan-only check in Colab, code
+   cells 1 and 2. No main training or held-out evaluation has started.
 
 Main training is planned for Google Colab. Notify Amir before starting that
 milestone; local training runs are bounded development checks.

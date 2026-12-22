@@ -22,9 +22,10 @@ The [development audit](energy_guard_20261220.md) and
 
 The study uses synthetic parameters and simulated active energy.
 It cannot establish real-vehicle safety, calibrated equipment power
-or performance on the unopened test split. The notebook runs setup
-and an optional independent rehearsal only. No main training or
-held-out evaluation has started.
+or performance on the unopened test split. The original notebook
+is reserved for rehearsal. Use the [main execution](#main-execution)
+bundle for the prospective study. No main training or held-out
+evaluation has started.
 
 ## Identity and scientific contract
 
@@ -170,7 +171,7 @@ the row and propagate undefined values through seed averaging.
    delivery. The six outcomes govern prospective comparisons only.
    Earlier pass and fail decisions remain unchanged.
 
-## Handoff sequence
+## Rehearsal handoff history
 
 1. Follow the [Persian guide](../notebooks/main_candidate_fa.md).
    Execute code cells 1 and 2 only. Verify the protocol identity,
@@ -182,11 +183,9 @@ the row and propagate undefined values through seed averaging.
    exercise candidate, control and all five references, totaling
    14 probe executions. No rehearsal record contributes to research
    estimates.
-3. Check actual Colab results and Drive recovery, review calibration
-   assumptions, and prepare the separate main execution driver and
-   a new run directory. Notify Amir before the first main run.
-   Preserve previous archives. The legacy held-out test split
-   remains closed.
+3. Keep the verified rehearsal and the main execution in separate
+   directories. Notify Amir before the first main run. Preserve
+   previous archives. The legacy held-out test split remains closed.
 
 The [local replay audit](../notebooks/verify_main_candidate.py) uses
 index zero of the historical fresh validation cohort in all 14
@@ -209,3 +208,48 @@ $env:PYTHONPATH = "src;tests"
 
 The last command needs the original private development journals and
 checkpoints. The Colab handoff excludes these local records.
+
+## Main execution
+
+The [study notebook builder](../notebooks/prepare_study.py) creates
+`colab_main_overlap_v1.ipynb` and `main_source.zip` for the separate
+`overlap-main-v1` execution. The original smoke bundle remains archived.
+The [release manifest](colab_main_manifest_v1.json) records the verified
+file hashes. The study plan digest is
+`f275cc5a78b608f72a8cf24c1090369ad2a1370d53a3b3e799c2284cb862d9da`.
+The numeric settings, input namespaces, six outcomes and fixed final
+budget follow the plan above. The original laptop build reproduced all
+file hashes on a second build. ZIP bytes may depend on tooling, so use
+the original pair throughout the study.
+
+- Cells 1 and 2 verify the ZIP, extract in a temporary directory, check
+  the CPU runtime and print the plan. They do not inspect Drive progress.
+  The remote plan still needs review. Cell 3 connects Drive. Use a single
+  writer in `risk-aware-v2x/overlap-main-v1-050141d01f4c62ec` under MyDrive.
+- Cell 4 requires an explicit training switch and typed confirmation.
+  [Training](../experiments/colab_main/training.py) saves the complete
+  agent, optimizer, replay and exploration state every ten episodes.
+  A linked JSON marker commits the block only after checkpoint read-back.
+  The target is cumulative. A repeat at an already saved boundary returns
+  the latest committed step. An interrupted block can be recomputed.
+  Stop on a changed session, broken chain or damaged checkpoint.
+- Cell 5 requires all five final fits. Each [paired case](../experiments/colab_main/cases.py)
+  records exogenous input fingerprints, arrival slots, task IDs, decisions,
+  outcome records and infrastructure activity for 15 rollouts. A case
+  commits only after every method finishes. Resume from the first
+  uncommitted case. The evaluation binds both online model and checkpoint
+  hashes because replay contributes to inference.
+- Cell 6 verifies the journals and regenerates case inputs before
+  [reporting](../experiments/colab_main/results.py). The export includes
+  final checkpoints, training markers, paired records, a summary, file
+  checksums and three CSVs. Intermediate checkpoints remain on Drive.
+  The expected table sizes are 98 overall rows, 140 fitted-model rows
+  and 504 paired contrasts. The paired table gives candidate minus
+  comparator. Percentage differences use percentage points. Undefined
+  ratios or intervals remain blank. Any undefined bootstrap draw leaves
+  the corresponding interval undefined.
+
+Local validation used the independent smoke seed, probe scenes and
+artificial rows, including a full-size test of all 4,000 paired draws.
+No study fit, prospective rollout or legacy test case contributed to
+these checks. No performance inference follows from this validation.

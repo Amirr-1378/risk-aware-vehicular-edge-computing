@@ -1,0 +1,26 @@
+{
+  "candidate_commit": "48cb81dc1a68112da8c3397e3a079d2e52038a53",
+  "source_sha256": "59073e9abf61b8e5a9adbe43170e45fc20ff3880c74f4aceb6127b065827d771",
+  "protocol_sha256": "f275cc5a78b608f72a8cf24c1090369ad2a1370d53a3b3e799c2284cb862d9da",
+  "parent_protocol_sha256": "22544dee994529ee77434318e219fda309360bf30dee46938b0de5cec418fffb",
+  "reporting_sha256": "2d7b1a8c359aec9458e4db274b4e2df3b95890c236db5779bc89fb4f335a81f1",
+  "files": {
+    "colab_main_overlap_v1.ipynb": "9e6b27b01aa762415739d604f40ed2cc42af7d237ec25db022293b5a25eba2f7",
+    "main_source.zip": "050141d01f4c62ec3af14e425c4bca61f39418934af90edf5dd0b100422318fe",
+    "START_HERE_FA.md": "35b3aaa03efb29172cbaae234b0065f680491bb608ddd1bfb4aa7bb182fd63c7",
+    "study_plan.json": "7c6fd2e91fcaf6c591f812043be7356766d4d5c0ec5c5873930029637d55f0d1"
+  },
+  "driver": {
+    "protocol.py": "474cc32747181da2e3f46c13d908f8722398f916e9751b4bf77a4317a88f8e2a",
+    "protocol_v1.json": "933d217bd9369d1a7d43cf013d2e72ff61da51d6f3e818d2f8dfa958eb97f2fe",
+    "rehearsal.py": "88c252ac77097121895a3f64ad50d1fceca7a8a6c01638a5e32851e1bdae842b",
+    "reporting_v2.json": "87533c9e13d82f38037d028812e18fbb31e83403f50b20f693cbae57dfab2c42",
+    "reporting.py": "a9b4537e65441eb3794c7b9deefec89a554ffdedacd36c23ea99d2dfa9d2c42c",
+    "training.py": "3f97d6a4823ee99a33597c218dc00908e35a4c4645eeec465c82c86900d4d9f5",
+    "cases.py": "526004a26e3a102fd31128e1ad9b48451c8eda5dcaf032eb5da5ab05b8ad4263",
+    "results.py": "82ab7e96e20f529c672cb4122b1a3a5aa078aed36f8a65367567857b04fe6644",
+    "study.py": "1337139ee5aa9ffec099e123173c00125cb1913035029035e334097f744e080f"
+  },
+  "main_training_started": false,
+  "test_split_accessed": false
+}

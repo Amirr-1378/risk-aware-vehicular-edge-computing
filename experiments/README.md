@@ -1453,7 +1453,7 @@ execution, including the replay buffer. The final model fingerprint is
 Local checks matched the archive, protocol, runner, checkpoint hashes,
 linked records and trace prefix. The archive contains seven outcome
 digests each for nominal and high_load. These probes receive zero study
-credit. Prepare a separate main driver and notify Amir before launch.
+credit. Notify Amir before launch.
 
 ### Six study outcomes
 
@@ -1479,3 +1479,22 @@ $env:PYTHONPATH = "src;tests"
 .\.venv\Scripts\python.exe -B -m experiments.colab_main.reporting --output artifacts/six-outcomes
 .\.venv\Scripts\python.exe -B -m unittest test_colab_reporting
 ```
+
+### Main Colab handoff
+
+The [builder](../notebooks/prepare_study.py) packages the fixed candidate
+at `48cb81d`, the verified protocol and the separate study driver.
+See the [execution contract](../docs/colab_candidate_protocol_20261221.md#main-execution)
+and [Persian instructions](../notebooks/study_fa.md). Rebuild in a new
+directory from a checkout containing the pinned Git object.
+
+```powershell
+$env:PYTHONPATH = "src;tests"
+.\.venv\Scripts\python.exe -B -m notebooks.prepare_study --output artifacts/colab-main-rebuild
+.\.venv\Scripts\python.exe -B -m unittest test_colab_study test_colab_reporting test_colab_main_candidate test_deadline_energy_metrics test_mec_energy test_risk_utilities
+```
+
+The tests use independent smoke streams and artificial tabulation rows.
+Run code cells 1 and 2 first in Colab. The Drive stage and all study
+actions default to disabled. Keep the same original ZIP and notebook
+for every session. No study data or credentials are distributed.
